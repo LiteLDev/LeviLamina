@@ -139,11 +139,10 @@ public:
             ::std::string_view,
             ::Json::Value const&,
             ::UIPropertyBag::ContextObject
-        )> const                     callback
+        )>                           callback
     );
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void registerForPropertyChangedNotification(
         ::std::string const&         sourcePropertyName,
         ::std::string const&         targetPropertyName,
@@ -155,21 +154,8 @@ public:
             ::UIPropertyBag::ContextObject
         )>                           callback
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void registerForPropertyChangedNotification(
-        ::std::string const&         sourcePropertyName,
-        ::std::string const&         targetPropertyName,
-        ::std::weak_ptr<::UIControl> targetControl,
-        ::std::function<void(
-            ::std::weak_ptr<::UIControl> const&,
-            ::std::string_view,
-            ::Json::Value const&,
-            ::UIPropertyBag::ContextObject
-        )> const                     callback
-    );
-
     MCNAPI void set(::std::string_view key, ::Json::Value const& val, ::UIPropertyBag::ContextObject context);
 
     MCNAPI void set(::std::string_view key, ::buffer_span<::std::string> val);

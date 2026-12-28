@@ -51,13 +51,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI GuardianModel(::GeometryPtr source, bool bIsGhost);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI GuardianModel(::GeometryPtr const source, bool bIsGhost);
-#endif
     // NOLINTEND
 
 public:
@@ -77,13 +71,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::GeometryPtr source, bool bIsGhost);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::GeometryPtr const source, bool bIsGhost);
-#endif
     // NOLINTEND
 
 public:

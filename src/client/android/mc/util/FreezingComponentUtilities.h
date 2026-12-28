@@ -11,9 +11,9 @@ namespace FreezingComponentUtilities {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void decreaseFreezingEffect(::FreezingComponent& component, float const amount);
+MCNAPI void decreaseFreezingEffect(::FreezingComponent& component, float amount);
 
-MCNAPI void increaseFreezingEffect(::FreezingComponent& component, float const amount);
+MCNAPI void increaseFreezingEffect(::FreezingComponent& component, float amount);
 
 MCNAPI bool isFullyFrozen(::FreezingComponent const& component);
 

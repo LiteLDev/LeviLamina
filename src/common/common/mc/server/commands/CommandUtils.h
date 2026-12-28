@@ -91,14 +91,7 @@ MCNAPI void displayLocalizableMessage(
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getActorName(::Actor const& actor);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::vector<::ActorType> getInvalidCommandEntities(bool isChemistryEnabled, bool isCodeBuilderEnabled);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::vector<::ActorType>
-getInvalidCommandEntities(bool const isChemistryEnabled, bool const isCodeBuilderEnabled);
-#endif
 
 MCNAPI bool isFunctionValid(::CommandOutput& output, ::FunctionEntry& functionEntry, ::std::string const& resolvedPath);
 

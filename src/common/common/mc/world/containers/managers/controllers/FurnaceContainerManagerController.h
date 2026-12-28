@@ -108,17 +108,9 @@ public:
     MCNAPI ::ItemInstance _getItemByIngredient(::ItemStack const& ingredient) const;
 
     MCNAPI void clearAllRecipes();
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void clearGhostRecipe(::ContainerEnumName container, int slot);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void clearGhostRecipe(::ContainerEnumName const container, int const slot);
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void
     evacuateContainerToInventory(::ContainerController* container, ::std::vector<::AutoPlaceItem> const& autoPlace);
 
@@ -134,7 +126,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::ItemInstance getExpectedSmeltResult(::ItemStack const& ingredient) const;
 
-    MCNAPI ::ItemInstance const& getGhostItem(::std::string const& collectionName, int const) const;
+    MCNAPI ::ItemInstance const& getGhostItem(::std::string const& collectionName, int) const;
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -150,7 +142,7 @@ public:
 
     MCNAPI ::std::string const& getOutputName() const;
 
-    MCNAPI ::ItemInstance const& getRecipeItem(::std::string const& collectionName, int const collectionIndex) const;
+    MCNAPI ::ItemInstance const& getRecipeItem(::std::string const& collectionName, int collectionIndex) const;
 #endif
 
 #if !defined(LL_PLAT_S)

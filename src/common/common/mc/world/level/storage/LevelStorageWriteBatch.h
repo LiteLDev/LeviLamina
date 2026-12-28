@@ -98,13 +98,7 @@ public:
 
         PerfContext(::LevelStorageWriteBatch::PerfContext const&) = default;
 
-#if !defined(LL_PLAT_A)
         PerfContext(uint64, uint64, ::std::string const&, char const*);
-#endif
-
-#if defined(LL_PLAT_A)
-        PerfContext(uint64 const, uint64 const, ::std::string const&, char const*);
-#endif
 
         ::LevelStorageWriteBatch::PerfContext& operator=(::LevelStorageWriteBatch::PerfContext const&) = default;
         // NOLINTEND

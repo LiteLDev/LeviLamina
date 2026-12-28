@@ -40,21 +40,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ConnectGamepadScreenController(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::GameControllerErrorType                 controllerError,
         ::std::function<void()>                   onCompleteCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ConnectGamepadScreenController(
-        ::std::shared_ptr<::MinecraftScreenModel> model,
-        ::GameControllerErrorType const           controllerError,
-        ::std::function<void()>                   onCompleteCallback
-    );
-#endif
 
     MCNAPI void _showGamepadRequiredPopup();
     // NOLINTEND
@@ -68,21 +58,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel> model,
         ::GameControllerErrorType                 controllerError,
         ::std::function<void()>                   onCompleteCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MinecraftScreenModel> model,
-        ::GameControllerErrorType const           controllerError,
-        ::std::function<void()>                   onCompleteCallback
-    );
-#endif
     // NOLINTEND
 
 public:

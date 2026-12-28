@@ -125,13 +125,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     explicit VanillaOffsetSystem(bool);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit VanillaOffsetSystem(bool const);
-#endif
     // NOLINTEND
 
 public:
@@ -144,7 +138,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static ::TickingSystemWithInfo createSystem(bool const isClientSide);
+    MCNAPI static ::TickingSystemWithInfo createSystem(bool isClientSide);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Vec3 getCameraPosition(::Actor const& actor, float alpha);

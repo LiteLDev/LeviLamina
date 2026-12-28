@@ -46,7 +46,6 @@ public:
     // NOLINTBEGIN
     MCNAPI GuiMessage(::GuiMessage const&);
 
-#if defined(LL_PLAT_C)
     MCNAPI GuiMessage(
         ::GuiMessage::MessageType      type,
         ::std::string const&           username,
@@ -58,21 +57,6 @@ public:
         bool                           forceVisible,
         bool                           ttsRequired
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI GuiMessage(
-        ::GuiMessage::MessageType            type,
-        ::std::string const&                 username,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 ttsMessage,
-        ::std::string const&                 authorXuid,
-        float                                lifetime,
-        bool                                 forceVisible,
-        bool                                 ttsRequired
-    );
-#endif
 
     MCNAPI ~GuiMessage();
 
@@ -134,7 +118,6 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::GuiMessage const&);
 
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::GuiMessage::MessageType      type,
         ::std::string const&           username,
@@ -146,21 +129,6 @@ public:
         bool                           forceVisible,
         bool                           ttsRequired
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::GuiMessage::MessageType            type,
-        ::std::string const&                 username,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 ttsMessage,
-        ::std::string const&                 authorXuid,
-        float                                lifetime,
-        bool                                 forceVisible,
-        bool                                 ttsRequired
-    );
-#endif
     // NOLINTEND
 
 public:

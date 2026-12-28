@@ -21,13 +21,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     BeardDescription(::BeardingDescriptionCache, ::BeardKernel const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    BeardDescription(::BeardingDescriptionCache const, ::BeardKernel const&);
-#endif
     // NOLINTEND
 
 public:

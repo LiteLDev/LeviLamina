@@ -35,23 +35,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI JigsawEditorScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID   uniqueId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI JigsawEditorScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&,
-        ::BlockPos const&     pos,
-        ::ActorUniqueID const uniqueId
-    );
-#endif
 
     MCNAPI void _registerBindings();
 
@@ -83,23 +72,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&,
         ::BlockPos const& pos,
         ::ActorUniqueID   uniqueId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&,
-        ::BlockPos const&     pos,
-        ::ActorUniqueID const uniqueId
-    );
-#endif
     // NOLINTEND
 
 public:

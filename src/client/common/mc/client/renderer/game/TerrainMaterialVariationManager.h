@@ -55,26 +55,15 @@ public:
 
     MCNAPI void addVariation(::std::string const& variationNames);
 
-#if defined(LL_PLAT_C)
-    MCAPI ::mce::MaterialPtr const&
-    getMaterial(::TerrainLayer const& terrainLayer, ::TerrainLayerLOD terrainLayerLOD) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::mce::MaterialPtr const&
-    getMaterial(::TerrainLayer const& terrainLayer, ::TerrainLayerLOD const terrainLayerLOD) const;
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::mce::MaterialPtr const& getMaterial(
+        ::TerrainLayer const& terrainLayer,
+        ::TerrainLayerLOD     terrainLayerLOD
+    ) const;
 
     MCNAPI ::optional_ref<::TerrainMaterialVariationManager const>
     getVariationManager(::std::string const& fullVariationName) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void populateMaterialList(bool assertIfMaterialIsntFound);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void populateMaterialList(bool const assertIfMaterialIsntFound);
-#endif
     // NOLINTEND
 
 public:

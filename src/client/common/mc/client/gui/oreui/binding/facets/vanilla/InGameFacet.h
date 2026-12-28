@@ -37,19 +37,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI InGameFacet(
         ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> multiplayerServiceManager,
         ::std::function<::ClientLevel*()>                                  getCurrentLevel
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI InGameFacet(
-        ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const multiplayerServiceManager,
-        ::std::function<::ClientLevel*()>                                        getCurrentLevel
-    );
-#endif
 
     MCNAPI ::std::string const& getCurrentLevelId() const;
 
@@ -75,19 +66,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> multiplayerServiceManager,
         ::std::function<::ClientLevel*()>                                  getCurrentLevel
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const multiplayerServiceManager,
-        ::std::function<::ClientLevel*()>                                        getCurrentLevel
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -21,7 +21,7 @@ public:
     MCNAPI ReflectionCtx();
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::entt::type_info> getKnownPropertyType(::std::string_view const name) const;
+    MCNAPI ::std::optional<::entt::type_info> getKnownPropertyType(::std::string_view name) const;
 #endif
     // NOLINTEND
 

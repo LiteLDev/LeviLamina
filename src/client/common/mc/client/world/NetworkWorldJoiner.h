@@ -67,7 +67,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI NetworkWorldJoiner(
         ::IClientInstance&                                                       client,
         ::IGameServerShutdown&                                                   gameServerShutdown,
@@ -89,31 +88,8 @@ public:
         ::std::function<::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>()> getPartyProvider,
         ::std::function<bool(::Realms::World, ::Realms::PlayerRoleActions)>      canUserDoRealmRoleAction
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI NetworkWorldJoiner(
-        ::IClientInstance&                                                       client,
-        ::IGameServerShutdown&                                                   gameServerShutdown,
-        ::INetworkGameConnector&                                                 networkGameConnector,
-        ::IMinecraftEventing&                                                    minecraftEventing,
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&             userManager,
-        ::Bedrock::NonOwnerPointer<::IAppPlatform> const&                        appPlatform,
-        ::std::weak_ptr<::RealmsAPI>                                             realmsAPI,
-        ::Bedrock::NotNullNonOwnerPtr<::IThirdPartyServerRepository>             thirdPartyServerRepository,
-        ::ServerLocator&                                                         serverLocator,
-        ::World::ExternalServerWorldList&                                        externalServerWorldList,
-        ::World::FriendServerWorldList&                                          friendServerWorldList,
-        ::World::LanServerWorldList&                                             lanServerWorldList,
-        ::World::ThirdPartyWorldList&                                            thirdPartyWorldList,
-        bool const                                                               isEduMode,
-        ::Bedrock::NotNullNonOwnerPtr<::ExperienceSystemsManager> const&         experienceSystemsManager,
-        ::ui::ProgressScreenNavigation                                           progressScreenNavigation,
-        ::OreUI::Router&                                                         router,
-        ::std::function<::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>()> getPartyProvider,
-        ::std::function<bool(::Realms::World, ::Realms::PlayerRoleActions)>      canUserDoRealmRoleAction
-    );
-
     MCNAPI void abortPendingGameJoin();
 
     MCNAPI void cancelJoinRealmWorld();
@@ -138,7 +114,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void joinExternalServer(
         ::std::string const&                                  server,
-        ushort const                                          port,
+        ushort                                                port,
         ::std::string const&                                  externalServerName,
         ::std::function<void(::World::JoinServerWorldResult)> onErrorCallback
     );
@@ -219,7 +195,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::IClientInstance&                                                       client,
         ::IGameServerShutdown&                                                   gameServerShutdown,
@@ -241,31 +216,6 @@ public:
         ::std::function<::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>()> getPartyProvider,
         ::std::function<bool(::Realms::World, ::Realms::PlayerRoleActions)>      canUserDoRealmRoleAction
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::IClientInstance&                                                       client,
-        ::IGameServerShutdown&                                                   gameServerShutdown,
-        ::INetworkGameConnector&                                                 networkGameConnector,
-        ::IMinecraftEventing&                                                    minecraftEventing,
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&             userManager,
-        ::Bedrock::NonOwnerPointer<::IAppPlatform> const&                        appPlatform,
-        ::std::weak_ptr<::RealmsAPI>                                             realmsAPI,
-        ::Bedrock::NotNullNonOwnerPtr<::IThirdPartyServerRepository>             thirdPartyServerRepository,
-        ::ServerLocator&                                                         serverLocator,
-        ::World::ExternalServerWorldList&                                        externalServerWorldList,
-        ::World::FriendServerWorldList&                                          friendServerWorldList,
-        ::World::LanServerWorldList&                                             lanServerWorldList,
-        ::World::ThirdPartyWorldList&                                            thirdPartyWorldList,
-        bool const                                                               isEduMode,
-        ::Bedrock::NotNullNonOwnerPtr<::ExperienceSystemsManager> const&         experienceSystemsManager,
-        ::ui::ProgressScreenNavigation                                           progressScreenNavigation,
-        ::OreUI::Router&                                                         router,
-        ::std::function<::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>()> getPartyProvider,
-        ::std::function<bool(::Realms::World, ::Realms::PlayerRoleActions)>      canUserDoRealmRoleAction
-    );
-#endif
     // NOLINTEND
 };
 

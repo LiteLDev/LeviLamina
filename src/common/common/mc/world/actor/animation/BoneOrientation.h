@@ -86,15 +86,11 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::BoneOrientation& operator=(::BoneOrientation const& rhs);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void setBoneBindingExpression(::std::string const& bindingExpression, ::MolangVersion molangVersion);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setBoneBindingExpression(::std::string const& bindingExpression, ::MolangVersion const molangVersion);
-
     MCNAPI void setBoneBindingMethod(::BoneBindingMethod boneBindingMethod);
 
     MCNAPI void setCurrentTransformData(::BoneTransformType transformType, ::Vec3 const& data);

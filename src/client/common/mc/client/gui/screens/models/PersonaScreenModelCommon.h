@@ -108,7 +108,6 @@ public:
         ::std::function<void(bool)>                 callback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void changePersonaPiece(
         ::persona::PersonaCharacterHandle const& handle,
         ::SharedTypes::persona::PieceType        pieceType,
@@ -118,21 +117,7 @@ public:
         ::std::function<void(bool)>              callback,
         ::SharedTypes::persona::PieceSide        side
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void changePersonaPiece(
-        ::persona::PersonaCharacterHandle const& handle,
-        ::SharedTypes::persona::PieceType const  pieceType,
-        ::mce::UUID const&                       pieceId,
-        ::std::string const&                     productId,
-        ::persona::FreeItemState const&          freeItemState,
-        ::std::function<void(bool)>              callback,
-        ::SharedTypes::persona::PieceSide const  side
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void changePersonaTintColor(
         ::persona::PersonaCharacterHandle const& handle,
         ::SharedTypes::persona::PieceType        pieceType,
@@ -140,35 +125,13 @@ public:
         ushort                                   channel,
         ::std::function<void(bool)>              callback
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void changePersonaTintColor(
-        ::persona::PersonaCharacterHandle const& handle,
-        ::SharedTypes::persona::PieceType const  pieceType,
-        ::mce::Color const&                      color,
-        ushort                                   channel,
-        ::std::function<void(bool)>              callback
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void changePersonaTintColors(
         ::persona::PersonaCharacterHandle const&          handle,
         ::SharedTypes::persona::PieceType                 pieceType,
         ::std::vector<::persona::color::ColorInfo> const& tintColors,
         ::std::function<void(bool)>                       callback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void changePersonaTintColors(
-        ::persona::PersonaCharacterHandle const&          handle,
-        ::SharedTypes::persona::PieceType const           pieceType,
-        ::std::vector<::persona::color::ColorInfo> const& tintColors,
-        ::std::function<void(bool)>                       callback
-    );
-#endif
 
     MCNAPI bool createActivePersonaFromCurrentCharacter(::std::function<void(bool)> callback);
 
@@ -252,23 +215,12 @@ public:
     MCNAPI void removeCurrentPersonaSlot();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void removePieceByType(
         ::persona::PersonaCharacterHandle const& handle,
         ::SharedTypes::persona::PieceType const& pieceTypeToRemove,
         ::std::function<void(bool)>              callback,
         ::SharedTypes::persona::PieceSide        side
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void removePieceByType(
-        ::persona::PersonaCharacterHandle const& handle,
-        ::SharedTypes::persona::PieceType const& pieceTypeToRemove,
-        ::std::function<void(bool)>              callback,
-        ::SharedTypes::persona::PieceSide const  side
-    );
-#endif
 
     MCNAPI void
     revertPersona(::persona::PersonaCharacterHandle const& characterHandle, ::std::function<void(bool)> callback);
@@ -287,7 +239,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool selectNextPersonaSkinSlot();
 
-    MCNAPI bool selectPersonaSlot(int const personaSlotToSelectOffset);
+    MCNAPI bool selectPersonaSlot(int personaSlotToSelectOffset);
 
     MCNAPI bool selectPreviousPersonaSkinSlot();
 

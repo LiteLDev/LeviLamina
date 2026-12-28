@@ -54,13 +54,7 @@ public:
     // NOLINTBEGIN
     virtual ::LevelRendererCameraType getCameraType() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void recalculateRenderDistance(float renderDistanceScalar) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void recalculateRenderDistance(float const renderDistanceScalar) /*override*/;
-#endif
 
     virtual void preRenderUpdate(
         ::ScreenContext&                        screenContext,
@@ -85,13 +79,7 @@ public:
 
     virtual void addCameraListenerToRenderChunkCoordinator() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void updateLevelCullerType(::LevelCullerType newLevelCullerType) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void updateLevelCullerType(::LevelCullerType const newLevelCullerType) /*override*/;
-#endif
 
     virtual ~LevelRendererShadowCamera() /*override*/ = default;
     // NOLINTEND
@@ -168,13 +156,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ::LevelRendererCameraType $getCameraType() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void $recalculateRenderDistance(float renderDistanceScalar);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
-#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void $preRenderUpdate(
@@ -197,13 +179,7 @@ public:
 
     MCNAPI void $addCameraListenerToRenderChunkCoordinator();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $updateLevelCullerType(::LevelCullerType newLevelCullerType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $updateLevelCullerType(::LevelCullerType const newLevelCullerType);
-#endif
     // NOLINTEND
 
 public:

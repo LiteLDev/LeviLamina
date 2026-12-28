@@ -13,9 +13,9 @@ namespace DimensionUtils {
 
 // functions
 // NOLINTBEGIN
-MCNAPI ::DimensionIdType convertDimensionTypeToRegistryId(::DimensionType const dimensionType);
+MCNAPI ::DimensionIdType convertDimensionTypeToRegistryId(::DimensionType dimensionType);
 
-MCNAPI ::DimensionType convertRegistryIdToDimensionType(::DimensionIdType const registryId);
+MCNAPI ::DimensionType convertRegistryIdToDimensionType(::DimensionIdType registryId);
 
 MCNAPI ::mce::Color getDefaultVanillaBrightness(::mce::Color const& baseColor, float brightness);
 // NOLINTEND

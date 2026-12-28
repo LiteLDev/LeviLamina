@@ -70,13 +70,7 @@ public:
     virtual void neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const
         /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
-#endif
 
     virtual ::Block const* playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const
         /*override*/;
@@ -171,13 +165,7 @@ public:
 
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-#endif
 
     MCNAPI ::Block const* $playerWillDestroy(::Player& player, ::BlockPos const& pos, ::Block const& block) const;
 

@@ -73,31 +73,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos pos);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos pos);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos const pos);
-
     MCNAPI void
-    _maybeReplaceIronBars(::BlockSource& region, ::BlockPos const pos, ::PortalEnvironmentModifiers const& modifiers);
+    _maybeReplaceIronBars(::BlockSource& region, ::BlockPos pos, ::PortalEnvironmentModifiers const& modifiers);
 
     MCNAPI void _maybeReplaceLava(
         ::Random&                           random,
         ::BlockSource&                      region,
-        ::BlockPos const                    pos,
+        ::BlockPos                          pos,
         ::PortalEnvironmentModifiers const& modifiers
     );
 
     MCNAPI void _maybeReplaceNetherrack(
         ::Random&                           random,
         ::BlockSource&                      region,
-        ::BlockPos const                    pos,
+        ::BlockPos                          pos,
         ::PortalEnvironmentModifiers const& modifiers
     );
 
-    MCNAPI void _maybeReplaceObsidian(::Random& random, ::BlockSource& region, ::BlockPos const pos);
+    MCNAPI void _maybeReplaceObsidian(::Random& random, ::BlockSource& region, ::BlockPos pos);
 #endif
     // NOLINTEND
 
@@ -126,7 +122,7 @@ public:
     static ::Block const& _getRandomFacingStairs(::Random& random, ::Block const& stairBlock);
 
 #if defined(LL_PLAT_A)
-    MCNAPI static bool _isLava(::BlockSource& region, ::BlockPos const pos);
+    MCNAPI static bool _isLava(::BlockSource& region, ::BlockPos pos);
 #endif
     // NOLINTEND
 

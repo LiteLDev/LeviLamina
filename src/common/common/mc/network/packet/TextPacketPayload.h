@@ -158,7 +158,6 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::TextPacket createAnnouncement(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -166,37 +165,15 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static ::TextPacket createAnnouncement(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 xuid,
-        ::std::string const&                 platformId
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI static ::TextPacket createChat(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::TextPacket createChat(
         ::std::string const&           author,
         ::std::string const&           message,
         ::std::optional<::std::string> filteredMessage,
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::TextPacket createChat(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 xuid,
-        ::std::string const&                 platformId
-    );
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     static ::TextPacket createJukeboxPopup(::std::string const& message, ::std::vector<::std::string> const& params);
@@ -244,7 +221,6 @@ public:
         ::std::string const& platformId
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::TextPacket createWhisper(
         ::std::string const&           author,
         ::std::string const&           message,
@@ -252,17 +228,6 @@ public:
         ::std::string const&           xuid,
         ::std::string const&           platformId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::TextPacket createWhisper(
-        ::std::string const&                 author,
-        ::std::string const&                 message,
-        ::std::optional<::std::string> const filteredMessage,
-        ::std::string const&                 xuid,
-        ::std::string const&                 platformId
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -46,7 +46,6 @@ MCNAPI ::Scripting::EnumBinding bindScriptFormRejectReason();
 
 MCNAPI ::Scripting::EnumBinding bindTextFilteringEnums();
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::Scripting::Result<
     ::Scripting::Promise<
         ::std::variant<::std::string, ::std::vector<::ScriptModuleMinecraftServerUI::ScriptTextFilteringError>>>,
@@ -59,22 +58,6 @@ getFilteredText(
     ::std::string const&                                                        text,
     ::Scripting::DependencyLocator&                                             locator
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::Scripting::Result<
-    ::Scripting::Promise<
-        ::std::variant<::std::string, ::std::vector<::ScriptModuleMinecraftServerUI::ScriptTextFilteringError>>>,
-    ::ScriptModuleMinecraft::ScriptInvalidActorError,
-    ::Scripting::EngineError>
-getFilteredText(
-    ::std::string const&                                                              functionName,
-    ::Scripting::ScriptObjectFactory&                                                 factory,
-    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> const scriptPlayer,
-    ::std::string const&                                                              text,
-    ::Scripting::DependencyLocator&                                                   locator
-);
-#endif
 
 MCNAPI ::cereal::DynamicValue toObject(
     ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptObservableCallback> const& binding
@@ -137,7 +120,7 @@ MCNAPI ::Scripting::EnumBinding bindScriptDataDrivenScreenClosedReason();
 MCNAPI ::Scripting::EnumBinding bindScriptFormVisibilityErrorReason();
 
 #if defined(LL_PLAT_A)
-MCNAPI ::cereal::DynamicValue toObject(bool const binding);
+MCNAPI ::cereal::DynamicValue toObject(bool binding);
 
 MCNAPI ::cereal::DynamicValue toObject(::std::string const& binding);
 

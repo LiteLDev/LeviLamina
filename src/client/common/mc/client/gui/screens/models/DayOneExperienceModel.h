@@ -53,13 +53,9 @@ public:
 
     MCNAPI bool _initOptionsParser();
 
-#if defined(LL_PLAT_C)
     MCNAPI void convertLegacyWorld(uint worldIndex, ::std::function<void()> failureCallback);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void convertLegacyWorld(uint const worldIndex, ::std::function<void()> failureCallback);
-
     MCNAPI void exitDayOneExperience(int screensToPop);
 #endif
 

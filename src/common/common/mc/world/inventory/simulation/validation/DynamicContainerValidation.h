@@ -36,7 +36,6 @@ public:
     virtual int getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const
         /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int,
@@ -44,17 +43,6 @@ public:
         int                    amount,
         bool                   isInternalTransfer
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool isItemAllowedInSlot(
-        ::ContainerScreenContext const& screenContext,
-        int const,
-        ::ItemStackBase const& item,
-        int const              amount,
-        bool                   isInternalTransfer
-    ) const /*override*/;
-#endif
 
     virtual int
     getAllowedAddCount(::ContainerScreenContext const& screenContext, ::ItemStackBase const& itemInSlot) const
@@ -114,25 +102,14 @@ public:
 
     MCNAPI int $getContainerSize(::ContainerScreenContext const& screenContext, ::Container const& container) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool $isItemAllowedInSlot(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int,
         ::ItemStackBase const& item,
         int                    amount,
         bool                   isInternalTransfer
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $isItemAllowedInSlot(
-        ::ContainerScreenContext const& screenContext,
-        int const,
-        ::ItemStackBase const& item,
-        int const              amount,
-        bool                   isInternalTransfer
-    ) const;
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     int $getAllowedAddCount(::ContainerScreenContext const& screenContext, ::ItemStackBase const& itemInSlot) const;

@@ -200,24 +200,19 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void setSerializedUseClassicSkin(bool usage);
 
-    MCNAPI void setTintMap(::SharedTypes::persona::PieceType const pieceType, ::TintMapColor const& tintMap);
+    MCNAPI void setTintMap(::SharedTypes::persona::PieceType pieceType, ::TintMapColor const& tintMap);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void setTintMapColor(::SharedTypes::persona::PieceType pieceType, ::mce::Color const& color, ushort channel);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    setTintMapColor(::SharedTypes::persona::PieceType const pieceType, ::mce::Color const& color, ushort channel);
-
     MCNAPI void setUseClassicSkin(bool usage);
 #endif
 
     MCNAPI ::Json::Value toJSONObject(bool allowInvalid, bool includeUnsupported) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool _doesSerializedPieceContainFlag(::Json::Value const& serializedPiece, char const flagToCheckFor) const;
+    MCNAPI bool _doesSerializedPieceContainFlag(::Json::Value const& serializedPiece, char flagToCheckFor) const;
 
     MCNAPI bool _isSerializedPieceEmpty(::Json::Value const& serializedPiece) const;
 #endif

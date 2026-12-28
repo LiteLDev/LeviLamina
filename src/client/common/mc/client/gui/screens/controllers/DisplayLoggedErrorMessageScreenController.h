@@ -6,11 +6,11 @@
 #include "mc/client/gui/DirtyFlag.h"
 #include "mc/client/gui/SceneType.h"
 #include "mc/client/gui/screens/controllers/MinecraftScreenController.h"
+#include "mc/client/store/DisplayLoggedError.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
-struct DisplayLoggedError;
 struct LinksToStyle;
 // clang-format on
 

@@ -39,7 +39,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BlockRandomTickEvent(::BlockSource& region, ::BlockPos const pos, ::Random& random);
+    MCNAPI BlockRandomTickEvent(::BlockSource& region, ::BlockPos pos, ::Random& random);
 
     MCNAPI bool isClientSide() const;
 #endif
@@ -65,7 +65,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const pos, ::Random& random);
+    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos pos, ::Random& random);
 #endif
     // NOLINTEND
 

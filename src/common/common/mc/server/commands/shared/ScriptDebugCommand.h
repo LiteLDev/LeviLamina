@@ -105,7 +105,7 @@ public:
 #endif
     // NOLINTEND
 };
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
 
 // clang-format off
 template <>

@@ -109,7 +109,7 @@ public:
 
     small_vector_base(::Bedrock::small_vector_base<T0>&&);
 
-    explicit small_vector_base(uint const);
+    explicit small_vector_base(uint);
 
     ~small_vector_base() = default;
     // NOLINTEND
@@ -124,7 +124,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void reserve(uint const amount);
+    MCNAPI void reserve(uint amount);
 #endif
     // NOLINTEND
 };
@@ -341,13 +341,7 @@ public:
             ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 150>>>&&
     );
 
-#if !defined(LL_PLAT_A)
     explicit small_vector_base(uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit small_vector_base(uint const);
-#endif
 
     ~small_vector_base() = default;
     // NOLINTEND
@@ -478,13 +472,7 @@ public:
 
     small_vector_base(::Bedrock::small_vector_base<::std::string>&&);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector_base(uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit small_vector_base(uint const);
-#endif
 
     ~small_vector_base() = default;
     // NOLINTEND
@@ -598,13 +586,7 @@ public:
 
     small_vector_base(::Bedrock::small_vector_base<::Puv::internal::PathElement>&&);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector_base(uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit small_vector_base(uint const);
-#endif
 
     ~small_vector_base() = default;
     // NOLINTEND

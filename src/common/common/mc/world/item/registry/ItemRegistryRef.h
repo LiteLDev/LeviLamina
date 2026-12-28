@@ -195,13 +195,9 @@ public:
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::WeakPtr<::Item> getItem(::HashedString const& id) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::WeakPtr<::Item> getItem(short itemId) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakPtr<::Item> getItem(short itemId) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::WeakPtr<::Item> getItem(short const itemId) const;
-
     MCNAPI int getItemCount() const;
 
     MCNAPI uint getMaxItemID() const;
@@ -316,16 +312,10 @@ public:
     ) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI uint64 remapToFullLegacyNameByHash(uint64 const newHash) const;
+    MCNAPI uint64 remapToFullLegacyNameByHash(uint64 newHash) const;
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI uint64 remapToLegacyNameByHash(uint64 newHash) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI uint64 remapToLegacyNameByHash(uint64 const newHash) const;
-#endif
 
     MCNAPI void setCheckForItemWorldCompatibility(bool value) const;
 

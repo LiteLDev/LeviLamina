@@ -3,25 +3,38 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
 #include "mc/client/gui/oreui/rendering/IRenderingBackendTextureService.h"
+#endif
 #include "mc/client/gui/oreui/rendering/IRenderingBackendTextureStorage.h"
+#if defined(LL_PLAT_C)
 #include "mc/deps/core/checked_resource_service/ClientResourcePointer.h"
 #include "mc/deps/minecraft_renderer/resources/ClientTexture.h"
 #include "mc/deps/renderer/hal/interface/SamplerStateDescription.h"
+#endif
 #include "mc/external/gameface/renoir/DepthStencilTextureObject.h"
 #include "mc/external/gameface/renoir/Sampler2DObject.h"
 #include "mc/external/gameface/renoir/Texture2DObject.h"
+#if defined(LL_PLAT_C)
 #include "mc/external/render_dragon/resources/ResourcePointer.h"
 #include "mc/external/render_dragon/resources/TextureDescription.h"
+#endif
 #include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace Gameface { class IRenderingBackendTextureService; }
+#endif
 namespace Gameface { class TemporaryTextureHolder; }
 namespace Gameface { struct BackendTextureStorageDependencies; }
 namespace Gameface { struct VisitedRenderTarget; }
 namespace Gameface { struct VisitedSampler; }
 namespace Gameface { struct VisitedTexture; }
+#if defined(LL_PLAT_A)
+namespace mce { struct ClientTexture; }
+namespace mce { struct SamplerStateDescription; }
+#endif
 namespace renoir { struct DepthStencilTexture; }
 namespace renoir { struct Sampler2D; }
 namespace renoir { struct SetPSSamplersCmd; }
@@ -104,46 +117,18 @@ public:
         ::renoir::Texture2DObject const& object
     ) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void
     wrapUserTexture(uint64 id, ::renoir::Texture2D const& description, ::renoir::Texture2DObject object) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void wrapUserTexture(
-        uint64                          id,
-        ::renoir::Texture2D const&      description,
-        ::renoir::Texture2DObject const object
-    ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void createTexture(
         ::renoir::Texture2DObject  object,
         ::renoir::Texture2D const& description,
         void const*                data,
         uint                       dataLen
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void createTexture(
-        ::renoir::Texture2DObject const object,
-        ::renoir::Texture2D const&      description,
-        void const*                     data,
-        uint const                      dataLen
-    ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void destroyTexture(::renoir::Texture2DObject object) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void destroyTexture(::renoir::Texture2DObject const object) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void updateTexture(
         ::renoir::Texture2DObject  object,
         ::renoir::Texture2D const& description,
@@ -151,56 +136,17 @@ public:
         void const**               newBytes,
         uint                       count
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void updateTexture(
-        ::renoir::Texture2DObject const object,
-        ::renoir::Texture2D const&      description,
-        ::renoir::UpdateBox*            boxes,
-        void const**                    newBytes,
-        uint const                      count
-    ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void createDepthStencilTexture(
         ::renoir::DepthStencilTextureObject  object,
         ::renoir::DepthStencilTexture const& description
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void createDepthStencilTexture(
-        ::renoir::DepthStencilTextureObject const object,
-        ::renoir::DepthStencilTexture const&      description
-    ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void destroyDepthStencilTexture(::renoir::DepthStencilTextureObject object) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void destroyDepthStencilTexture(::renoir::DepthStencilTextureObject const object) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void createSampler2D(::renoir::Sampler2DObject object, ::renoir::Sampler2D const& description) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void
-    createSampler2D(::renoir::Sampler2DObject const object, ::renoir::Sampler2D const& description) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void destroySampler2D(::renoir::Sampler2DObject object) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void destroySampler2D(::renoir::Sampler2DObject const object) /*override*/;
-#endif
 
 #if defined(LL_PLAT_C)
     virtual void visitRenderTarget(
@@ -250,7 +196,13 @@ public:
     ) /*override*/;
 #endif
 
+#if defined(LL_PLAT_C)
     virtual ~TextureStorageImpl() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~TextureStorageImpl() /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -302,42 +254,17 @@ public:
         ::renoir::Texture2DObject const& object
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void $wrapUserTexture(uint64 id, ::renoir::Texture2D const& description, ::renoir::Texture2DObject object);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    $wrapUserTexture(uint64 id, ::renoir::Texture2D const& description, ::renoir::Texture2DObject const object);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $createTexture(
         ::renoir::Texture2DObject  object,
         ::renoir::Texture2D const& description,
         void const*                data,
         uint                       dataLen
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $createTexture(
-        ::renoir::Texture2DObject const object,
-        ::renoir::Texture2D const&      description,
-        void const*                     data,
-        uint const                      dataLen
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $destroyTexture(::renoir::Texture2DObject object);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $destroyTexture(::renoir::Texture2DObject const object);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $updateTexture(
         ::renoir::Texture2DObject  object,
         ::renoir::Texture2D const& description,
@@ -345,55 +272,17 @@ public:
         void const**               newBytes,
         uint                       count
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $updateTexture(
-        ::renoir::Texture2DObject const object,
-        ::renoir::Texture2D const&      description,
-        ::renoir::UpdateBox*            boxes,
-        void const**                    newBytes,
-        uint const                      count
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $createDepthStencilTexture(
         ::renoir::DepthStencilTextureObject  object,
         ::renoir::DepthStencilTexture const& description
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $createDepthStencilTexture(
-        ::renoir::DepthStencilTextureObject const object,
-        ::renoir::DepthStencilTexture const&      description
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $destroyDepthStencilTexture(::renoir::DepthStencilTextureObject object);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $destroyDepthStencilTexture(::renoir::DepthStencilTextureObject const object);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $createSampler2D(::renoir::Sampler2DObject object, ::renoir::Sampler2D const& description);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $createSampler2D(::renoir::Sampler2DObject const object, ::renoir::Sampler2D const& description);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $destroySampler2D(::renoir::Sampler2DObject object);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $destroySampler2D(::renoir::Sampler2DObject const object);
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void $visitRenderTarget(

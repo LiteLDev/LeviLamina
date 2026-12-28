@@ -22,38 +22,22 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI BitStream();
 
-    MCNAPI BitStream(uchar* _data, uint const lengthInBytes, bool _copyData);
+    MCNAPI BitStream(uchar* _data, uint lengthInBytes, bool _copyData);
 
     MCNAPI ~BitStream();
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool AddBitsAndReallocate(uint numberOfBitsToWrite);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool AddBitsAndReallocate(uint const numberOfBitsToWrite);
-
-    MCNAPI void IgnoreBytes(uint const numberOfBytes);
+    MCNAPI void IgnoreBytes(uint numberOfBytes);
 
     MCNAPI void PadWithZeroToByteLength(uint bytes);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool Read(char* outByteArray, uint numberOfBytes);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool Read(char* outByteArray, uint const numberOfBytes);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI bool ReadAlignedBytes(uchar* inOutByteArray, uint numberOfBytesToRead);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool ReadAlignedBytes(uchar* inOutByteArray, uint const numberOfBytesToRead);
-#endif
 
     MCNAPI bool ReadAlignedVar16(char* inOutByteArray);
 
@@ -63,25 +47,17 @@ public:
     MCNAPI bool ReadAlignedVar8(char* inOutByteArray);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool ReadBits(uchar* inOutByteArray, uint numberOfBitsToRead, bool alignBitsToRight);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool ReadBits(uchar* inOutByteArray, uint numberOfBitsToRead, bool const alignBitsToRight);
-
     MCNAPI void Reset();
 
     MCNAPI void ResetReadPointer();
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void Write(char const* inputByteArray, uint numberOfBytes);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void Write(char const* inputByteArray, uint const numberOfBytes);
-
     MCNAPI void Write(::RakNet::BitStream& bitStream, uint numberOfBits);
 #endif
 
@@ -93,13 +69,7 @@ public:
     MCNAPI void Write1();
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void WriteAlignedBytes(uchar const* inByteArray, uint numberOfBytesToWrite);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void WriteAlignedBytes(uchar const* inByteArray, uint const numberOfBytesToWrite);
-#endif
 
     MCNAPI void WriteAlignedVar16(char const* inByteArray);
 
@@ -109,13 +79,7 @@ public:
     MCNAPI void WriteAlignedVar8(char const* inByteArray);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void WriteBits(uchar const* inByteArray, uint numberOfBitsToWrite, bool rightAlignedBits);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void WriteBits(uchar const* inByteArray, uint numberOfBitsToWrite, bool const rightAlignedBits);
-#endif
     // NOLINTEND
 
 public:
@@ -127,13 +91,7 @@ public:
 
     BitStream(::RakNet::BitStream const&) = default;
 
-#if !defined(LL_PLAT_A)
     explicit BitStream(uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit BitStream(uint const);
-#endif
 
 #if !defined(LL_PLAT_A)
     BitStream(uchar* _data, uint lengthInBytes, bool _copyData);
@@ -150,7 +108,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI static bool IsNetworkOrderInternal();
 
-    MCNAPI static void ReverseBytes(uchar* inByteArray, uchar* inOutByteArray, uint const length);
+    MCNAPI static void ReverseBytes(uchar* inByteArray, uchar* inOutByteArray, uint length);
 #endif
     // NOLINTEND
 
@@ -160,7 +118,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(uchar* _data, uint const lengthInBytes, bool _copyData);
+    MCNAPI void* $constructor(uchar* _data, uint lengthInBytes, bool _copyData);
 #endif
     // NOLINTEND
 

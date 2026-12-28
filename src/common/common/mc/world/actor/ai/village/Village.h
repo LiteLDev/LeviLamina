@@ -127,7 +127,6 @@ public:
     MCNAPI bool _findAvailablePOI(uint64 index, ::Level& level, ::Random& random, ::ActorUniqueID id);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool _findSpawnPointForRaid(
         ::Vec3& outSpawnPoint,
         float   distanceTolerance,
@@ -135,17 +134,6 @@ public:
         bool    snapToSurface,
         bool    outsideOfVillage
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool _findSpawnPointForRaid(
-        ::Vec3&     outSpawnPoint,
-        float const distanceTolerance,
-        float const boundsScaling,
-        bool        snapToSurface,
-        bool        outsideOfVillage
-    ) const;
-#endif
 
     MCNAPI ::BlockSource*
     _findSpawnableRegion(::Vec3 spawnPosition, int xzSpreadDistance, bool& outHasSpawnAreaLoaded) const;
@@ -223,13 +211,7 @@ public:
 
     MCNAPI bool hasSpecificDweller(::DwellerRole role, ::ActorUniqueID const& id) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI int modifyStanding(::ActorUniqueID const& playerID, int delta);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI int modifyStanding(::ActorUniqueID const& playerID, int const delta);
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::std::_List_iterator<

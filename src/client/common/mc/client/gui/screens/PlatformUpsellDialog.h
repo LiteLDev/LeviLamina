@@ -19,13 +19,7 @@ public:
     virtual ~PlatformUpsellDialog();
 #endif
 
-#if defined(LL_PLAT_C)
     virtual void show(::std::shared_ptr<::Social::User>, ::std::function<void(bool)>) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void show(::std::shared_ptr<::Social::User> const, ::std::function<void(bool)>) = 0;
-#endif
     // NOLINTEND
 
 public:

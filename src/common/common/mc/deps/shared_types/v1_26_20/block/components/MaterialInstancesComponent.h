@@ -55,7 +55,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI ~MaterialInstance();
+        MCAPI ~MaterialInstance();
 #endif
 
         LL_PLATVAL_CA(MCAPI, MCNAPI)
@@ -68,7 +68,7 @@ public:
         // destructor thunk
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI void $destructor();
+        MCFOLD void $destructor();
 #endif
         // NOLINTEND
     };

@@ -69,13 +69,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ~ResourcePointer();
 
-#if defined(LL_PLAT_C)
     MCNAPI bool isValid(::mce::ValidityCheckType validityCheckType) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool isValid(::mce::ValidityCheckType const validityCheckType) const;
-#endif
     // NOLINTEND
 
 public:

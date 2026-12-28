@@ -701,25 +701,11 @@ public:
     virtual void navigateToPurchaseOfferScreen(::StoreCatalogItem& item, ::StoreNavigationOrigin) /*override*/;
 
     virtual void navigateToDressingRoomOfferScreen(::std::string const& offerId) /*override*/;
-#endif
 
-#if defined(LL_PLAT_C)
     virtual bool navigateToProfileScreen(::std::string const&, bool preventProgressScreen) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual bool navigateToProfileScreen(::std::string const&, bool const preventProgressScreen) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void navigateToServersScreen(bool calledFromHyperlink) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void navigateToServersScreen(bool const calledFromHyperlink) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual void navigateToHowToPlayScreen(::std::string const& startTopic) /*override*/;
 
     virtual void navigateToMarketplacePassPDPScreen(::MarketplacePassTabIndex tabIndex) /*override*/;
@@ -911,17 +897,9 @@ public:
     virtual ::PixelCalc const& getDpadScale() const /*override*/;
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::DateManager const> getDateManager() const /*override*/;
-#endif
 
-#if defined(LL_PLAT_C)
     virtual void addOverrideHoursToDateTime(uint hoursToAdd) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void addOverrideHoursToDateTime(uint const hoursToAdd) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual ::ToastManager& getToastManager() /*override*/;
 
     virtual ::ClipboardProxy<::ApplicationSignal::ClipboardCopy, ::ApplicationSignal::ClipboardPasteRequest>&
@@ -962,23 +940,12 @@ public:
     virtual ::OreUI::Router const& getCurrentUIRouter() const /*override*/;
 
     virtual ::OreUI::ITelemetry& getOreUITelemetry() /*override*/;
-#endif
 
-#if defined(LL_PLAT_C)
     virtual ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> prepareSceneFor(
         ::ui::SceneType                                       sceneTypeToFind,
         ::std::function<::std::shared_ptr<::AbstractScene>()> createScreenCallback
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> prepareSceneFor(
-        ::ui::SceneType const                                 sceneTypeToFind,
-        ::std::function<::std::shared_ptr<::AbstractScene>()> createScreenCallback
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual ::CachedScenes& getCachedScenes() /*override*/;
 
     virtual ::std::string getScreenName() const /*override*/;
@@ -1202,51 +1169,20 @@ public:
     ) /*override*/;
 
     virtual void setActiveFileStorageArea(::std::shared_ptr<::Core::FileStorageArea> storageArea) /*override*/;
-#endif
 
-#if defined(LL_PLAT_C)
     virtual void onExtendDiskSpace(
         bool                                            bSet,
         ::std::weak_ptr<::Core::FileStorageArea> const& storageAreaWeakPtr,
         uint64                                          freeSpace,
         ::std::function<void()>                         onHandledEventCallback
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void onExtendDiskSpace(
-        bool const                                      bSet,
-        ::std::weak_ptr<::Core::FileStorageArea> const& storageAreaWeakPtr,
-        uint64                                          freeSpace,
-        ::std::function<void()>                         onHandledEventCallback
-    ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void onLowDiskSpace(bool bSet, uint64 freeSpace) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void onLowDiskSpace(bool const bSet, uint64 freeSpace) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void onOutOfDiskSpace(bool bSet, uint64 freeSpace) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void onOutOfDiskSpace(bool const bSet, uint64 freeSpace) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void onCriticalDiskError(bool bSet, ::Core::LevelStorageState const& errorCode) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void onCriticalDiskError(bool const bSet, ::Core::LevelStorageState const& errorCode) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual void onLevelCorrupt() /*override*/;
 
     virtual void onGameModeChanged() /*override*/;
@@ -1367,25 +1303,13 @@ public:
     virtual ::LatencyGraphDisplay* getLatencyGraphDisplay() const /*override*/;
 
     virtual ::PlayerCapabilities::IClientController const& getClientCapabilities() const /*override*/;
-#endif
 
-#if defined(LL_PLAT_C)
     virtual ::cg::math::Rect<float> calculateViewPortModifiers(
         ::SubClientId          clientId,
         uint64                 clientCount,
         ::SplitScreenDirection splitScreenConfiguration
     ) const /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::cg::math::Rect<float> calculateViewPortModifiers(
-        ::SubClientId const          clientId,
-        uint64 const                 clientCount,
-        ::SplitScreenDirection const splitScreenConfiguration
-    ) const /*override*/;
-#endif
-
-#if !defined(LL_PLAT_S)
     virtual ::std::weak_ptr<::IClientInstance> getWeakPtrToThis() /*override*/;
 
     virtual ::ClientRequirementVerifier const& getClientRequirementVerifier() const /*override*/;
@@ -1495,14 +1419,8 @@ public:
     );
 
     MCNAPI void _perspectiveOptionChanged(::Option const&);
-#endif
 
-#if defined(LL_PLAT_C)
-    MCAPI void _requestLeaveGameImpl(bool switchScreen, bool sync);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _requestLeaveGameImpl(bool const switchScreen, bool const sync);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _requestLeaveGameImpl(bool switchScreen, bool sync);
 #endif
 
 #if defined(LL_PLAT_C)
@@ -1836,25 +1754,11 @@ public:
     MCNAPI void $navigateToPurchaseOfferScreen(::StoreCatalogItem& item, ::StoreNavigationOrigin);
 
     MCNAPI void $navigateToDressingRoomOfferScreen(::std::string const& offerId);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool $navigateToProfileScreen(::std::string const&, bool preventProgressScreen);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool $navigateToProfileScreen(::std::string const&, bool const preventProgressScreen);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $navigateToServersScreen(bool calledFromHyperlink);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $navigateToServersScreen(bool const calledFromHyperlink);
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void $navigateToHowToPlayScreen(::std::string const& startTopic);
 
     MCNAPI void $navigateToMarketplacePassPDPScreen(::MarketplacePassTabIndex tabIndex);
@@ -2045,17 +1949,9 @@ public:
     MCNAPI ::PixelCalc const& $getDpadScale() const;
 
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::DateManager const> $getDateManager() const;
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void $addOverrideHoursToDateTime(uint hoursToAdd);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $addOverrideHoursToDateTime(uint const hoursToAdd);
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::ToastManager& $getToastManager();
 
     MCNAPI ::ClipboardProxy<::ApplicationSignal::ClipboardCopy, ::ApplicationSignal::ClipboardPasteRequest>&
@@ -2096,23 +1992,12 @@ public:
     MCNAPI ::OreUI::Router const& $getCurrentUIRouter() const;
 
     MCNAPI ::OreUI::ITelemetry& $getOreUITelemetry();
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> $prepareSceneFor(
         ::ui::SceneType                                       sceneTypeToFind,
         ::std::function<::std::shared_ptr<::AbstractScene>()> createScreenCallback
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> $prepareSceneFor(
-        ::ui::SceneType const                                 sceneTypeToFind,
-        ::std::function<::std::shared_ptr<::AbstractScene>()> createScreenCallback
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::CachedScenes& $getCachedScenes();
 
     MCNAPI ::std::string $getScreenName() const;
@@ -2335,51 +2220,20 @@ public:
     );
 
     MCNAPI void $setActiveFileStorageArea(::std::shared_ptr<::Core::FileStorageArea> storageArea);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void $onExtendDiskSpace(
         bool                                            bSet,
         ::std::weak_ptr<::Core::FileStorageArea> const& storageAreaWeakPtr,
         uint64                                          freeSpace,
         ::std::function<void()>                         onHandledEventCallback
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $onExtendDiskSpace(
-        bool const                                      bSet,
-        ::std::weak_ptr<::Core::FileStorageArea> const& storageAreaWeakPtr,
-        uint64                                          freeSpace,
-        ::std::function<void()>                         onHandledEventCallback
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $onLowDiskSpace(bool bSet, uint64 freeSpace);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $onLowDiskSpace(bool const bSet, uint64 freeSpace);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $onOutOfDiskSpace(bool bSet, uint64 freeSpace);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $onOutOfDiskSpace(bool const bSet, uint64 freeSpace);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $onCriticalDiskError(bool bSet, ::Core::LevelStorageState const& errorCode);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $onCriticalDiskError(bool const bSet, ::Core::LevelStorageState const& errorCode);
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void $onLevelCorrupt();
 
     MCNAPI void $onGameModeChanged();
@@ -2501,25 +2355,13 @@ public:
     MCNAPI ::LatencyGraphDisplay* $getLatencyGraphDisplay() const;
 
     MCNAPI ::PlayerCapabilities::IClientController const& $getClientCapabilities() const;
-#endif
 
-#if defined(LL_PLAT_C)
-    MCAPI ::cg::math::Rect<float> $calculateViewPortModifiers(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::cg::math::Rect<float> $calculateViewPortModifiers(
         ::SubClientId          clientId,
         uint64                 clientCount,
         ::SplitScreenDirection splitScreenConfiguration
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::cg::math::Rect<float> $calculateViewPortModifiers(
-        ::SubClientId const          clientId,
-        uint64 const                 clientCount,
-        ::SplitScreenDirection const splitScreenConfiguration
-    ) const;
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::weak_ptr<::IClientInstance> $getWeakPtrToThis();
 
     MCNAPI ::ClientRequirementVerifier const& $getClientRequirementVerifier() const;

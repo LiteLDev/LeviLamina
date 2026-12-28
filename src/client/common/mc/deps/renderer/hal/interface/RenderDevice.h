@@ -37,10 +37,10 @@ public:
     MCNAPI ~RenderDevice();
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool checkFeatureSupport(::mce::RenderFeature const renderFeature) const;
+    MCNAPI bool checkFeatureSupport(::mce::RenderFeature renderFeature) const;
 
     MCNAPI ::mce::SampleDescription getClosestSupportedSampleDescription(
-        ::mce::TextureFormat const      textureFormat,
+        ::mce::TextureFormat            textureFormat,
         ::mce::SampleDescription const& sampleDescription
     ) const;
 

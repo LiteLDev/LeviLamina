@@ -55,13 +55,7 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         IntermediateStorage(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot);
-#endif
-
-#if defined(LL_PLAT_A)
-        IntermediateStorage(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot const);
-#endif
         // NOLINTEND
 
     public:

@@ -27,13 +27,7 @@ MCNAPI ::std::pair<::Vec2, ::KnockbackParameters> getKnockbackDirectionAndParame
     ::Vec3 const&  attackerAimDirection
 );
 
-#if !defined(LL_PLAT_A)
 MCNAPI float getScaledKnockbackForce(::Actor const& actor, float knockbackPower);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI float getScaledKnockbackForce(::Actor const& actor, float const knockbackPower);
-#endif
 
 MCNAPI bool shouldReceiveKnockback(::Mob const& mob);
 

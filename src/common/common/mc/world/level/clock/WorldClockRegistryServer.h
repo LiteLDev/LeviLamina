@@ -72,19 +72,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI WorldClockRegistryServer(
         ::cereal::ReflectionCtx&                            cerealContext,
         ::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI WorldClockRegistryServer(
-        ::cereal::ReflectionCtx&                                  cerealContext,
-        ::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator
-    );
-#endif
 
     MCNAPI bool loadData(::LevelStorage const& levelStorage);
 
@@ -117,19 +108,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::cereal::ReflectionCtx&                            cerealContext,
         ::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::cereal::ReflectionCtx&                                  cerealContext,
-        ::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator
-    );
-#endif
     // NOLINTEND
 
 public:

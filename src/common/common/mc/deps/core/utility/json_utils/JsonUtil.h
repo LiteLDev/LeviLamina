@@ -816,19 +816,8 @@ getMemberByCaseInsensitiveNameConst(::Json::Value const& node, ::std::string_vie
 MCNAPI ::std::map<::HashedString, ::std::map<::SemVersion, ::std::shared_ptr<::JsonUtil::JsonSchemaNodeBase>>>&
 getSchemaMap();
 
-#if !defined(LL_PLAT_A)
 MCNAPI bool
 parseItem(::std::string& outItemName, ::std::string& outItemNamespace, int& inoutItemAux, ::std::string_view inString);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool parseItem(
-    ::std::string&           outItemName,
-    ::std::string&           outItemNamespace,
-    int&                     inoutItemAux,
-    ::std::string_view const inString
-);
-#endif
 
 MCNAPI bool parseItemColor(::ItemColor& outColor, ::Json::Value const& root);
 
@@ -912,15 +901,11 @@ MCNAPI bool parseBannerBlockType(::BannerBlockType& outType, ::Json::Value const
 MCNAPI bool parseRange(::Json::Value const& root, float& outMin, float& outMax);
 
 MCNAPI bool parseVec4(::Vec4& outVec, ::Json::Value const& root);
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI ::Json::Value patchJson(::Json::Value const& base, ::Json::Value const& patch, char terminator);
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::Json::Value patchJson(::Json::Value const& base, ::Json::Value const& patch, char const terminator);
-
 MCNAPI void buildActorGoalSchema(
     ::std::shared_ptr<
         ::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::SharedTypes::v1_26_10::WorkGoalDefinition>>& root,

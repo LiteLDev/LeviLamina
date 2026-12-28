@@ -59,13 +59,7 @@ public:
 
     MCNAPI ::std::vector<::std::shared_ptr<::PackContentItem>> _getAllSelectedItems() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void _save(bool shouldSaveAll);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _save(bool const shouldSaveAll);
-#endif
 
     MCNAPI void getSortedSelectedContent(
         ::std::vector<::PackInstanceId>&                     modelManagerIdentities,

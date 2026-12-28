@@ -30,28 +30,16 @@ public:
         // member functions
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-        MCNAPI explicit ScopedItemRegistry(::ItemRegistryRef const registryRef);
+        MCNAPI explicit ScopedItemRegistry(::ItemRegistryRef registryRef);
 #endif
 
-#if !defined(LL_PLAT_A)
-        MCAPI explicit ScopedItemRegistry(::std::weak_ptr<::ItemRegistry> registry);
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI explicit ScopedItemRegistry(::std::weak_ptr<::ItemRegistry> const registry);
-#endif
+        LL_PLATVAL_CA(MCAPI, MCNAPI) explicit ScopedItemRegistry(::std::weak_ptr<::ItemRegistry> registry);
 
         LL_PLATVAL_CA(MCAPI, MCNAPI) ~ScopedItemRegistry();
 
         MCNAPI void _reset();
 
-#if !defined(LL_PLAT_A)
         MCNAPI void construct(::ItemRegistryRef registryRef);
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void construct(::ItemRegistryRef const registryRef);
-#endif
         // NOLINTEND
 
     public:
@@ -76,29 +64,17 @@ public:
     public:
         // static functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI static ::std::shared_ptr<void> create(::ItemRegistryRef registryRef);
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI static ::std::shared_ptr<void> create(::ItemRegistryRef const registryRef);
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(::ItemRegistryRef const registryRef);
+        MCNAPI void* $constructor(::ItemRegistryRef registryRef);
 #endif
 
-#if !defined(LL_PLAT_A)
-        MCAPI void* $constructor(::std::weak_ptr<::ItemRegistry> registry);
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(::std::weak_ptr<::ItemRegistry> const registry);
-#endif
+        LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::weak_ptr<::ItemRegistry> registry);
         // NOLINTEND
 
     public:
@@ -117,8 +93,6 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::weak_ptr<::ItemRegistry>& mThreadLocalRegistry();
-#endif
     // NOLINTEND
 };

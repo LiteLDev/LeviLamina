@@ -51,18 +51,9 @@ MCNAPI ::std::optional<::std::string> getExtension(::std::string const& url);
 MCNAPI bool getIPv4LabelValues(::std::string const& ipAddrStr, ::std::vector<uint64>& outLabels);
 
 MCNAPI bool getIPv6LabelValues(::std::string const& ipAddrStr, ::std::vector<uint64>& outLabels);
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI ::std::vector<::std::pair<::std::string_view, ::std::string_view>> getQueryParameters(::std::string_view url);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::std::vector<::std::pair<::std::string_view, ::std::string_view>>
-getQueryParameters(::std::string_view const url);
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::string getUncompressedIPv6Address(::std::string const& ipAddrStr);
 
 MCNAPI bool isAddressLocalhost(::std::string const& ipAddrStr);
@@ -89,7 +80,7 @@ MCNAPI ::std::optional<::std::string> urlDecode(::std::string_view value, bool r
 #if defined(LL_PLAT_A)
 MCNAPI ::std::optional<::std::string_view> getQueryParameterValue(
     ::std::vector<::std::pair<::std::string_view, ::std::string_view>> const& params,
-    ::std::string_view const                                                  key
+    ::std::string_view                                                        key
 );
 
 MCNAPI bool isCurrentPlatformIPv6Compatible();
@@ -98,7 +89,7 @@ MCNAPI bool isValidAbsoluteUrl(::std::string const& url);
 
 MCNAPI bool isValidIPAndPort(::std::string const& ipAddress, int port);
 
-MCNAPI ::std::vector<::std::string_view> splitPathIntoSegments(::std::string_view const path);
+MCNAPI ::std::vector<::std::string_view> splitPathIntoSegments(::std::string_view path);
 
 MCNAPI ::std::optional<::std::string> urlDecode(::std::string const& value, bool replacePlusWithSpace);
 

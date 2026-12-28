@@ -69,7 +69,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CommandSelectorBase();
+    MCAPI ~CommandSelectorBase();
 
 #if defined(LL_PLAT_A)
     MCNAPI void addFamilyFilter(::InvertableFilter<::std::string> const& filter);
@@ -81,18 +81,18 @@ public:
     MCNAPI void addGameModeFilter(::InvertableFilter<::GameType> const& filter);
 
     MCNAPI void addHasItemFilter(
-        ::std::string const&                       itemName,
-        ::std::optional<int> const                 auxValue,
-        ::CommandIntegerRange const&               quantity,
-        ::SharedTypes::Legacy::EquipmentSlot const equipmentSlot,
-        ::CommandIntegerRange const&               slot
+        ::std::string const&                 itemName,
+        ::std::optional<int>                 auxValue,
+        ::CommandIntegerRange const&         quantity,
+        ::SharedTypes::Legacy::EquipmentSlot equipmentSlot,
+        ::CommandIntegerRange const&         slot
     );
 
     MCNAPI void addHasPermissionFilters(::std::vector<::HasPermissionFilter> const& filters);
 
     MCNAPI void addHasPropertyFilter(
         ::HashedString const&                                                               propertyName,
-        bool const                                                                          inverted,
+        bool                                                                                inverted,
         ::std::optional<::std::variant<::CommandRationalRange, bool, ::std::string>> const& optionalValue
     );
 
@@ -129,7 +129,7 @@ public:
     MCNAPI bool hasName() const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isExpansionAllowed(::CommandOrigin const& origin) const;
+    MCAPI bool isExpansionAllowed(::CommandOrigin const& origin) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI bool isExplicitIdSelector() const;
@@ -194,18 +194,12 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCAPI static ::Vec3 const getFeetPos(int version, ::Actor const& entity);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::Vec3 const getFeetPos(int const version, ::Actor const& entity);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };

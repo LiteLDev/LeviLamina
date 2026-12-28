@@ -81,18 +81,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void
     _outputError(::CommandOutput& output, ::Util::ReplacementResults errorDetails, ::std::string const& itemName) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _outputError(
-        ::CommandOutput&                 output,
-        ::Util::ReplacementResults const errorDetails,
-        ::std::string const&             itemName
-    ) const;
-#endif
     // NOLINTEND
 
 public:

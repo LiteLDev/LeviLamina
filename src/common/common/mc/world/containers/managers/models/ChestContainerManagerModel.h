@@ -46,7 +46,7 @@ public:
         ::BlockActorType  blockActorType
     );
 
-    MCNAPI ChestContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+    MCNAPI ChestContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID uniqueID);
 
     MCNAPI void fireFullCobbleStoneEvent();
 #endif
@@ -92,7 +92,7 @@ public:
         ::BlockActorType  blockActorType
     );
 
-    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+    MCNAPI void* $constructor(::ContainerID containerId, ::Player& player, ::ActorUniqueID uniqueID);
 #endif
     // NOLINTEND
 

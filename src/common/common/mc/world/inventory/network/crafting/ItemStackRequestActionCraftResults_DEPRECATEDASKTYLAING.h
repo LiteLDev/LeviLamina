@@ -41,15 +41,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI explicit ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(::ItemInstance craftResult);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(::ItemInstance const craftResult);
-#endif
-
 #if !defined(LL_PLAT_S)
+    MCNAPI explicit ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(::ItemInstance craftResult);
+
     MCNAPI ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(
         ::std::vector<::ItemInstance> const& craftResults,
         uchar                                numCrafts
@@ -90,15 +84,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI void* $constructor(::ItemInstance craftResult);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ItemInstance const craftResult);
-#endif
-
 #if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ItemInstance craftResult);
+
     MCNAPI void* $constructor(::std::vector<::ItemInstance> const& craftResults, uchar numCrafts);
 #endif
 

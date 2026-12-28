@@ -81,13 +81,9 @@ public:
 
     MCNAPI static ::std::string const getEditorName();
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::chrono::milliseconds getElapsedTime(::CodeBuilderPerformance::Stage stage);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::chrono::milliseconds getElapsedTime(::CodeBuilderPerformance::Stage const stage);
-
     MCNAPI static bool isAwaitingFirstCommandReceived();
 
     MCNAPI static bool isFirstSessionLaunch();
@@ -107,23 +103,13 @@ public:
     MCNAPI static void setEditorName(::std::string const& editorName);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static void setTimeStart(::CodeBuilderPerformance::Stage stage);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static void setTimeStart(::CodeBuilderPerformance::Stage const stage);
-
     MCNAPI static void setTutorialCached();
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string toString(::CodeBuilderPerformance::Stage stage);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::string toString(::CodeBuilderPerformance::Stage const stage);
-#endif
     // NOLINTEND
 
 public:

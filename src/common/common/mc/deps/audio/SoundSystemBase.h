@@ -61,45 +61,15 @@ public:
 
     virtual void mute(bool muted);
 
-#if !defined(LL_PLAT_A)
     virtual bool addListener(int handle);
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual bool addListener(int const handle);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void removeListener(int handle);
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void removeListener(int const handle);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void setListenerDirection(int listenerHandle, ::glm::vec3 const& forward, ::glm::vec3 const& up);
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void setListenerDirection(int const listenerHandle, ::glm::vec3 const& forward, ::glm::vec3 const& up);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void setListenerPos(int listenerHandle, float x, float y, float z);
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void setListenerPos(int const listenerHandle, float x, float y, float z);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void setListenerVelocity(int listenerHandle, float x, float y, float z);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setListenerVelocity(int const listenerHandle, float x, float y, float z);
-#endif
 
     virtual void setMainVolume(float vol);
 
@@ -270,7 +240,6 @@ public:
 
     virtual void update(float elapsedTime);
 
-#if !defined(LL_PLAT_A)
     virtual uint64 registerLoop(
         ::SoundItem const&                          soundItem,
         ::std::weak_ptr<::SoundEvent>               soundEvent,
@@ -279,18 +248,6 @@ public:
         float                                       fadeInDuration,
         float                                       fadeOutDuration
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual uint64 registerLoop(
-        ::SoundItem const&                          soundItem,
-        ::std::weak_ptr<::SoundEvent> const         soundEvent,
-        ::std::string const&                        eventName,
-        ::std::function<void(::LoopingSoundState&)> getSoundState,
-        float                                       fadeInDuration,
-        float                                       fadeOutDuration
-    );
-#endif
 
     virtual void unregisterLoop(uint64 handle, bool hard);
 
@@ -409,49 +366,17 @@ public:
     MCNAPI void $enable(bool status);
 
     MCNAPI void $mute(bool muted);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool $addListener(int handle);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool $addListener(int const handle);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $removeListener(int handle);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $removeListener(int const handle);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $setListenerDirection(int listenerHandle, ::glm::vec3 const& forward, ::glm::vec3 const& up);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $setListenerDirection(int const listenerHandle, ::glm::vec3 const& forward, ::glm::vec3 const& up);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $setListenerPos(int listenerHandle, float x, float y, float z);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $setListenerPos(int const listenerHandle, float x, float y, float z);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $setListenerVelocity(int listenerHandle, float x, float y, float z);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $setListenerVelocity(int const listenerHandle, float x, float y, float z);
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void $setMainVolume(float vol);
 
     MCNAPI void $setMusicVolume(float vol);
@@ -632,9 +557,7 @@ public:
     MCNAPI void $pauseMusic(bool paused);
 
     MCNAPI void $update(float elapsedTime);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI uint64 $registerLoop(
         ::SoundItem const&                          soundItem,
         ::std::weak_ptr<::SoundEvent>               soundEvent,
@@ -643,20 +566,7 @@ public:
         float                                       fadeInDuration,
         float                                       fadeOutDuration
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI uint64 $registerLoop(
-        ::SoundItem const&                          soundItem,
-        ::std::weak_ptr<::SoundEvent> const         soundEvent,
-        ::std::string const&                        eventName,
-        ::std::function<void(::LoopingSoundState&)> getSoundState,
-        float                                       fadeInDuration,
-        float                                       fadeOutDuration
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void $unregisterLoop(uint64 handle, bool hard);
 
     MCNAPI void $displayDebugStats(::std::string& debugOutputFormat) const;

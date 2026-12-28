@@ -37,9 +37,7 @@ MCNAPI ::std::string encodeBase64(::ResourceLocation const& resourceLocation);
 MCNAPI ::gsl::span<::std::string const> getFileTypeExtensions(::ResourceLoaders::ResourceFileType fileType);
 
 MCNAPI ::ResourceLocation getRawResourceLocation(::ResourceLocation const& resourceLocation);
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI ::nonstd::expected<::mce::Image, ::std::error_condition> loadImageWithoutExtension(
     ::ResourceLocation const&           imageResourceLocation,
     ::std::optional<::mce::ImageFormat> desiredImageFormat,
@@ -48,12 +46,6 @@ MCNAPI ::nonstd::expected<::mce::Image, ::std::error_condition> loadImageWithout
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::nonstd::expected<::mce::Image, ::std::error_condition> loadImageWithoutExtension(
-    ::ResourceLocation const&                 imageResourceLocation,
-    ::std::optional<::mce::ImageFormat> const desiredImageFormat,
-    bool                                      splitAsArray
-);
-
 MCNAPI void clearLoaders();
 
 MCNAPI ::std::pair<int, ::std::string_view>

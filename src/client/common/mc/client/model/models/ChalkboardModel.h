@@ -34,13 +34,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI explicit ChalkboardModel(::GeometryPtr source);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI explicit ChalkboardModel(::GeometryPtr const source);
-
     MCNAPI void showLegs(bool show);
 #endif
     // NOLINTEND
@@ -54,13 +50,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::GeometryPtr source);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::GeometryPtr const source);
-#endif
     // NOLINTEND
 
 public:

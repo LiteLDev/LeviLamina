@@ -61,6 +61,7 @@ public:
 
 #if defined(LL_PLAT_C)
     TextureAtlasTile(::TextureAtlasTile&& rhs) = default;
+#endif
 
     TextureAtlasTile(
         ::mce::Color,
@@ -73,21 +74,6 @@ public:
         bool,
         ::cg::TextureSetLayerType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    TextureAtlasTile(
-        ::mce::Color,
-        bool,
-        ::ResourceLocation const&,
-        ::ResourceLocation,
-        ::mce::Color const&,
-        ::TintMapColor const&,
-        ::TintMapColor const&,
-        bool,
-        ::cg::TextureSetLayerType const
-    );
-#endif
 
     ::TextureAtlasTile& operator=(::TextureAtlasTile const&) = default;
 

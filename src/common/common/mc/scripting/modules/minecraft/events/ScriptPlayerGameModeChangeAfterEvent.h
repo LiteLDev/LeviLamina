@@ -37,8 +37,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI ScriptPlayerGameModeChangeAfterEvent(
-        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerGameModeChangeIntermediateData> const evtData,
-        ::Scripting::WeakLifetimeScope const&                                                        scope
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerGameModeChangeIntermediateData> evtData,
+        ::Scripting::WeakLifetimeScope const&                                                  scope
     );
 #endif
     // NOLINTEND
@@ -78,8 +78,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerGameModeChangeIntermediateData> const evtData,
-        ::Scripting::WeakLifetimeScope const&                                                        scope
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerGameModeChangeIntermediateData> evtData,
+        ::Scripting::WeakLifetimeScope const&                                                  scope
     );
 #endif
     // NOLINTEND

@@ -20,14 +20,9 @@ namespace ApplyRestitutionSystem {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void registerSystems(::EntitySystems& systems, ::EntitySystemTickingMode const& tickingMode, bool isClientSide);
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void
-registerSystems(::EntitySystems& systems, ::EntitySystemTickingMode const& tickingMode, bool const isClientSide);
-
 MCNAPI void requestBounceGameEvent(
     ::StrictEntityContext const& entity,
     ::ApplyRestitutionComponent const&,

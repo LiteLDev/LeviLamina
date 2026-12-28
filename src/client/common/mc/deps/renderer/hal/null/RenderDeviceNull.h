@@ -21,7 +21,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI bool checkFeatureSupport(::mce::RenderFeature const renderFeature) const;
+    MCNAPI bool checkFeatureSupport(::mce::RenderFeature renderFeature) const;
 
     MCNAPI uint getMaxVertexCount();
 #endif

@@ -16,18 +16,14 @@ namespace SlotDropChanceUtility {
 
 // functions
 // NOLINTBEGIN
-MCNAPI float
-getForSlot(::SlotDropChancesComponent const& component, ::SharedTypes::Legacy::SlotWithDropChance const slot);
+MCNAPI float getForSlot(::SlotDropChancesComponent const& component, ::SharedTypes::Legacy::SlotWithDropChance slot);
 
 MCNAPI ::SlotDropChancesComponent const& getOrDefault(::EntityContext& entity);
 
-MCNAPI void setDefaultChance(::SlotDropChancesComponent& component, float const dropChance);
+MCNAPI void setDefaultChance(::SlotDropChancesComponent& component, float dropChance);
 
-MCNAPI void setForSlot(
-    ::SlotDropChancesComponent&                     component,
-    ::SharedTypes::Legacy::SlotWithDropChance const slot,
-    float const                                     dropChance
-);
+MCNAPI void
+setForSlot(::SlotDropChancesComponent& component, ::SharedTypes::Legacy::SlotWithDropChance slot, float dropChance);
 
 MCNAPI void
 setForSlots(::SlotDropChancesComponent& component, ::std::vector<::EquipmentTableDropChance> const& dropChancesPerSlot);

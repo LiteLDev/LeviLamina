@@ -43,15 +43,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::optional<::std::vector<uint>>
     _parseIdsFromRequest(::ScriptDebuggerMessages::DebuggerRequestMessage const& request, ::std::string argName);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::optional<::std::vector<uint>>
-    _parseIdsFromRequest(::ScriptDebuggerMessages::DebuggerRequestMessage const& request, ::std::string const argName);
-#endif
     // NOLINTEND
 
 public:

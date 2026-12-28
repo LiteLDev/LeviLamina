@@ -17,7 +17,6 @@ namespace VanillaOffsetSystemUtil {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void _clientTick(
     ::StrictEntityContext&,
     ::VanillaOffsetComponent&                         vanillaOffsetComponent,
@@ -27,21 +26,7 @@ MCNAPI void _clientTick(
     ::Optional<::IsHorizontalPoseFlagComponent const> isHorizontalFlag,
     float                                             sneakHeight
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void _clientTick(
-    ::StrictEntityContext&,
-    ::VanillaOffsetComponent&                               vanillaOffsetComponent,
-    ::OffsetsComponent const&                               offsetComponent,
-    ::ActorDataFlagComponent const&                         actorDataFlag,
-    ::Optional<::PlayerIsSleepingFlagComponent const>       isSleepingFlag,
-    ::Optional<::IsHorizontalPoseFlagComponent const> const isHorizontalFlag,
-    float const                                             sneakHeight
-);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI void _serverTick(
     ::StrictEntityContext&,
     ::VanillaOffsetComponent&                         vanillaOffsetComponent,
@@ -51,19 +36,6 @@ MCNAPI void _serverTick(
     ::Optional<::IsHorizontalPoseFlagComponent const> isHorizontalFlag,
     float                                             sneakHeight
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void _serverTick(
-    ::StrictEntityContext&,
-    ::VanillaOffsetComponent&                               vanillaOffsetComponent,
-    ::OffsetsComponent const&                               offsetComponent,
-    ::ActorDataFlagComponent const&                         actorDataFlag,
-    ::Optional<::PlayerIsSleepingFlagComponent const>       isSleepingFlag,
-    ::Optional<::IsHorizontalPoseFlagComponent const> const isHorizontalFlag,
-    float const                                             sneakHeight
-);
-#endif
 // NOLINTEND
 
 } // namespace VanillaOffsetSystemUtil

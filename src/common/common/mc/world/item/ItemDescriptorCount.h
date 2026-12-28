@@ -48,7 +48,7 @@ public:
     MCNAPI explicit ItemDescriptorCount(::ReadOnlyBinaryStream& stream);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ItemDescriptorCount(::std::string_view const item, int auxValue, ushort stackSize);
+    MCNAPI ItemDescriptorCount(::std::string_view item, int auxValue, ushort stackSize);
 
     MCNAPI ItemDescriptorCount(::ItemTag const& itemTag, ushort stackSize);
 
@@ -96,7 +96,7 @@ public:
     MCNAPI void* $constructor(::ReadOnlyBinaryStream& stream);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string_view const item, int auxValue, ushort stackSize);
+    MCNAPI void* $constructor(::std::string_view item, int auxValue, ushort stackSize);
 
     MCNAPI void* $constructor(::ItemTag const& itemTag, ushort stackSize);
 #endif

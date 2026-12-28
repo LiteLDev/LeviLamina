@@ -99,7 +99,7 @@ public:
 
     MCNAPI void prepareRegion(::ChunkSource& mainChunkSource, ::ChunkPos const& center);
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void queueChunkGenerationRequests(
         ::ChunkPos                       moveCenter,
         int                              chunkRadius,
@@ -109,13 +109,6 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void queueChunkGenerationRequests(
-        ::ChunkPos const                 moveCenter,
-        int const                        chunkRadius,
-        ::Vec3 const&                    direction,
-        ::std::vector<::ChunkPos> const& serverChunks
-    );
-
     MCNAPI void resetInitialSpawn();
 #endif
 

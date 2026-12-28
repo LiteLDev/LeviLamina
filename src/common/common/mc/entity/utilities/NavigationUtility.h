@@ -55,20 +55,8 @@ MCNAPI int getSurfaceY(::Mob const& mob);
 
 MCNAPI bool invalidPathStartStatus(::Mob const& mob, ::BlockPos& startPosition);
 
-#if !defined(LL_PLAT_A)
 MCNAPI bool
 isDoorBlockingPath(::Mob const& mob, ::Block const& block, ::Path const& path, ::BlockPos const& nodePos, uint64 index);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool isDoorBlockingPath(
-    ::Mob const&      mob,
-    ::Block const&    block,
-    ::Path const&     path,
-    ::BlockPos const& nodePos,
-    uint64 const      index
-);
-#endif
 
 MCNAPI bool isInLiquid(::Mob const& mob);
 
@@ -97,7 +85,7 @@ getHeightDifference(::BlockSource& region, ::Vec3 const& currentPos, ::Block con
 
 MCNAPI ::BlockPos const getMobScale(::Mob const& mob);
 
-MCNAPI bool isLastNode(uint64 const index, ::Path const& path);
+MCNAPI bool isLastNode(uint64 index, ::Path const& path);
 
 MCNAPI bool isStableDestination(::Mob const& mob, ::BlockPos& pos);
 #endif

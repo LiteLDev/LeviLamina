@@ -21,14 +21,14 @@ MCNAPI ::mce::Blob clone(::mce::Blob const& blob);
 
 #if defined(LL_PLAT_C)
 MCNAPI void copySpanIntoBlob(::mce::Blob& blob, ::gsl::span<uchar const> span);
+#endif
 
+#if !defined(LL_PLAT_S)
 MCNAPI void resize(::mce::Blob& blob, uint64 newSize);
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void resize(::mce::Blob& blob, uint64 const newSize);
-
-MCNAPI void copySpanIntoBlob(::mce::Blob& blob, ::gsl::span<uchar const> const span);
+MCNAPI void copySpanIntoBlob(::mce::Blob& blob, ::gsl::span<uchar const> span);
 
 MCNAPI bool equals(::mce::Blob const& lhs, ::mce::Blob const& rhs);
 #endif

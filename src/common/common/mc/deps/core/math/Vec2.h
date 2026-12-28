@@ -40,7 +40,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static ::Vec2 rotate(::Vec2 const& v, float const angleInRadians);
+    MCNAPI static ::Vec2 rotate(::Vec2 const& v, float angleInRadians);
 #endif
     // NOLINTEND
 

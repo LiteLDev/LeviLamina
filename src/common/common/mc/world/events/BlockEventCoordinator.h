@@ -63,16 +63,16 @@ public:
         ::Player&         player,
         ::BlockPos const& blockPos,
         ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
+        uchar             face,
+        int               previousProgress
     );
 
     MCNAPI void sendBlockDestructionStarted(
         ::Player&         player,
         ::BlockPos const& blockPos,
         ::Block const&    hitBlock,
-        uchar const       face,
-        int const         previousProgress
+        uchar             face,
+        int               previousProgress
     );
 
     MCNAPI void sendBlockDestructionStopped(::Player& player, ::BlockPos const& blockPos, int progress);
@@ -88,8 +88,7 @@ public:
 
     MCNAPI void sendBlockInteractedWith(::Player& player, ::BlockPos const& blockPos);
 
-    MCNAPI void
-    sendBlockMovedByPiston(::BlockPos const& pistonPos, ::BlockPos const& blockPos, ::PistonState const action);
+    MCNAPI void sendBlockMovedByPiston(::BlockPos const& pistonPos, ::BlockPos const& blockPos, ::PistonState action);
 
     MCNAPI void
     sendBlockPlacedByPlayer(::Player& player, ::Block const& placedBlock, ::BlockPos const& pos, bool isUnderwater);

@@ -81,41 +81,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI NetworkStatistics(
         ::ClientOrServerNetworkSystemRef&&                   network,
         ::TrackerType                                        type,
         ::std::function<bool(::RakNet::RakNetStatistics&)>&& getRakNetStatsReading,
         ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> networkDebugManager
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI NetworkStatistics(
-        ::ClientOrServerNetworkSystemRef&&                         network,
-        ::TrackerType                                              type,
-        ::std::function<bool(::RakNet::RakNetStatistics&)>&&       getRakNetStatsReading,
-        ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> const networkDebugManager
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI NetworkStatistics(
         ::ServerNetworkSystem&                               server,
         ::TrackerType                                        type,
         ::std::function<bool(::RakNet::RakNetStatistics&)>&& getRakNetStatsReading,
         ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> networkDebugManager
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI NetworkStatistics(
-        ::ServerNetworkSystem&                                     server,
-        ::TrackerType                                              type,
-        ::std::function<bool(::RakNet::RakNetStatistics&)>&&       getRakNetStatsReading,
-        ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> const networkDebugManager
-    );
-
     MCNAPI void _clearCSVStats();
 #endif
 
@@ -137,23 +117,12 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     NetworkStatistics(
         ::ClientNetworkSystem&                               client,
         ::TrackerType                                        type,
         ::std::function<bool(::RakNet::RakNetStatistics&)>&& getRakNetStatsReading,
         ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> networkDebugManager
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    NetworkStatistics(
-        ::ClientNetworkSystem&                                     client,
-        ::TrackerType                                              type,
-        ::std::function<bool(::RakNet::RakNetStatistics&)>&&       getRakNetStatsReading,
-        ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> const networkDebugManager
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -165,41 +134,19 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::ClientOrServerNetworkSystemRef&&                   network,
         ::TrackerType                                        type,
         ::std::function<bool(::RakNet::RakNetStatistics&)>&& getRakNetStatsReading,
         ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> networkDebugManager
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::ClientOrServerNetworkSystemRef&&                         network,
-        ::TrackerType                                              type,
-        ::std::function<bool(::RakNet::RakNetStatistics&)>&&       getRakNetStatsReading,
-        ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> const networkDebugManager
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::ServerNetworkSystem&                               server,
         ::TrackerType                                        type,
         ::std::function<bool(::RakNet::RakNetStatistics&)>&& getRakNetStatsReading,
         ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> networkDebugManager
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::ServerNetworkSystem&                                     server,
-        ::TrackerType                                              type,
-        ::std::function<bool(::RakNet::RakNetStatistics&)>&&       getRakNetStatsReading,
-        ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> const networkDebugManager
-    );
-#endif
     // NOLINTEND
 
 public:

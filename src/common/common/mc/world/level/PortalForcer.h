@@ -55,7 +55,13 @@ public:
 
     virtual void serialize(::CompoundTag& tag) const /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~PortalForcer() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~PortalForcer() /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -63,23 +69,14 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit PortalForcer(::Level& level);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::PortalRecord> _findPortal(
         ::DimensionType   dimensionId,
         ::BlockPos const& centerBlockPos,
         int               radius,
         ::BlockPos&       targetBlockPos
     ) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::PortalRecord> _findPortal(
-        ::DimensionType   dimensionId,
-        ::BlockPos const& centerBlockPos,
-        int const         radius,
-        ::BlockPos&       targetBlockPos
-    ) const;
-
     MCNAPI ::PortalRecord const& addPortalRecord(::DimensionType dimensionType, ::PortalRecord toAdd);
 
     MCNAPI ::PortalRecord const& addPortalRecord(::DimensionType dimensionType, ::PortalShape const& shape);
@@ -87,7 +84,7 @@ public:
     MCNAPI bool findPortal(
         ::DimensionType   dimensionId,
         ::BlockPos const& centerBlockPos,
-        int const         radius,
+        int               radius,
         ::BlockPos&       targetBlockPos
     ) const;
 #endif

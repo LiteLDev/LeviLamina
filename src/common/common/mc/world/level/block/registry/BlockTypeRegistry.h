@@ -223,7 +223,7 @@ public:
     MCNAPI void forEachBlockType(::brstd::function_ref<bool(::BlockType const&)> callback) const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString const& getBlockNameFromNameHash(uint64 hash) const;
+    MCAPI ::HashedString const& getBlockNameFromNameHash(uint64 hash) const;
 
     MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const&
     getComplexAliasPostSplitBlockNames(::HashedString const& oldName) const;
@@ -258,7 +258,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::BlockType* lookupByName(::HashedString const& name, bool logNotFound);
 
-    MCNAPI ::BlockType const* lookupByName(::HashedString const& name, bool logNotFound) const;
+    MCAPI ::BlockType const* lookupByName(::HashedString const& name, bool logNotFound) const;
 
     MCNAPI ::Block const* lookupByName(
         ::HashedString const&                                                  name,
@@ -273,7 +273,6 @@ public:
 
     MCNAPI void registerAlias(::HashedString const& alias, ::HashedString const& name);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void registerComplexAlias(
         ::HashedString const&                                                alias,
         ::std::function<::Block const*(int)>                                 callback,
@@ -283,19 +282,8 @@ public:
         ::HashedString                                                       defaultNewBlockName,
         int                                                                  startVariant
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void registerComplexAlias(
-        ::HashedString const&                                                alias,
-        ::std::function<::Block const*(int)>                                 callback,
-        ::std::vector<::std::reference_wrapper<::HashedString const>> const& postSplitBlockNames,
-        ::BaseGameVersion const&                                             minRequiredVersion,
-        ::SemVersion const&                                                  blocksJsonFormatVersion,
-        ::HashedString const                                                 defaultNewBlockName,
-        int                                                                  startVariant
-    );
-
     MCNAPI void setShapeRegistry(::std::shared_ptr<::VoxelShapes::VoxelShapeRegistry> shapeRegistry);
 
     MCNAPI void setupDirectAccessBlocks();
@@ -308,7 +296,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static ::BlockTypeRegistry const& get();
+    MCAPI static ::BlockTypeRegistry const& get();
 
     MCNAPI static ::BlockTypeRegistry& getMutable();
 

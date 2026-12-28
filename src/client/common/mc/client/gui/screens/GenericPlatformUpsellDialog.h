@@ -16,13 +16,7 @@ public:
     // NOLINTBEGIN
     virtual ~GenericPlatformUpsellDialog() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void show(::std::shared_ptr<::Social::User>, ::std::function<void(bool)>) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void show(::std::shared_ptr<::Social::User> const, ::std::function<void(bool)>) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -34,13 +28,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $show(::std::shared_ptr<::Social::User>, ::std::function<void(bool)>);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $show(::std::shared_ptr<::Social::User> const, ::std::function<void(bool)>);
-#endif
     // NOLINTEND
 
 public:

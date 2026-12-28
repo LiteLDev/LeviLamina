@@ -35,21 +35,11 @@ public:
     // NOLINTBEGIN
     virtual ~CraftHandlerCrafting() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual ::ItemStackNetResult handleConsumedItem(
         ::FullContainerName const& openContainerNetId,
         uchar                      slot,
         ::ItemStack const&         consumedItem
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::ItemStackNetResult handleConsumedItem(
-        ::FullContainerName const& openContainerNetId,
-        uchar const                slot,
-        ::ItemStack const&         consumedItem
-    ) /*override*/;
-#endif
 
     virtual ::ItemStackNetResult preHandleAction(::ItemStackRequestActionType requestActionType) /*override*/;
 
@@ -104,18 +94,11 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI ::ItemStackNetResult
-    $handleConsumedItem(::FullContainerName const& openContainerNetId, uchar slot, ::ItemStack const& consumedItem);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ItemStackNetResult $handleConsumedItem(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackNetResult $handleConsumedItem(
         ::FullContainerName const& openContainerNetId,
-        uchar const                slot,
+        uchar                      slot,
         ::ItemStack const&         consumedItem
     );
-#endif
 
     MCNAPI ::ItemStackNetResult $preHandleAction(::ItemStackRequestActionType requestActionType);
 

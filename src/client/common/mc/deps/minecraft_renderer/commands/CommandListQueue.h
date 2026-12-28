@@ -74,13 +74,13 @@ public:
     MCNAPI void queue(::buffer_span_mut<::CommandListFuture> futures);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setAsync(bool const newValue);
+    MCNAPI void setAsync(bool newValue);
 
     MCNAPI CommandListQueue(
         ::mce::RenderDevice&,
-        ::Scheduler&                                              renderingScheduler,
-        ::WorkerPool*                                             renderingPool,
-        ::gsl::span<::std::reference_wrapper<::WorkerPool>> const helperPools
+        ::Scheduler&                                        renderingScheduler,
+        ::WorkerPool*                                       renderingPool,
+        ::gsl::span<::std::reference_wrapper<::WorkerPool>> helperPools
     );
 #endif
     // NOLINTEND
@@ -106,9 +106,9 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::mce::RenderDevice&,
-        ::Scheduler&                                              renderingScheduler,
-        ::WorkerPool*                                             renderingPool,
-        ::gsl::span<::std::reference_wrapper<::WorkerPool>> const helperPools
+        ::Scheduler&                                        renderingScheduler,
+        ::WorkerPool*                                       renderingPool,
+        ::gsl::span<::std::reference_wrapper<::WorkerPool>> helperPools
     );
 #endif
     // NOLINTEND

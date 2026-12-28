@@ -176,9 +176,9 @@ public:
 
     MCNAPI ::MobSpawnRules& setPersistence(bool persistence);
 
-    MCNAPI ::MobSpawnRules& setPlayerInVillageBorderTolerance(uint const tolerance);
+    MCNAPI ::MobSpawnRules& setPlayerInVillageBorderTolerance(uint tolerance);
 
-    MCNAPI ::MobSpawnRules& setPlayerInVillageDistance(uint const distance);
+    MCNAPI ::MobSpawnRules& setPlayerInVillageDistance(uint distance);
 
     MCNAPI ::MobSpawnRules& setPopulationCap(int surfaceCap, int undergroundCap);
 

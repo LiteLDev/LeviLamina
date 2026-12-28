@@ -27,7 +27,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit ContainerValidationResult(::ContainerValidationOutcome const outcome);
+    MCNAPI explicit ContainerValidationResult(::ContainerValidationOutcome outcome);
 #endif
 
     MCNAPI ~ContainerValidationResult();
@@ -44,21 +44,11 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     ContainerValidationResult(
         ::std::vector<::ContainerValidationOperation>&&,
         ::ContainerValidationOutcome,
         ::ContainerScreenRequestActionType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    ContainerValidationResult(
-        ::std::vector<::ContainerValidationOperation>&&,
-        ::ContainerValidationOutcome const,
-        ::ContainerScreenRequestActionType const
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     explicit ContainerValidationResult(::ContainerValidationOutcome outcome);
@@ -83,7 +73,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ContainerValidationOutcome const outcome);
+    MCNAPI void* $constructor(::ContainerValidationOutcome outcome);
 #endif
     // NOLINTEND
 

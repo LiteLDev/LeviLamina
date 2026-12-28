@@ -379,23 +379,11 @@ public:
 
     virtual bool getForceFog(::Actor const& cameraActor) const;
 
-#if defined(LL_PLAT_C)
     virtual void setupFog(::ScreenContext& screenContext, float skyIntensityOverride);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
-#endif
 
     virtual float getAmbientBrightness() const;
 
-#if defined(LL_PLAT_C)
     virtual void recalculateRenderDistance(float renderDistanceScalar);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void recalculateRenderDistance(float const renderDistanceScalar);
-#endif
 
     virtual void preRenderUpdate(
         ::ScreenContext&                        screenContext,
@@ -412,13 +400,7 @@ public:
 
     virtual void notifyGeoChangedForAffectedEntities(::RenderChunkShared& renderChunkShared, uchar version);
 
-#if defined(LL_PLAT_C)
     virtual void updateLevelCullerType(::LevelCullerType newLevelCullerType) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void updateLevelCullerType(::LevelCullerType const newLevelCullerType) = 0;
-#endif
 
     virtual void queueRenderEntities(::LevelRenderPreRenderUpdateParameters const& preRenderUpdateParameters);
 
@@ -434,7 +416,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void _addToRenderChunkQueue(
         ::ChunkRenderObjectCollection&           collection,
         ::TerrainMaterialVariationManager const& terrainVariationMgr,
@@ -444,19 +425,6 @@ public:
         uint64                                   chunkIdx,
         ::BlockPos const&                        chunkPos
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _addToRenderChunkQueue(
-        ::ChunkRenderObjectCollection&           collection,
-        ::TerrainMaterialVariationManager const& terrainVariationMgr,
-        ::TerrainLayer const&                    layer,
-        ::TerrainLayerLOD const                  layerLOD,
-        ::RenderChunkInstanced const&            renderChunkInstanced,
-        uint64                                   chunkIdx,
-        ::BlockPos const&                        chunkPos
-    );
-#endif
 
     MCNAPI ::ResolvedFogVolumetricCoefficientSetting
     _getCurrentCoefficientFogSetting(::FogDefinition::CoefficientSettingType settingType) const;
@@ -467,10 +435,8 @@ public:
     MCNAPI void _initCubemapTextures(::Dimension const& dimension);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _insertBlockEntityIntoRenderQueue(
-        ::IVanillaRenderBlockActorComponent& renderComponent,
-        bool const                           renderAlphaLayer
-    );
+    MCNAPI void
+    _insertBlockEntityIntoRenderQueue(::IVanillaRenderBlockActorComponent& renderComponent, bool renderAlphaLayer);
 #endif
 
     MCNAPI void _resortNearbyChunks(
@@ -606,15 +572,15 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void resetTriggerRecullDueToViewAreaChange();
 
-    MCNAPI void setDirLightShadowRenderChunksPerfCounter(int const chunkCount);
+    MCNAPI void setDirLightShadowRenderChunksPerfCounter(int chunkCount);
 
-    MCNAPI bool shouldCullThisFrame(uint64 const lastNumRenderChunksVisibleFromCullingPoint);
+    MCNAPI bool shouldCullThisFrame(uint64 lastNumRenderChunksVisibleFromCullingPoint);
 #endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void updateFarChunksDistance();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void updateFrustumCullerType(::FrustumCullerType const newFrustumCullerType);
+    MCNAPI void updateFrustumCullerType(::FrustumCullerType newFrustumCullerType);
 #endif
 
     MCNAPI void updatePerChunkFaceSortState(::Vec3 const& viewPos, ::Vec3 const& viewDir, bool isOrthoCamera);
@@ -696,23 +662,11 @@ public:
 
     MCNAPI bool $getForceFog(::Actor const& cameraActor) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void $setupFog(::ScreenContext& screenContext, float skyIntensityOverride);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
-#endif
 
     MCNAPI float $getAmbientBrightness() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void $recalculateRenderDistance(float renderDistanceScalar);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
-#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void $preRenderUpdate(

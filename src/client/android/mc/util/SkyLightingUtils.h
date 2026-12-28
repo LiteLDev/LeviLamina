@@ -9,7 +9,7 @@ namespace SkyLightingUtils {
 
 // functions
 // NOLINTBEGIN
-MCNAPI float getNormalizedOverworldSkyIlluminance(::GraphicsMode const graphicsMode, float const timeOfDay);
+MCNAPI float getNormalizedOverworldSkyIlluminance(::GraphicsMode graphicsMode, float timeOfDay);
 // NOLINTEND
 
 } // namespace SkyLightingUtils

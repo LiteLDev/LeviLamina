@@ -51,13 +51,7 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void setLootTable(::std::string const& lootTable, int lootTableSeed);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setLootTable(::std::string const& lootTable, int const lootTableSeed);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void setLootTable(::std::string const& lootTable, int lootTableSeed);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void unPackLootTable(::Level& level, ::Container& container, ::DimensionType dimensionId, ::Actor* actor);

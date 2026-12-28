@@ -99,7 +99,7 @@ public:
     MCNAPI ::BlockPos chunkStartAtSurfaceLevel(
         ::IPreliminarySurfaceProvider const& preliminarySurfaceLevel,
         ::ChunkPos                           pos,
-        int const                            defaultYLevel
+        int                                  defaultYLevel
     );
 #endif
 

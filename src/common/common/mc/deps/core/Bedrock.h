@@ -8,6 +8,9 @@
 class IClientInstance;
 #endif
 namespace Bedrock { class DeviceIdManager; }
+#if defined(LL_PLAT_A)
+namespace Bedrock { class JVMThreadState; }
+#endif
 #if !defined(LL_PLAT_S)
 namespace Bedrock { struct ChunkScoringContext; }
 #endif
@@ -58,6 +61,10 @@ MCNAPI uint strtouint32(char const* str, char** endptr, int base);
 // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::add_lvalue_reference_t<char const[15]> SESSION_CRASH_SUFFIX();
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI ::Bedrock::JVMThreadState& sJVMThreadState();
 #endif
 // NOLINTEND
 

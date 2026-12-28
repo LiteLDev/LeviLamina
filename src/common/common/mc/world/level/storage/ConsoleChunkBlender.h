@@ -45,21 +45,11 @@ public:
     // NOLINTBEGIN
     MCNAPI ~ConsoleChunkBlender();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void _blendChunkOverworld(
         ::LevelChunk&                          generatedChunk,
         ::LevelChunk&                          lc,
         ::ConsoleChunkBlender::ShiftBlockTypes shiftBlockType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _blendChunkOverworld(
-        ::LevelChunk&                                generatedChunk,
-        ::LevelChunk&                                lc,
-        ::ConsoleChunkBlender::ShiftBlockTypes const shiftBlockType
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI void _prepInterpTable();

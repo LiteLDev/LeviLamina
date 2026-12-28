@@ -22,15 +22,8 @@ public:
     virtual ::cg::ImageBuffer*
     insertImageIntoCache(::ResourceLocation const& resourceLocation, ::cg::ImageBuffer&& imageBuffer) = 0;
 
-#if defined(LL_PLAT_C)
     virtual ::cg::ImageBuffer*
     getCachedImageOrLoadSync(::ResourceLocation const& resourceLocation, bool forceReload) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::cg::ImageBuffer*
-    getCachedImageOrLoadSync(::ResourceLocation const& resourceLocation, bool const forceReload) = 0;
-#endif
 
     virtual ::cg::ImageBuffer* getCachedImage(::ResourceLocation const& resourceLocation) const = 0;
 
@@ -41,21 +34,11 @@ public:
 
     virtual ::BedrockTextureData const* getBedrockTextureData(::ResourceLocation const& resourceLocation) const = 0;
 
-#if defined(LL_PLAT_C)
     virtual bool isLoaded(
         ::ResourceLocation const& resourceLocation,
         bool                      ignoreCreation,
         ::cg::TextureSetLayerType textureType
     ) const = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool isLoaded(
-        ::ResourceLocation const&       resourceLocation,
-        bool                            ignoreCreation,
-        ::cg::TextureSetLayerType const textureType
-    ) const = 0;
-#endif
 
     virtual ::cg::ImageBuffer const& getMissingImageBuffer() const = 0;
     // NOLINTEND

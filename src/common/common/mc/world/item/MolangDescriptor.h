@@ -62,15 +62,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::MolangDescriptor>
     fromExpressionTag(::std::string const& tagExpression, ::MolangVersion molangVersion);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::unique_ptr<::MolangDescriptor>
-    fromExpressionTag(::std::string const& tagExpression, ::MolangVersion const molangVersion);
-#endif
     // NOLINTEND
 
 public:

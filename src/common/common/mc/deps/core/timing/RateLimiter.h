@@ -15,7 +15,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI RateLimiter(uint64 const limit, ::std::chrono::seconds const timeIntervalSeconds);
+    MCNAPI RateLimiter(uint64 limit, ::std::chrono::seconds timeIntervalSeconds);
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -42,7 +42,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uint64 const limit, ::std::chrono::seconds const timeIntervalSeconds);
+    MCNAPI void* $constructor(uint64 limit, ::std::chrono::seconds timeIntervalSeconds);
 #endif
     // NOLINTEND
 };

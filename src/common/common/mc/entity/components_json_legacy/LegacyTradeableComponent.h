@@ -57,7 +57,7 @@ public:
     MCNAPI bool _refreshTrades(::Actor& owner);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _updateMaxTradeTier(::Actor& owner, int const tradeTier);
+    MCNAPI void _updateMaxTradeTier(::Actor& owner, int tradeTier);
 #endif
 
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;

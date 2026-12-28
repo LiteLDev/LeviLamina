@@ -20,7 +20,6 @@ class Impl {
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     Impl(
         ::Bedrock::NonOwnerPointer<::Level> const&,
         ::Experiments const&,
@@ -28,17 +27,6 @@ public:
         ::ItemRegistryRef,
         ::ServerScriptManager const*
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    Impl(
-        ::Bedrock::NonOwnerPointer<::Level> const&,
-        ::Experiments const&,
-        ::BaseGameVersion const&,
-        ::ItemRegistryRef const,
-        ::ServerScriptManager const*
-    );
-#endif
 
     ~Impl() = default;
     // NOLINTEND

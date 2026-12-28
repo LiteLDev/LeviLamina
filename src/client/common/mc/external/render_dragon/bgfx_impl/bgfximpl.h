@@ -63,18 +63,8 @@ MCNAPI ::bgfx::Memory const* wrapAndTrackMemoryToBgfx(
 
 MCNAPI ::dragon::materials::ShaderCodePlatform getShaderCodePlatform();
 
-#if defined(LL_PLAT_C)
 MCNAPI uint
 translateStencil(::dragon::rendering::StencilFaceDescription const& stencilFace, uchar stencilRef, uchar stencilMask);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI uint translateStencil(
-    ::dragon::rendering::StencilFaceDescription const& stencilFace,
-    uchar const                                        stencilRef,
-    uchar const                                        stencilMask
-);
-#endif
 
 MCNAPI ::std::pair<::bgfx::TextureFormat::Enum, bool> getBgfxFormatAndSrgb(::mce::TextureFormat format);
 
@@ -82,7 +72,6 @@ MCNAPI uint toSamplerFlags(::dragon::TextureSamplerDescription const& textureSam
 
 MCNAPI ::bgfx::TextureFormat::Enum toTextureFormat(::mce::TextureFormat textureFormat);
 
-#if defined(LL_PLAT_C)
 MCNAPI bool applyUniformsAndTextures(
     ::dragon::materials::definition::ShaderPipeline                pipeline,
     ::dragon::mesh::VertexBufferResourceManager&                   vbManager,
@@ -91,18 +80,6 @@ MCNAPI bool applyUniformsAndTextures(
     ::dragon::frameobject::components::MaterialFilter const&       materialFilter,
     ::dragon::materials::MaterialUniformOverrides const*           overrides
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool applyUniformsAndTextures(
-    ::dragon::materials::definition::ShaderPipeline const          pipeline,
-    ::dragon::mesh::VertexBufferResourceManager&                   vbManager,
-    ::dragon::mesh::IndexBufferResourceManager&                    ibManager,
-    ::dragon::framerenderer::drawcommands::GraphicsCommandContext& target,
-    ::dragon::frameobject::components::MaterialFilter const&       materialFilter,
-    ::dragon::materials::MaterialUniformOverrides const*           overrides
-);
-#endif
 
 MCNAPI ::std::optional<::bgfx::VertexDecl> translateFormat(::dragon::mesh::VertexFormat const& format);
 
@@ -110,22 +87,22 @@ MCNAPI ::std::optional<::bgfx::VertexDecl> translateFormat(::dragon::mesh::Verte
 MCNAPI ushort toBufferUsageFlags(::dragon::BufferUsage const& bindFlags);
 
 MCNAPI ::glm::mat4x4 convertProjectionMatrixToStandardClipSpace(
-    ::bgfx::RendererType::Enum const rendererType,
-    ::glm::mat4x4 const&             projectionMatrix
+    ::bgfx::RendererType::Enum rendererType,
+    ::glm::mat4x4 const&       projectionMatrix
 );
 
-MCNAPI ::dragon::rendering::ClipSpaceDepthMode getClipSpaceDepthMode(::bgfx::RendererType::Enum const rendererType);
+MCNAPI ::dragon::rendering::ClipSpaceDepthMode getClipSpaceDepthMode(::bgfx::RendererType::Enum rendererType);
 
-MCNAPI ::dragon::rendering::ClipSpaceOrigin getClipSpaceOrigin(::bgfx::RendererType::Enum const rendererType);
+MCNAPI ::dragon::rendering::ClipSpaceOrigin getClipSpaceOrigin(::bgfx::RendererType::Enum rendererType);
 
-MCNAPI bool treatsClipSpaceLikeGL(::bgfx::RendererType::Enum const rendererType);
+MCNAPI bool treatsClipSpaceLikeGL(::bgfx::RendererType::Enum rendererType);
 
 MCNAPI ::bgfx::Memory const* wrapAndTrackMemoryToBgfx(
-    ::gsl::span<uchar const> const                                data,
+    ::gsl::span<uchar const>                                      data,
     ::std::shared_ptr<::dragon::memory::BufferSource::UseTracker> useTracker
 );
 
-MCNAPI ::bgfx::Memory const* wrapMemoryToBgfx(::gsl::span<uchar const> const data);
+MCNAPI ::bgfx::Memory const* wrapMemoryToBgfx(::gsl::span<uchar const> data);
 
 MCNAPI ::std::string getChipsetVendorName();
 
@@ -143,13 +120,13 @@ MCNAPI uint64 translateDepthState(::dragon::rendering::ComparisonFunction const&
 
 MCNAPI uint64 translatePrimitiveType(::dragon::rendering::PrimitiveType const& primitiveType);
 
-MCNAPI uint64 translateWriteMasks(::dragon::rendering::ColorWriteMask const& colorWriteMask, bool const writeDepth);
+MCNAPI uint64 translateWriteMasks(::dragon::rendering::ColorWriteMask const& colorWriteMask, bool writeDepth);
 
 MCNAPI uint toTextureUsageFlags(::dragon::TextureUsage const& usageFlags);
 
 MCNAPI uint toTextureUsageFlags(::mce::TextureFormat const& textureFormat);
 
-MCNAPI ::bgfx::UniformType::Enum toUniformType(::dragon::materials::UniformType const type);
+MCNAPI ::bgfx::UniformType::Enum toUniformType(::dragon::materials::UniformType type);
 
 MCNAPI ::bgfx::Attrib::Enum
 attribFromSemanticDescription(::dragon::materials::definition::SemanticDescription const& desc);

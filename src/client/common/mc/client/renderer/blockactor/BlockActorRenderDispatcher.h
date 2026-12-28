@@ -104,8 +104,8 @@ public:
         )> callback
     );
 
-#if defined(LL_PLAT_C)
-    MCAPI void render(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void render(
         ::BaseActorRenderContext&                 entityRenderContext,
         ::BlockSource&                            renderSource,
         ::IVanillaRenderBlockActorComponent&      renderComponent,
@@ -116,24 +116,9 @@ public:
         int                                       breakingAmount,
         ::std::optional<::dragon::RenderMetadata> renderMetadata
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void render(
-        ::BaseActorRenderContext&                       entityRenderContext,
-        ::BlockSource&                                  renderSource,
-        ::IVanillaRenderBlockActorComponent&            renderComponent,
-        ::Block const&                                  block,
-        bool                                            renderAlphaLayer,
-        ::mce::MaterialPtr const&                       forcedMat,
-        ::mce::ClientTexture const*                     forceTex,
-        int                                             breakingAmount,
-        ::std::optional<::dragon::RenderMetadata> const renderMetadata
-    );
-#endif
-
-#if defined(LL_PLAT_C)
-    MCAPI void render(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void render(
         ::BaseActorRenderContext&                 entityRenderContext,
         ::BlockSource&                            renderSource,
         ::IVanillaRenderBlockActorComponent&      renderComponent,
@@ -146,28 +131,13 @@ public:
         int                                       breakingAmount,
         ::std::optional<::dragon::RenderMetadata> renderMetadata
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void render(
-        ::BaseActorRenderContext&                       entityRenderContext,
-        ::BlockSource&                                  renderSource,
-        ::IVanillaRenderBlockActorComponent&            renderComponent,
-        ::Block const&                                  block,
-        ::Vec3 const&                                   renderPos,
-        ::BlockPos const&                               worldPos,
-        bool                                            renderAlphaLayer,
-        ::mce::MaterialPtr const&                       forcedMat,
-        ::mce::ClientTexture const*                     forceTex,
-        int                                             breakingAmount,
-        ::std::optional<::dragon::RenderMetadata> const renderMetadata
-    );
-
     MCNAPI void renderBanner(
         ::BaseActorRenderContext&       entityRenderContext,
         ::dragon::RenderMetadata const& renderMetadata,
         ::ItemStack const&              instance,
-        bool const                      longPole
+        bool                            longPole
     );
 
     MCNAPI void renderShulkerBox(

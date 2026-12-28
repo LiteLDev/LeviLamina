@@ -208,22 +208,11 @@ public:
 
     MCNAPI void _addMessage(::GuiData::MessageConfig messageConfig, ::ProfanityFilterContext profanityFilterContext);
 
-#if defined(LL_PLAT_C)
     MCNAPI void _setSubtitleInternal(::std::string const& subtitle, ::std::optional<::std::string> filteredSubtitle);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    _setSubtitleInternal(::std::string const& subtitle, ::std::optional<::std::string> const filteredSubtitle);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void _setTitleInternal(::std::string const& title, ::std::optional<::std::string> filteredTitle);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _setTitleInternal(::std::string const& title, ::std::optional<::std::string> const filteredTitle);
-
     MCNAPI void _tickDelayedMessages();
 
     MCNAPI void _tickItemDrop();
@@ -496,28 +485,18 @@ public:
     MCNAPI void setScreenSizeData(::ScreenSizeData const& screenSizeData);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setServerSettings(uint const id, ::std::string const& settings);
+    MCNAPI void setServerSettings(uint id, ::std::string const& settings);
 
     MCNAPI void setShowProgress(bool value);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void setSubtitle(::std::string const& subtitle, ::std::optional<::std::string> filteredSubtitle);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setSubtitle(::std::string const& subtitle, ::std::optional<::std::string> const filteredSubtitle);
-#endif
 
     MCNAPI void setTextToSpeechEnabled(bool enabled);
 
-#if defined(LL_PLAT_C)
     MCNAPI void setTitle(::std::string const& title, ::std::optional<::std::string> filteredTitle);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setTitle(::std::string const& title, ::std::optional<::std::string> const filteredTitle);
-
     MCNAPI void setTitleAnimationTimes(int fadeInTime, int stayTime, int fadeOutTime);
 #endif
 
@@ -569,7 +548,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static int calculateMinimumAllowedScale(int const maxScale);
+    MCNAPI static int calculateMinimumAllowedScale(int maxScale);
 
     MCNAPI static float resolveGuiScale(int index);
 #endif

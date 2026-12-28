@@ -37,23 +37,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI PackManagerContentSourceData(
         ::Core::Path const&                                        path,
         ::ContentType                                              contentType,
         ::std::unique_ptr<::CompositePackSource>                   packSource,
         ::std::vector<::std::shared_ptr<::PackContentItem>> const& packContent
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI PackManagerContentSourceData(
-        ::Core::Path const&                                        path,
-        ::ContentType const                                        contentType,
-        ::std::unique_ptr<::CompositePackSource>                   packSource,
-        ::std::vector<::std::shared_ptr<::PackContentItem>> const& packContent
-    );
-#endif
 
     MCNAPI ~PackManagerContentSourceData();
     // NOLINTEND
@@ -75,23 +64,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::Core::Path const&                                        path,
         ::ContentType                                              contentType,
         ::std::unique_ptr<::CompositePackSource>                   packSource,
         ::std::vector<::std::shared_ptr<::PackContentItem>> const& packContent
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Core::Path const&                                        path,
-        ::ContentType const                                        contentType,
-        ::std::unique_ptr<::CompositePackSource>                   packSource,
-        ::std::vector<::std::shared_ptr<::PackContentItem>> const& packContent
-    );
-#endif
     // NOLINTEND
 
 public:

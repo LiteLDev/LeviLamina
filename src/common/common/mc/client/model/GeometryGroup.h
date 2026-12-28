@@ -146,7 +146,9 @@ public:
         bool                                  requireMinecraftNamespace,
         ::std::function<void(::Json::Value&)> postLoadFixup
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI static void _buildInheritanceTree(
         ::std::string const&                  fileName,
         ::std::string const&                  sourceFilePathWithExtension,
@@ -157,22 +159,7 @@ public:
         bool                                  requireMinecraftNamespace,
         ::std::function<void(::Json::Value&)> postLoadFixup
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static void _buildInheritanceTree(
-        ::std::string const&                  fileName,
-        ::std::string const&                  sourceFilePathWithExtension,
-        ::std::string const&                  fileContent,
-        ::MinEngineVersion const&             minEngineVersion,
-        ::GeometryInheritanceTree&            inheritance,
-        bool const                            isFromBaseGamePack,
-        bool const                            requireMinecraftNamespace,
-        ::std::function<void(::Json::Value&)> postLoadFixup
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     static bool checkVersionlessName(::std::string_view name, ::std::string_view versionlessGeoName);
 
@@ -227,8 +214,8 @@ public:
         ::Json::Value&                        value,
         ::MinEngineVersion const&             minEngineVersion,
         ::GeometryInheritanceTree&            inheritance,
-        bool const                            isFromBaseGamePack,
-        bool const                            requireMinecraftNamespace,
+        bool                                  isFromBaseGamePack,
+        bool                                  requireMinecraftNamespace,
         ::std::function<void(::Json::Value&)> postLoadFixup
     );
 #endif

@@ -32,7 +32,7 @@ public:
     MCNAPI UpdateBlockSyncedPacketPayload(
         ::BlockPos const&              pos,
         uint                           layer,
-        uint const                     runtimeId,
+        uint                           runtimeId,
         uchar                          updateFlags,
         ::ActorBlockSyncMessage const& syncMsg
     );
@@ -64,7 +64,7 @@ public:
     MCNAPI void* $constructor(
         ::BlockPos const&              pos,
         uint                           layer,
-        uint const                     runtimeId,
+        uint                           runtimeId,
         uchar                          updateFlags,
         ::ActorBlockSyncMessage const& syncMsg
     );

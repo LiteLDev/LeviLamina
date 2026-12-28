@@ -15,13 +15,7 @@ namespace cg::ImageUtils {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI uint channelsInTextureFormat(::mce::TextureFormat textureFormat);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI uint channelsInTextureFormat(::mce::TextureFormat const textureFormat);
-#endif
 
 MCNAPI bool cropImage(::cg::ImageBuffer& inout, uint newWidth, uint newHeight, bool centered);
 
@@ -39,9 +33,9 @@ MCNAPI void preMultiplyImageAlpha(::cg::ImageBuffer& inout);
 MCNAPI bool scaleImage(::cg::ImageBuffer& inout, uint newWidth, uint newHeight);
 
 #if defined(LL_PLAT_A)
-MCNAPI uint bytesPerChannel(::mce::TextureFormat const textureFormat);
+MCNAPI uint bytesPerChannel(::mce::TextureFormat textureFormat);
 
-MCNAPI bool hasAlpha(::mce::TextureFormat const textureFormat);
+MCNAPI bool hasAlpha(::mce::TextureFormat textureFormat);
 #endif
 // NOLINTEND
 

@@ -46,55 +46,25 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void leaveProgressScreen();
 
-#if defined(LL_PLAT_C)
     MCNAPI void navigateToJoinLanServerProgressScreen(
         ::std::unique_ptr<::ProgressHandler> connectHandler,
         ::OnlineSafetyDialogVisibility       onlineSafetyDialogVisibility
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void navigateToJoinLanServerProgressScreen(
-        ::std::unique_ptr<::ProgressHandler> connectHandler,
-        ::OnlineSafetyDialogVisibility const onlineSafetyDialogVisibility
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void navigateToJoinServerProgressScreen(
         ::std::deque<::std::unique_ptr<::ProgressHandler>> connectHandlers,
         bool                                               allowSmallDownloads,
         ::OnlineSafetyDialogVisibility                     onlineSafetyDialogVisibility
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void navigateToJoinServerProgressScreen(
-        ::std::deque<::std::unique_ptr<::ProgressHandler>> connectHandlers,
-        bool const                                         allowSmallDownloads,
-        ::OnlineSafetyDialogVisibility const               onlineSafetyDialogVisibility
-    );
-#endif
 
     MCNAPI void navigateToRealmsWarningScreen(::World::RealmsJoinData& realmsJoinData);
 
-#if defined(LL_PLAT_C)
     MCNAPI void navigateToRealmsWorldProgressScreen(
         ::std::unique_ptr<::ProgressHandler> connectHandler,
         ::std::unique_ptr<::ProgressHandler> progressHandler,
         bool                                 isRealmsPlusExpired,
         ::std::function<void()>              onlineSafetyCancelledCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void navigateToRealmsWorldProgressScreen(
-        ::std::unique_ptr<::ProgressHandler> connectHandler,
-        ::std::unique_ptr<::ProgressHandler> progressHandler,
-        bool const                           isRealmsPlusExpired,
-        ::std::function<void()>              onlineSafetyCancelledCallback
-    );
-#endif
 
     MCNAPI void navigateToTimelineRequirementScreen(::std::string const& realmId);
 

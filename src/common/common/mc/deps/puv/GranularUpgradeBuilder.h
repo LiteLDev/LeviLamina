@@ -27,13 +27,7 @@ public:
 
     GranularUpgradeBuilder(::Puv::GranularUpgradeBuilder&&) = default;
 
-#if !defined(LL_PLAT_A)
     GranularUpgradeBuilder(::cereal::ReflectionCtx&, uint, uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    GranularUpgradeBuilder(::cereal::ReflectionCtx&, uint const, uint const);
-#endif
 
     ~GranularUpgradeBuilder() = default;
 

@@ -627,13 +627,7 @@ public:
         ::HandSlot        handSlot
     ) const;
 
-#if !defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-#endif
 
     virtual void
     destroy(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor* entitySource) const;
@@ -842,7 +836,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void forEachAlteredBlockState(::brstd::function_ref<bool(::BlockState const&)> callback) const;
 
-    MCNAPI void forEachBlockPermutation(::brstd::function_ref<bool(::Block const&)> callback) const;
+    MCAPI void forEachBlockPermutation(::brstd::function_ref<bool(::Block const&)> callback) const;
 
     MCNAPI bool forEachBlockPermutationMutable(::brstd::function_ref<bool(::Block&)> callback);
 #endif
@@ -1082,7 +1076,7 @@ public:
         ::Actor const*                actorContext
     ) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const* tryGetStateFromLegacyData(ushort data) const;
+    MCAPI ::Block const* tryGetStateFromLegacyData(ushort data) const;
 
     MCNAPI bool updateTallestCollisionShape(
         ::Block const&                                     block,
@@ -1411,13 +1405,7 @@ public:
         ::HandSlot        handSlot
     ) const;
 
-#if !defined(LL_PLAT_A)
-    MCFOLD bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
     void $destroy(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor* entitySource) const;

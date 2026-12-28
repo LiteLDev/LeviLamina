@@ -51,31 +51,15 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) int clearAllItems();
 
-#if !defined(LL_PLAT_A)
-    MCAPI int getItemCount(::std::function<bool(::ItemStack const&)> comparator);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int getItemCount(::std::function<bool(::ItemStack const&)> comparator);
 
-#if defined(LL_PLAT_A)
-    MCNAPI int getItemCount(::std::function<bool(::ItemStack const&)> const comparator);
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI int removeResource(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    int removeResource(
         ::ItemStack const&                        sourceItem,
         ::std::function<bool(::ItemStack const&)> comparator,
         bool                                      requireExactAux,
         int                                       maxCount
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI int removeResource(
-        ::ItemStack const&                              sourceItem,
-        ::std::function<bool(::ItemStack const&)> const comparator,
-        bool                                            requireExactAux,
-        int                                             maxCount
-    );
-#endif
     // NOLINTEND
 
 public:

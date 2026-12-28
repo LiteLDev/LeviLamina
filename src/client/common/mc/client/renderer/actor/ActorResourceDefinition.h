@@ -155,7 +155,6 @@ public:
 
     MCNAPI void mergeSoundEffects(::std::string name, ::std::string soundEffectName);
 
-#if defined(LL_PLAT_C)
     MCNAPI void mergeTexture(
         ::std::string const&                name,
         ::ResourceLocation const&           colorResourceLocation,
@@ -167,21 +166,6 @@ public:
         ::mce::TexturePtr                   normalTexture,
         ::NormalTextureMode                 normalTextureMode
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void mergeTexture(
-        ::std::string const&                name,
-        ::ResourceLocation const&           colorResourceLocation,
-        ::mce::TexturePtr                   colorTexture,
-        ::std::optional<::ResourceLocation> mersResourceLocation,
-        ::mce::TexturePtr                   mersTexture,
-        ::MERSTextureMode const             mersTextureMode,
-        ::std::optional<::ResourceLocation> normalResourceLocation,
-        ::mce::TexturePtr                   normalTexture,
-        ::NormalTextureMode const           normalTextureMode
-    );
-#endif
 
     MCNAPI void mergeTexture(::std::string const& name, ::ActorTextureInfo const& inInfo);
 
@@ -223,57 +207,32 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI static ::ActorTextureInfo getActorTextureInfo(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::ActorTextureInfo getActorTextureInfo(
         ::std::shared_ptr<::ActorResourceDefinition> definition,
         ::std::string_view                           name,
         bool                                         returnFirstIfNotFound
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static ::ActorTextureInfo getActorTextureInfo(
-        ::std::shared_ptr<::ActorResourceDefinition> const definition,
-        ::std::string_view                                 name,
-        bool                                               returnFirstIfNotFound
-    );
-#endif
-
-#if defined(LL_PLAT_C)
-    MCAPI static ::PBRTexturePtrs getActorTexturePtrs(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::PBRTexturePtrs getActorTexturePtrs(
         ::std::shared_ptr<::ActorResourceDefinition> definition,
         ::std::string const&                         name,
         bool                                         returnFirstIfNotFound
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static ::PBRTexturePtrs getActorTexturePtrs(
-        ::std::shared_ptr<::ActorResourceDefinition> const definition,
-        ::std::string const&                               name,
-        bool                                               returnFirstIfNotFound
-    );
-#endif
-
-#if defined(LL_PLAT_C)
-    MCAPI static ::mce::TexturePtr getColorTexture(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::mce::TexturePtr getColorTexture(
         ::std::shared_ptr<::ActorResourceDefinition> definition,
         ::std::string const&                         name,
         bool                                         returnFirstIfNotFound
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::mce::TexturePtr getColorTexture(
-        ::std::shared_ptr<::ActorResourceDefinition> const definition,
-        ::std::string const&                               name,
-        bool                                               returnFirstIfNotFound
-    );
-
     MCNAPI static ::GeometryPtr getGeometry(
-        ::std::shared_ptr<::ActorResourceDefinition> const definition,
-        ::std::string_view                                 name,
-        bool                                               returnFirstIfNotFound
+        ::std::shared_ptr<::ActorResourceDefinition> definition,
+        ::std::string_view                           name,
+        bool                                         returnFirstIfNotFound
     );
 #endif
     // NOLINTEND

@@ -556,15 +556,8 @@ public:
     MCNAPI ::Scripting::Result<void, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     setNameplateRenderDistance(::Actor& self, float renderDistanceMax);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::Scripting::Result<bool, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     setOnFire(::Actor& self, int seconds, bool useEffects);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Scripting::Result<bool, ::ScriptModuleMinecraft::ScriptInvalidActorError>
-    setOnFire(::Actor& self, int const seconds, bool useEffects);
-#endif
 
     MCNAPI ::Scripting::Result<
         void,

@@ -13,7 +13,6 @@ namespace WindBurstUtility {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void burst(
     ::BlockSource& region,
     ::Actor*       actor,
@@ -21,17 +20,6 @@ MCNAPI void burst(
     float          explosionRadius,
     float          knockbackScaling
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void burst(
-    ::BlockSource& region,
-    ::Actor*       actor,
-    ::Vec3 const&  explosionPosition,
-    float const    explosionRadius,
-    float const    knockbackScaling
-);
-#endif
 // NOLINTEND
 
 } // namespace WindBurstUtility

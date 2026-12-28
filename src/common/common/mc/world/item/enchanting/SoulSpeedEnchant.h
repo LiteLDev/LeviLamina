@@ -34,7 +34,7 @@ public:
     MCNAPI static int getLevel(::Actor const& entity);
 
 #if defined(LL_PLAT_A)
-    MCNAPI static float getSpeedBoost(int const level);
+    MCNAPI static float getSpeedBoost(int level);
 
     MCNAPI static bool shouldSpawnParticles(::Actor const& entity);
 #endif

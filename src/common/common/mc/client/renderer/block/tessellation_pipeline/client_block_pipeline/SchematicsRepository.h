@@ -74,9 +74,7 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI SchematicsRepository();
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic> _loadSchematic(
         ::GeometryPtr                                           geoPtr,
         ::BlockCullingData const*                               cullingDataPtr,
@@ -90,17 +88,6 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic> _loadSchematic(
-        ::GeometryPtr const                                     geoPtr,
-        ::BlockCullingData const*                               cullingDataPtr,
-        ::HashedString const&                                   cullingLayer,
-        ::BlockTransformationComponent const*                   transformComponent,
-        ::Matrix const&                                         preModelSpaceTransform,
-        ::Matrix const&                                         postModelSpaceTransform,
-        ::std::variant<bool, ::std::set<::HashedString>> const& lockUVs,
-        ::Experiments const*
-    );
-
     MCNAPI ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> getMaterialRepo() const;
 #endif
 

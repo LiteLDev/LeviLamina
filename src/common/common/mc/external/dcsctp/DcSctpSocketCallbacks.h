@@ -106,9 +106,7 @@ public:
 
     MCNAPI ::webrtc::Timestamp $Now();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $NotifyOutgoingMessageBufferEmpty();
-#endif
 
     MCNAPI void $OnMessageReady();
 
@@ -120,13 +118,11 @@ public:
 
     MCNAPI void $OnLifecycleMessageFullySent(::dcsctp::LifecycleId);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $OnLifecycleMessageExpired(::dcsctp::LifecycleId, bool);
 
     MCNAPI void $OnLifecycleMessageDelivered(::dcsctp::LifecycleId);
 
     MCNAPI void $OnLifecycleEnd(::dcsctp::LifecycleId);
-#endif
     // NOLINTEND
 
 public:

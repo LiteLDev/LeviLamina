@@ -46,23 +46,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI RealmsCreateScreen(
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>                 userManager,
         ::std::function<::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>()>  getOfferRepository,
         ::std::function<::Bedrock::NotNullNonOwnerPtr<::SunsettingManager>()> getSunsettingManager,
         ::std::weak_ptr<::RealmsAPI>                                          realms
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI RealmsCreateScreen(
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const           userManager,
-        ::std::function<::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>()>  getOfferRepository,
-        ::std::function<::Bedrock::NotNullNonOwnerPtr<::SunsettingManager>()> getSunsettingManager,
-        ::std::weak_ptr<::RealmsAPI>                                          realms
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -92,23 +81,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager>                 userManager,
         ::std::function<::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>()>  getOfferRepository,
         ::std::function<::Bedrock::NotNullNonOwnerPtr<::SunsettingManager>()> getSunsettingManager,
         ::std::weak_ptr<::RealmsAPI>                                          realms
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const           userManager,
-        ::std::function<::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>()>  getOfferRepository,
-        ::std::function<::Bedrock::NotNullNonOwnerPtr<::SunsettingManager>()> getSunsettingManager,
-        ::std::weak_ptr<::RealmsAPI>                                          realms
-    );
-#endif
     // NOLINTEND
 
 public:

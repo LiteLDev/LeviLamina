@@ -22,12 +22,6 @@ public:
     // NOLINTBEGIN
     ActorRuntimeID() = default;
 
-#if !defined(LL_PLAT_A)
     explicit ActorRuntimeID(uint64);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit ActorRuntimeID(uint64 const);
-#endif
     // NOLINTEND
 };

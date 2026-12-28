@@ -34,13 +34,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI MetaData(::Core::Path const& path, bool isHidden, ::PackCategory packCategory);
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI MetaData(::Core::Path const& path, bool const isHidden, ::PackCategory packCategory);
-#endif
         // NOLINTEND
 
     public:
@@ -52,13 +46,7 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(::Core::Path const& path, bool isHidden, ::PackCategory packCategory);
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(::Core::Path const& path, bool const isHidden, ::PackCategory packCategory);
-#endif
         // NOLINTEND
     };
 

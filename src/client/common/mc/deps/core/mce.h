@@ -49,73 +49,24 @@ namespace mce {
 // NOLINTBEGIN
 LL_PLATVAL_SC(MCNAPI, MCAPI) uint64 getCompressedImageSize(::mce::TextureFormat format, uint width, uint height, uint mipLevelCount);
 
-#if defined(LL_PLAT_C)
 MCNAPI void
 checkForInheritanceSupport(::Json::Value const& root, ::std::string_view name, bool supportsInheritanceType);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void checkForInheritanceSupport(
-    ::Json::Value const&     root,
-    ::std::string_view const name,
-    bool const               supportsInheritanceType
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string getKeyBasedOnInheritance(::std::string_view key, ::mce::InheritanceType inheritanceType);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string
-getKeyBasedOnInheritance(::std::string_view const key, ::mce::InheritanceType const inheritanceType);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void
 modifyState(::Json::Value const& val, ::mce::InheritanceType inheritanceType, ::mce::RenderState& stateMask);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void
-modifyState(::Json::Value const& val, ::mce::InheritanceType const inheritanceType, ::mce::RenderState& stateMask);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI bool parse(
     ::Json::Value const&               root,
     ::std::string_view                 name,
     ::Core::PathBuffer<::std::string>& out,
     bool                               supportsInheritanceType
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool parse(
-    ::Json::Value const&               root,
-    ::std::string_view const           name,
-    ::Core::PathBuffer<::std::string>& out,
-    bool const                         supportsInheritanceType
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI bool parse(::Json::Value const& root, ::std::string_view name, float& out, bool supportsInheritanceType);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool
-parse(::Json::Value const& root, ::std::string_view const name, float& out, bool const supportsInheritanceType);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI bool parse(::Json::Value const& root, ::std::string_view name, uint& out, bool supportsInheritanceType);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool
-parse(::Json::Value const& root, ::std::string_view const name, uint& out, bool const supportsInheritanceType);
-#endif
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::string MakeBuiltInPropertyAlias(::std::string const& alias);
@@ -133,7 +84,6 @@ MCNAPI bool getTextureCacheEnabled();
 
 MCNAPI bool getTextureStreamingEnabled();
 
-#if defined(LL_PLAT_C)
 MCNAPI ::mce::ClientResourcePointer<::std::variant<
     ::std::monostate,
     ::mce::Buffer,
@@ -145,21 +95,6 @@ makeClientBuffer(
     uchar                         mIndexSize,
     uint                          mCapacity
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::mce::ClientResourcePointer<::std::variant<
-    ::std::monostate,
-    ::mce::Buffer,
-    ::mce::ClientResourcePointer<::dragon::ResolvedVertexBufferResource>,
-    ::mce::ClientResourcePointer<::dragon::ResolvedIndexBufferResource>>>
-makeClientBuffer(
-    ::mce::RenderDevice&          renderDevice,
-    ::mce::BufferResourceService& bufferResourceService,
-    uchar const                   mIndexSize,
-    uint const                    mCapacity
-);
-#endif
 
 MCNAPI ::mce::ServerResourcePointer<::dragon::ResolvedTextureResource>
 unwrapServerTexture(::mce::ServerTexture const& serverTexture);
@@ -169,15 +104,13 @@ MCNAPI bool isCompressedSrgbFormat(::mce::TextureFormat format);
 
 MCNAPI ::mce::TextureFormat translateCompressedFormat(::texd::CompressionScheme scheme);
 
-MCNAPI ::mce::ImageFormat translateTextureFormat(::mce::TextureFormat const textureFormat);
+MCNAPI ::mce::ImageFormat translateTextureFormat(::mce::TextureFormat textureFormat);
 
-MCNAPI bool
-parse(::Json::Value const& root, ::std::string_view const name, bool& out, bool const supportsInheritanceType);
+MCNAPI bool parse(::Json::Value const& root, ::std::string_view name, bool& out, bool supportsInheritanceType);
 
-MCNAPI bool
-parse(::Json::Value const& root, ::std::string_view const name, ::std::string& out, bool const supportsInheritanceType);
+MCNAPI bool parse(::Json::Value const& root, ::std::string_view name, ::std::string& out, bool supportsInheritanceType);
 
-MCNAPI ::std::string_view dynamicTextureToString(::mce::DynamicTexture const dynamicTexture);
+MCNAPI ::std::string_view dynamicTextureToString(::mce::DynamicTexture dynamicTexture);
 #endif
 // NOLINTEND
 

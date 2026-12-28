@@ -50,7 +50,6 @@ public:
     MCNAPI void setPlanting(bool planting);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool useOn(
         ::ItemStack&      instance,
         ::Actor&          actor,
@@ -59,18 +58,6 @@ public:
         ::Vec3 const&     clickPos,
         ::HandSlot
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool useOn(
-        ::ItemStack&      instance,
-        ::Actor&          actor,
-        ::BlockPos const& blockPos,
-        uchar             face,
-        ::Vec3 const&     clickPos,
-        ::HandSlot const
-    );
-#endif
     // NOLINTEND
 
 public:

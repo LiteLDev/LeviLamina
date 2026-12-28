@@ -67,7 +67,7 @@ public:
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI short _getItemId(::BlockSource const& region, ::std::string_view const itemName) const;
+    MCNAPI short _getItemId(::BlockSource const& region, ::std::string_view itemName) const;
 
     MCNAPI void _sendBellUsedEventToClient(::BlockSource const& region, ::Actor const& sourceActor) const;
 #endif

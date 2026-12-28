@@ -90,13 +90,7 @@ public:
         ::std::function<void()>                              geoFinishedCallback
     );
 
-#if defined(LL_PLAT_C)
-    MCAPI static void addPlayerToFireEvent(::HashedString identifier, ::Player const* player);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void addPlayerToFireEvent(::HashedString const identifier, ::Player const* player);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static void addPlayerToFireEvent(::HashedString identifier, ::Player const* player);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     static void applySkinToPlayer(::IClientInstance& client, ::Player& player, ::SerializedSkinRef const& skin);
@@ -118,13 +112,7 @@ public:
         ::HashedString                                                             renderControllerName
     );
 
-#if defined(LL_PLAT_C)
-    MCAPI static void fireEventToPlayers(::HashedString identifier, ::ClientLevel* level);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void fireEventToPlayers(::HashedString const identifier, ::ClientLevel* level);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static void fireEventToPlayers(::HashedString identifier, ::ClientLevel* level);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     static void frameUpdate(::FrameUpdateContext& frameUpdateContext, ::IClientInstance& client);

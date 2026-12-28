@@ -42,10 +42,10 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI ItemStackRequestActionCraftRecipeAuto(::RecipeNetId const& recipeNetId, uchar const numCrafts);
+    MCNAPI ItemStackRequestActionCraftRecipeAuto(::RecipeNetId const& recipeNetId, uchar numCrafts);
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ItemStackRequestActionCraftRecipeAuto(
         ::RecipeNetId const&                     recipeNetId,
         uchar                                    numCrafts,
@@ -54,12 +54,6 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ItemStackRequestActionCraftRecipeAuto(
-        ::RecipeNetId const&                     recipeNetId,
-        uchar const                              numCrafts,
-        ::std::vector<::RecipeIngredient> const& ingredients
-    );
-
     MCNAPI ::std::vector<::RecipeIngredient> const* getIngredients() const;
 #endif
     // NOLINTEND
@@ -86,21 +80,13 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::RecipeNetId const& recipeNetId, uchar const numCrafts);
+    MCNAPI void* $constructor(::RecipeNetId const& recipeNetId, uchar numCrafts);
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(
         ::RecipeNetId const&                     recipeNetId,
         uchar                                    numCrafts,
-        ::std::vector<::RecipeIngredient> const& ingredients
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::RecipeNetId const&                     recipeNetId,
-        uchar const                              numCrafts,
         ::std::vector<::RecipeIngredient> const& ingredients
     );
 #endif

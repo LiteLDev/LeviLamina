@@ -13,14 +13,7 @@ namespace BaseActorRenderContextHelper {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI ::Vec2 getEntityDispatcherRotation(::IOptionRegistry const& options, ::Actor const* const cameraEntity, float a);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::Vec2
-getEntityDispatcherRotation(::IOptionRegistry const& options, ::Actor const* const cameraEntity, float const a);
-#endif
 // NOLINTEND
 
 } // namespace BaseActorRenderContextHelper

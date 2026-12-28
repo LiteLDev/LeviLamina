@@ -38,29 +38,13 @@ public:
     virtual ::ItemStackNetResult
     _handleCraftAction(::ItemStackRequestActionCraftBase const& requestAction) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual ::ItemStackNetResult handleConsumedItem(
         ::FullContainerName const& openContainerNetId,
         uchar                      slot,
         ::ItemStack const&         consumedItem
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::ItemStackNetResult handleConsumedItem(
-        ::FullContainerName const& openContainerNetId,
-        uchar const                slot,
-        ::ItemStack const&         consumedItem
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void _postCraftRequest(bool wasSuccess) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void _postCraftRequest(bool const wasSuccess) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -71,13 +55,10 @@ public:
     _getMerchantRecipeFromNetId(::RecipeNetId const& tradeRecipeNetId);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::ItemStackNetResult _initResultItem(::RecipeNetId const& tradeRecipeNetId, uchar numCrafts);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ItemStackNetResult _initResultItem(::RecipeNetId const& tradeRecipeNetId, uchar const numCrafts);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackNetResult _initResultItem(
+        ::RecipeNetId const& tradeRecipeNetId,
+        uchar                numCrafts
+    );
 
     MCNAPI ::ItemStackNetResult _initTrade2Consumes();
     // NOLINTEND
@@ -109,26 +90,10 @@ public:
     // NOLINTBEGIN
     MCNAPI ::ItemStackNetResult $_handleCraftAction(::ItemStackRequestActionCraftBase const& requestAction);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::ItemStackNetResult
     $handleConsumedItem(::FullContainerName const& openContainerNetId, uchar slot, ::ItemStack const& consumedItem);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::ItemStackNetResult $handleConsumedItem(
-        ::FullContainerName const& openContainerNetId,
-        uchar const                slot,
-        ::ItemStack const&         consumedItem
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $_postCraftRequest(bool wasSuccess);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $_postCraftRequest(bool const wasSuccess);
-#endif
     // NOLINTEND
 
 public:

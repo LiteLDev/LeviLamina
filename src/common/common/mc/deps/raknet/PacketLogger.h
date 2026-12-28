@@ -29,7 +29,6 @@ public:
     // NOLINTBEGIN
     virtual ~PacketLogger() /*override*/ = default;
 
-#if !defined(LL_PLAT_A)
     virtual void FormatLine(
         char*,
         char const*,
@@ -46,28 +45,7 @@ public:
         uint,
         uint
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void FormatLine(
-        char*,
-        char const*,
-        char const*,
-        uint,
-        uint,
-        uchar,
-        uint const,
-        uint64,
-        ::RakNet::SystemAddress const&,
-        ::RakNet::SystemAddress const&,
-        uint,
-        uint,
-        uint,
-        uint
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void FormatLine(
         char*,
         char const*,
@@ -84,62 +62,18 @@ public:
         uint,
         uint
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void FormatLine(
-        char*,
-        char const*,
-        char const*,
-        uint,
-        uint,
-        char const*,
-        uint const,
-        uint64,
-        ::RakNet::SystemAddress const&,
-        ::RakNet::SystemAddress const&,
-        uint,
-        uint,
-        uint,
-        uint
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void OnDirectSocketSend(char const*, uint, ::RakNet::SystemAddress) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void OnDirectSocketSend(char const*, uint const, ::RakNet::SystemAddress) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void OnDirectSocketReceive(char const*, uint, ::RakNet::SystemAddress) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void OnDirectSocketReceive(char const*, uint const, ::RakNet::SystemAddress) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void OnReliabilityLayerNotification(char const*, uint, ::RakNet::SystemAddress, bool) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void OnReliabilityLayerNotification(char const*, uint const, ::RakNet::SystemAddress, bool) /*override*/;
-#endif
 
     virtual void OnInternalPacket(::RakNet::InternalPacket*, uint, ::RakNet::SystemAddress, uint, int) /*override*/;
 
     virtual void OnAck(uint, ::RakNet::SystemAddress, uint) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void OnPushBackPacket(char const*, uint, ::RakNet::SystemAddress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void OnPushBackPacket(char const*, uint const, ::RakNet::SystemAddress) /*override*/;
-#endif
 
     virtual void LogHeader();
 

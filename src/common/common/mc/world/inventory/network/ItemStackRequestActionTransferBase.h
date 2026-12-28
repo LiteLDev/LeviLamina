@@ -50,15 +50,8 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     ItemStackRequestActionTransferBase(::ItemStackRequestActionType, bool, bool);
-#endif
 
-#if defined(LL_PLAT_A)
-    ItemStackRequestActionTransferBase(::ItemStackRequestActionType const, bool const, bool const);
-#endif
-
-#if !defined(LL_PLAT_A)
     ItemStackRequestActionTransferBase(
         ::ItemStackRequestActionType,
         uchar,
@@ -67,18 +60,6 @@ public:
         bool,
         bool
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    ItemStackRequestActionTransferBase(
-        ::ItemStackRequestActionType const,
-        uchar,
-        ::ItemStackRequestSlotInfo const&,
-        ::ItemStackRequestSlotInfo const&,
-        bool const,
-        bool const
-    );
-#endif
     // NOLINTEND
 
 public:

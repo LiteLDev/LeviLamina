@@ -6,7 +6,7 @@ struct JSProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> LL_PLATVAL_CA(mUnk9301a4, mUnkc9fc17);
+    ::ll::UntypedStorage<8, 16> LL_PLATVAL_CA(mUnk2e49d1, mUnkc9fc17);
     // NOLINTEND
 
 public:

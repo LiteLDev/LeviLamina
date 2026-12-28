@@ -32,13 +32,7 @@ MCNAPI void updateBoundingBox(::EntityContext& entity, ::SynchedActorDataEntityW
 
 MCNAPI void updateBuoyancyData(::EntityContext& entity, ::SynchedActorDataEntityWrapper const& entityData);
 
-#if !defined(LL_PLAT_A)
 MCNAPI void updateCommandBlock(::Actor& actor, int dataId, ::std::string& filteredNameTag);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void updateCommandBlock(::Actor& actor, int const dataId, ::std::string& filteredNameTag);
-#endif
 
 MCNAPI void updateContainer(::Actor& actor);
 

@@ -493,7 +493,7 @@ public:
     MCNAPI ::std::unique_ptr<::Bedrock::Threading::SharedLock<::std::shared_timed_mutex> const> getBiomesReadLock();
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const& getBlock(::ChunkBlockPos const& pos) const;
+    MCAPI ::Block const& getBlock(::ChunkBlockPos const& pos) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::LevelChunkBlockActorStorage const& getBlockEntities() const;
@@ -797,7 +797,6 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool serializeBorderBlocks(::IDataOutput& stream) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void serializeEntities(
         ::std::string&                              buffer,
         bool                                        markProcessedOnChunkDisard,
@@ -805,17 +804,6 @@ public:
         ::std::function<void(::std::string const&)> addActorKeyCallback,
         ::std::function<void(::std::string const&)> addSerializedActor
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void serializeEntities(
-        ::std::string&                              buffer,
-        bool const                                  markProcessedOnChunkDisard,
-        ::std::function<void(::std::string const&)> addLiveActorCallback,
-        ::std::function<void(::std::string const&)> addActorKeyCallback,
-        ::std::function<void(::std::string const&)> addSerializedActor
-    ) const;
-#endif
 
     MCNAPI void serializeEntityRemovals(::std::function<void(::std::string const&)> callback);
 

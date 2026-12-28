@@ -50,7 +50,6 @@ public:
 
     virtual void hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual ::InHandUpdateType getInHandUpdateType(
         ::Player const&    player,
         ::ItemStack const& oldItem,
@@ -58,17 +57,6 @@ public:
         bool,
         bool slotChanged
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::InHandUpdateType getInHandUpdateType(
-        ::Player const&    player,
-        ::ItemStack const& oldItem,
-        ::ItemStack const& newItem,
-        bool const,
-        bool const slotChanged
-    ) const /*override*/;
-#endif
 
     virtual ::ItemStack& use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const /*override*/;
 
@@ -87,23 +75,12 @@ public:
 
     virtual ::std::string buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const* userData) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool                                 showCategory
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void appendFormattedHovertext(
-        ::ItemStackBase const&               stack,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const                           showCategory
-    ) const;
-#endif
 
     virtual ~ShieldItem() /*override*/ = default;
     // NOLINTEND
@@ -178,7 +155,6 @@ public:
 
     MCNAPI void $hurtActor(::ItemStack& item, ::Actor& actor, ::Mob& attacker) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::InHandUpdateType $getInHandUpdateType(
         ::Player const&    player,
         ::ItemStack const& oldItem,
@@ -186,17 +162,6 @@ public:
         bool,
         bool slotChanged
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::InHandUpdateType $getInHandUpdateType(
-        ::Player const&    player,
-        ::ItemStack const& oldItem,
-        ::ItemStack const& newItem,
-        bool const,
-        bool const slotChanged
-    ) const;
-#endif
 
     MCNAPI ::ItemStack& $use(::ItemStack& item, ::Player& player, ::HandSlot handSlot) const;
 
@@ -213,23 +178,13 @@ public:
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const* userData) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool                                 showCategory
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $appendFormattedHovertext(
-        ::ItemStackBase const&               stack,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const                           showCategory
-    ) const;
-#endif
     // NOLINTEND
 
 public:

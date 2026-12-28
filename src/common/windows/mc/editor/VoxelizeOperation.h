@@ -27,11 +27,11 @@ public:
         // NOLINTBEGIN
         ::ll::UntypedStorage<8, 16>  mUnkf0f4fb;
         ::ll::UntypedStorage<8, 176> mUnk440d1d;
-        ::ll::UntypedStorage<8, 40>  mUnke38e5b;
+        ::ll::UntypedStorage<8, 40>  mUnk35eaaa;
         ::ll::UntypedStorage<4, 64>  mUnk8ea5c0;
-        ::ll::UntypedStorage<8, 64>  mUnk58c051;
+        ::ll::UntypedStorage<8, 64>  mUnkf06c0a;
         ::ll::UntypedStorage<8, 64>  mUnkb1b5e4;
-        ::ll::UntypedStorage<4, 24>  mUnkeb001a;
+        ::ll::UntypedStorage<4, 24>  mUnk4b00f2;
         ::ll::UntypedStorage<8, 8>   mUnke4fb73;
         ::ll::UntypedStorage<8, 8>   mUnkf3ec07;
         ::ll::UntypedStorage<8, 8>   mUnk92e9f1;

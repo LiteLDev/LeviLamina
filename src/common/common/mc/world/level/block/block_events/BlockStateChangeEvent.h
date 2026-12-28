@@ -43,7 +43,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI BlockStateChangeEvent(
         ::BlockSource&              region,
-        ::BlockPos const            pos,
+        ::BlockPos                  pos,
         ::Block const&              previousBlock,
         ::BlockChangeContext const& context
     );
@@ -77,7 +77,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::BlockSource&              region,
-        ::BlockPos const            pos,
+        ::BlockPos                  pos,
         ::Block const&              previousBlock,
         ::BlockChangeContext const& context
     );

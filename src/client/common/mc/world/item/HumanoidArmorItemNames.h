@@ -21,7 +21,7 @@ MCNAPI ::std::vector<::std::string> getArmorTierNames(::BaseGameVersion const& v
 MCNAPI ::std::vector<::std::string> getArmorTypeNames();
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::string fromArmorSlot(::SharedTypes::Legacy::ArmorSlot const slot);
+MCNAPI ::std::string fromArmorSlot(::SharedTypes::Legacy::ArmorSlot slot);
 #endif
 // NOLINTEND
 

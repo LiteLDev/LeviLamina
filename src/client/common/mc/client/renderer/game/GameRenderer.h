@@ -138,23 +138,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI GameRenderer(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&       ci,
         ::MinecraftGraphics&                                          graphics,
         ::Bedrock::NotNullNonOwnerPtr<::Gameface::IOffscreenRenderer> gamefaceOffscreenRenderer,
         ::Bedrock::NotNullNonOwnerPtr<::FrameAnomalyDetector> const&  frameAnomalyDetector
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI GameRenderer(
-        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&             ci,
-        ::MinecraftGraphics&                                                graphics,
-        ::Bedrock::NotNullNonOwnerPtr<::Gameface::IOffscreenRenderer> const gamefaceOffscreenRenderer,
-        ::Bedrock::NotNullNonOwnerPtr<::FrameAnomalyDetector> const&        frameAnomalyDetector
-    );
-#endif
 
     MCNAPI void _checkAndDrawInputUI(::ScreenContext& screenContext);
 
@@ -178,13 +167,7 @@ public:
     MCNAPI ::Tessellator& getTessellator();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ScreenContext makeScreenContext(float a);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ScreenContext makeScreenContext(float const a);
-#endif
 
     MCNAPI void onAppSuspended();
 
@@ -268,23 +251,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&       ci,
         ::MinecraftGraphics&                                          graphics,
         ::Bedrock::NotNullNonOwnerPtr<::Gameface::IOffscreenRenderer> gamefaceOffscreenRenderer,
         ::Bedrock::NotNullNonOwnerPtr<::FrameAnomalyDetector> const&  frameAnomalyDetector
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&             ci,
-        ::MinecraftGraphics&                                                graphics,
-        ::Bedrock::NotNullNonOwnerPtr<::Gameface::IOffscreenRenderer> const gamefaceOffscreenRenderer,
-        ::Bedrock::NotNullNonOwnerPtr<::FrameAnomalyDetector> const&        frameAnomalyDetector
-    );
-#endif
     // NOLINTEND
 
 public:

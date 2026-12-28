@@ -171,13 +171,7 @@ public:
 
     virtual short getMinHeight() const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool hasBorderBlock(::BlockPos pos) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool hasBorderBlock(::BlockPos const pos) const /*override*/;
-#endif
 
     virtual float getBrightness(::BlockPos const& pos) const /*override*/;
 
@@ -402,14 +396,10 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::Brightness _getRawBrightness(::BlockPos const& pos, ::Brightness skyDarken, bool accountForNight) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Brightness
-    _getRawBrightness(::BlockPos const& pos, ::Brightness const skyDarken, bool accountForNight) const;
-#endif
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::Brightness _getRawBrightness(::BlockPos const& pos, ::Brightness skyDarken, bool accountForNight) const;
 
     MCNAPI void _tryRecordNeighborChange(
         ::BlockPos const&              notifiedPos,
@@ -604,7 +594,7 @@ public:
     MCNAPI ::BiomeIdLatticeBatch getBiomeIdsInBatch(::BlockPos const& centerPos, int areaOffset, int gridOffset) const;
 #endif
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockActor* getBlockEntity(::BlockPos const& pos);
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::BlockActor* getBlockEntity(::BlockPos const& pos);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::BrightnessPair getBrightnessPair(::BlockPos const& pos) const;
 
@@ -637,11 +627,8 @@ public:
 
     MCNAPI ::Brightness getRawBrightness(::BlockPos const& pos, bool accountForNight) const;
 
-    MCNAPI ::Brightness getRawBrightnessWithManualDarken(
-        ::BlockPos const&  pos,
-        ::Brightness const manualSkyDarken,
-        bool               accountForNight
-    ) const;
+    MCNAPI ::Brightness
+    getRawBrightnessWithManualDarken(::BlockPos const& pos, ::Brightness manualSkyDarken, bool accountForNight) const;
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) float getSeenPercent(::Vec3 const& center, ::AABB const& bb);
@@ -714,13 +701,9 @@ public:
     MCNAPI bool isPositionUnderSnow(::Vec3 const& p);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool isTouchingMaterial(::BlockPos const& pos, ::SharedTypes::v1_26_20::MaterialType type) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool isTouchingMaterial(::BlockPos const& pos, ::SharedTypes::v1_26_20::MaterialType const type) const;
-
     MCNAPI bool isUnderWater(::BlockPos const& pos) const;
 
     MCNAPI bool isUnobstructedByEntities(::AABB const& aabb, ::Actor const* ignoreEntity);
@@ -943,13 +926,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) short $getMinHeight() const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool $hasBorderBlock(::BlockPos pos) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $hasBorderBlock(::BlockPos const pos) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasBorderBlock(::BlockPos pos) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) float $getBrightness(::BlockPos const& pos) const;
 

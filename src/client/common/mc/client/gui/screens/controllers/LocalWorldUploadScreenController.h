@@ -38,7 +38,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI LocalWorldUploadScreenController(
         ::std::shared_ptr<::PlayScreenModel>                  model,
         ::std::string const&                                  realmID,
@@ -46,25 +45,8 @@ public:
         ::ui::ScreenTechStackSelector&                        techStackSelector,
         ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI LocalWorldUploadScreenController(
-        ::std::shared_ptr<::PlayScreenModel>                  model,
-        ::std::string const&                                  realmID,
-        int const                                             slotIndex,
-        ::ui::ScreenTechStackSelector&                        techStackSelector,
-        ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void _upload(int worldIndex);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _upload(int const worldIndex);
-#endif
     // NOLINTEND
 
 public:
@@ -76,7 +58,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::PlayScreenModel>                  model,
         ::std::string const&                                  realmID,
@@ -84,17 +65,6 @@ public:
         ::ui::ScreenTechStackSelector&                        techStackSelector,
         ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::PlayScreenModel>                  model,
-        ::std::string const&                                  realmID,
-        int const                                             slotIndex,
-        ::ui::ScreenTechStackSelector&                        techStackSelector,
-        ::std::function<void(::UploadState, ::Realms::World)> callbackAfterUpload
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -731,9 +731,7 @@ MCNAPI bool& s_renderFrameCalled();
 
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::RendererCreator[11]> s_rendererCreator();
 
-#if defined(LL_PLAT_C)
 MCNAPI uint& s_threadIndex();
-#endif
 
 MCNAPI ::std::add_lvalue_reference_t<char const* [5]> s_topologyName();
 
@@ -759,6 +757,10 @@ MCNAPI ::std::add_lvalue_reference_t<uchar const[1604]> vs_debugfont_spv();
 
 #if defined(LL_PLAT_A)
 MCNAPI bool& g_enableBXTrace();
+
+MCNAPI uint& s_mainThreadFrame();
+
+MCNAPI uint& s_renderThreadFrame();
 #endif
 // NOLINTEND
 

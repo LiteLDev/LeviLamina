@@ -19,17 +19,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI SubChunkRequestPacketPayload(
         ::DimensionType                     dimensionType,
-        ::SubChunkPos const&                playerPos,
-        ::std::vector<::SubChunkPos> const& positions
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI SubChunkRequestPacketPayload(
-        ::DimensionType const               dimensionType,
         ::SubChunkPos const&                playerPos,
         ::std::vector<::SubChunkPos> const& positions
     );
@@ -53,17 +45,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(
         ::DimensionType                     dimensionType,
-        ::SubChunkPos const&                playerPos,
-        ::std::vector<::SubChunkPos> const& positions
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::DimensionType const               dimensionType,
         ::SubChunkPos const&                playerPos,
         ::std::vector<::SubChunkPos> const& positions
     );

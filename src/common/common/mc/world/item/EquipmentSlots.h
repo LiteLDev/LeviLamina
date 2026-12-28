@@ -25,11 +25,11 @@ MCNAPI ::SharedTypes::Legacy::SlotWithDropChance nbtKeyToSlotWithDropChance(::st
 #if defined(LL_PLAT_A)
 MCNAPI bool equipmentSlotRequiresIndex(::SharedTypes::Legacy::EquipmentSlot slot);
 
-MCNAPI char const* equipmentSlotToName(::SharedTypes::Legacy::EquipmentSlot const slot);
+MCNAPI char const* equipmentSlotToName(::SharedTypes::Legacy::EquipmentSlot slot);
 
 MCNAPI ::SharedTypes::Legacy::EquipmentSlot hashedNameToEquipmentSlot(uint64 const& slotName);
 
-MCNAPI ::std::string slotWithDropChanceToNbtKey(::SharedTypes::Legacy::SlotWithDropChance const slot);
+MCNAPI ::std::string slotWithDropChanceToNbtKey(::SharedTypes::Legacy::SlotWithDropChance slot);
 #endif
 // NOLINTEND
 

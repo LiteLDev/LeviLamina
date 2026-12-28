@@ -39,7 +39,7 @@ public:
         ::BlockSource&    region,
         ::BlockPos const& aabbMin,
         ::BlockPos const& aabbMax,
-        int const         fossilHeight,
+        int               fossilHeight,
         ::Random&         random
     ) const;
 #endif

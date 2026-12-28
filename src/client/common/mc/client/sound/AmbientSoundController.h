@@ -72,13 +72,7 @@ public:
 
     MCNAPI void _startLoopSound();
 
-#if defined(LL_PLAT_C)
     MCNAPI void _stopLoopSound(bool hard);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _stopLoopSound(bool const hard);
-#endif
 
     MCNAPI void _tryPlayAdditionSounds(
         ::Vec3 const&                                                            listenerPos,

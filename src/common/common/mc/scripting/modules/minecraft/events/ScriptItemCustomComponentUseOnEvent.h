@@ -68,22 +68,7 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         IntermediateStorage(bool&, ::ItemStack const&, ::ItemStack&, ::Actor&, ::BlockPos, uchar, ::Vec3, ::HandSlot);
-#endif
-
-#if defined(LL_PLAT_A)
-        IntermediateStorage(
-            bool&,
-            ::ItemStack const&,
-            ::ItemStack&,
-            ::Actor&,
-            ::BlockPos,
-            uchar,
-            ::Vec3 const,
-            ::HandSlot const
-        );
-#endif
         // NOLINTEND
 
     public:

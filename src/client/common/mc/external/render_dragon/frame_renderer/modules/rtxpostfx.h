@@ -28,7 +28,6 @@ namespace dragon::framerenderer::modules::rtxpostfx {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI void Bloom(
     ::dragon::framerenderer::modules::rtxpostfx::BloomParameters const&                             bloomParameters,
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&                       decl,
@@ -45,26 +44,6 @@ MCNAPI void Bloom(
     ::HashedString const& passName,
     ::std::string const&  phaseName
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void Bloom(
-    ::dragon::framerenderer::modules::rtxpostfx::BloomParameters const&                             bloomParameters,
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&                       decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                                            allocator,
-    ::dragon::frameobject::components::MeshFilter const&                                            screenQuadFilter,
-    ::cg::math::Rect<ushort> const&                                                                 viewport,
-    ::mce::ServerResourcePointer<::dragon::ResolvedMaterialResource> const&                         postfxMaterial,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& outColor,
-    ::std::optional<::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>>&
-        inColor,
-    ::std::optional<::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>>&
-                          inOriginalInput,
-    ::glm::vec2 const     viewportScale,
-    ::HashedString const& passName,
-    ::std::string const&  phaseName
-);
-#endif
 
 MCNAPI void RayTracePostFXChain(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&        decl,
@@ -81,7 +60,6 @@ MCNAPI void RayTracePostFXChain(
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& inputRasterColor
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI void Tonemap(
     ::dragon::framerenderer::modules::rtxpostfx::ToneMappingParameters const& toneMappingParameters,
     ::dragon::framerenderer::modules::rtxpostfx::BloomParameters const&       bloomParameters,
@@ -97,25 +75,6 @@ MCNAPI void Tonemap(
     ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inRasterizedColor,
     ::mce::ServerResourcePointer<::dragon::ResolvedTextureResource>                                 toneCurveTexture
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void Tonemap(
-    ::dragon::framerenderer::modules::rtxpostfx::ToneMappingParameters const& toneMappingParameters,
-    ::dragon::framerenderer::modules::rtxpostfx::BloomParameters const&       bloomParameters,
-    bool const                                                                rtxOn,
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
-    ::dragon::frameobject::components::MeshFilter const&                      screenQuadFilter,
-    ::cg::math::Rect<ushort> const&                                           viewport,
-    ::mce::ServerResourcePointer<::dragon::ResolvedMaterialResource> const&   postfxMaterial,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& outColor,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inColor,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inBloom,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inRasterizedColor,
-    ::mce::ServerResourcePointer<::dragon::ResolvedTextureResource> const                           toneCurveTexture
-);
-#endif
 // NOLINTEND
 
 } // namespace dragon::framerenderer::modules::rtxpostfx

@@ -59,7 +59,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setupFrustum(::Frustum::FrustumSide const side, ::glm::vec3 const& normals, float const distance);
+    MCNAPI void setupFrustum(::Frustum::FrustumSide side, ::glm::vec3 const& normals, float distance);
 #endif
     // NOLINTEND
 

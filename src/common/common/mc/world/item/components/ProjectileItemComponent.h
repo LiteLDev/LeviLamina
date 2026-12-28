@@ -53,7 +53,7 @@ public:
     MCNAPI bool dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::Vec3 getShootDir(::Player const& player, float const angleOffset) const;
+    MCNAPI ::Vec3 getShootDir(::Player const& player, float angleOffset) const;
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* shootProjectile(

@@ -86,17 +86,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI
     PointLightCoordinator(bool lightLODsEnabled, ::std::weak_ptr<::RuntimeLocalLightingConfig const> lightingConfig);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI PointLightCoordinator(
-        bool const                                          lightLODsEnabled,
-        ::std::weak_ptr<::RuntimeLocalLightingConfig const> lightingConfig
-    );
-#endif
 
     MCNAPI ~PointLightCoordinator();
 
@@ -119,7 +110,6 @@ public:
     MCNAPI void resetLightingConfig(::std::weak_ptr<::RuntimeLocalLightingConfig const> localLightConfig);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void update(
         ::std::optional<::Bounds> const&                       viewBounds,
         bool                                                   pointLightsEnabled,
@@ -128,18 +118,6 @@ public:
         ::glm::vec3 const&                                     cameraForward,
         ::FrustumCuller const&                                 frustumCuller
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void update(
-        ::std::optional<::Bounds> const&                       viewBounds,
-        bool const                                             pointLightsEnabled,
-        ::mce::framebuilder::PointLightBudgetParameters const& params,
-        ::glm::vec3 const&                                     cameraPos,
-        ::glm::vec3 const&                                     cameraForward,
-        ::FrustumCuller const&                                 frustumCuller
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -163,15 +141,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void*
     $constructor(bool lightLODsEnabled, ::std::weak_ptr<::RuntimeLocalLightingConfig const> lightingConfig);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void*
-    $constructor(bool const lightLODsEnabled, ::std::weak_ptr<::RuntimeLocalLightingConfig const> lightingConfig);
-#endif
     // NOLINTEND
 
 public:

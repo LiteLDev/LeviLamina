@@ -140,9 +140,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::weak_ptr<::LinkedAssetValidator::AssetCollection>& mPerThreadAssetCollection();
-#endif
     // NOLINTEND
 
 public:

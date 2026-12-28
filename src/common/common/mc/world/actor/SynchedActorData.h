@@ -89,6 +89,8 @@ public:
         MCNAPI void* $constructor(::std::vector<::std::unique_ptr<::DataItem>> const& dataList);
 
         MCNAPI void* $constructor(::std::vector<::std::unique_ptr<::DataItem>>&& dataList);
+
+        MCNAPI void* $constructor(::SynchedActorData::CopyableDataList const& other);
 #endif
         // NOLINTEND
 

@@ -174,7 +174,7 @@ public:
 
     MCNAPI bool textEditFocusChanged() const;
 
-    MCNAPI void visitTree(::UIControl* fromControl, ::std::function<bool(::UIControl&, int, bool)> const visitor);
+    MCNAPI void visitTree(::UIControl* fromControl, ::std::function<bool(::UIControl&, int, bool)> visitor);
 #endif
     // NOLINTEND
 

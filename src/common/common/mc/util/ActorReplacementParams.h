@@ -26,7 +26,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     ActorReplacementParams(
         ::Actor&,
         int,
@@ -36,19 +35,6 @@ public:
         ::std::optional<int>,
         ::std::optional<bool>
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    ActorReplacementParams(
-        ::Actor&,
-        int,
-        ::SharedTypes::Legacy::EquipmentSlot const,
-        ::std::vector<::ItemStack> const&,
-        bool const,
-        ::std::optional<int>,
-        ::std::optional<bool>
-    );
-#endif
     // NOLINTEND
 
 public:

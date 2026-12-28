@@ -47,23 +47,12 @@ public:
     virtual ::std::string
     buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void appendFormattedHovertext(
-        ::ItemStackBase const&               stack,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const
-    ) const;
-#endif
 
     virtual bool hasSameRelevantUserData(::ItemStackBase const& stack, ::ItemStackBase const& other) const /*override*/;
 
@@ -119,8 +108,8 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static void renderBiomePreviewMap(::Dimension& dimension, ::MapItemSavedData& data);
 
-#if !defined(LL_PLAT_A)
-    MCAPI static bool sampleMapData(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static bool sampleMapData(
         ::BlockSource&                       region,
         int                                  blocksPerTexel,
         ::BlockPos const&                    worldOrigin,
@@ -131,21 +120,6 @@ public:
         ::MapItemSavedData*                  mapData,
         ::std::vector<::ClientTerrainPixel>* clientPixels
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static bool sampleMapData(
-        ::BlockSource&                       region,
-        int const                            blocksPerTexel,
-        ::BlockPos const&                    worldOrigin,
-        ::BlockPos const&                    updateOrigin,
-        int const                            imageWidth,
-        int const                            imageHeight,
-        ::std::vector<::MapSample>*          output,
-        ::MapItemSavedData*                  mapData,
-        ::std::vector<::ClientTerrainPixel>* clientPixels
-    );
-#endif
 
     MCNAPI static void serializeMapData(::std::vector<::MapSample> const& mapSamples, ::std::string& output);
 
@@ -192,23 +166,13 @@ public:
     MCNAPI ::std::string
     $buildDescriptionId(::ItemDescriptor const& itemDescriptor, ::CompoundTag const* userData) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $appendFormattedHovertext(
-        ::ItemStackBase const&               stack,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const
-    ) const;
-#endif
 
     MCNAPI bool $hasSameRelevantUserData(::ItemStackBase const& stack, ::ItemStackBase const& other) const;
 

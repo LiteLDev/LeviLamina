@@ -40,7 +40,7 @@ public:
     MCNAPI void onComponentRemoved(::EntityContext& entity);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _tryToggleDoorState(::Block const& block, ::Mob& mob, ::BlockPos const doorPos) const;
+    MCNAPI void _tryToggleDoorState(::Block const& block, ::Mob& mob, ::BlockPos doorPos) const;
 #endif
     // NOLINTEND
 

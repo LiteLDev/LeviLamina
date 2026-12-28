@@ -70,10 +70,8 @@ public:
 #endif
     // NOLINTEND
 };
-#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::CommandPosition>();
 // clang-format on
-#endif

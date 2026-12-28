@@ -18,7 +18,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BoundingBox(::BlockPos const& min, ::BlockPos const& size, ::Rotation const rotation);
+    MCNAPI BoundingBox(::BlockPos const& min, ::BlockPos const& size, ::Rotation rotation);
 #endif
 
 #if !defined(LL_PLAT_A)
@@ -52,7 +52,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockPos const& min, ::BlockPos const& size, ::Rotation const rotation);
+    MCNAPI void* $constructor(::BlockPos const& min, ::BlockPos const& size, ::Rotation rotation);
 #endif
     // NOLINTEND
 };

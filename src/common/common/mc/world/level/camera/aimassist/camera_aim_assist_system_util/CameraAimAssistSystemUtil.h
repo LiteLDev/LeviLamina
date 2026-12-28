@@ -99,15 +99,11 @@ setAimAssistFromClient(
     ::SharedTypes::v1_26_50::CameraPreset const& cameraPreset,
     bool                                         allowAimAssist
 );
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI bool shouldRotatePlayerOnProjectile(::std::string_view cameraMode, ::ControlScheme::Scheme controlScheme);
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI bool shouldRotatePlayerOnProjectile(::std::string_view const cameraMode, ::ControlScheme::Scheme controlScheme);
-
 MCNAPI float computePercentageFromPriority(int priority);
 
 MCNAPI ::std::function<bool(::Block const&)> createAcceptedBlockCallback(bool targetingLiquidBlock);

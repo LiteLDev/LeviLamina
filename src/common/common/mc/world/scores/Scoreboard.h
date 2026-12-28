@@ -55,18 +55,8 @@ public:
     // NOLINTBEGIN
     virtual ~Scoreboard();
 
-#if !defined(LL_PLAT_A)
     virtual ::DisplayObjective const*
     setDisplayObjective(::std::string const& displaySlotName, ::Objective const& objective, ::ObjectiveSortOrder order);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::DisplayObjective const* setDisplayObjective(
-        ::std::string const&       displaySlotName,
-        ::Objective const&         objective,
-        ::ObjectiveSortOrder const order
-    );
-#endif
 
     virtual ::Objective* clearDisplayObjective(::std::string const& displaySlotName);
 
@@ -130,9 +120,9 @@ public:
     MCNAPI ::ObjectiveCriteria const&
     createObjectiveCriteria(::std::string const& name, bool readOnly, ::ObjectiveRenderType renderType);
 
-    MCNAPI void forEachIdentityRef(::std::function<void(::ScoreboardIdentityRef&)> const callback);
+    MCNAPI void forEachIdentityRef(::std::function<void(::ScoreboardIdentityRef&)> callback);
 
-    MCNAPI void forEachObjective(::std::function<void(::Objective&)> const callback);
+    MCNAPI void forEachObjective(::std::function<void(::Objective&)> callback);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::ObjectiveCriteria* getCriteria(::std::string const& criteriaName) const;
@@ -145,17 +135,10 @@ public:
 
     MCNAPI ::std::vector<::PlayerScore> getDisplayInfoFiltered(::std::string const& displaySlot) const;
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::vector<::PlayerScore> getDisplayInfoSorted(
         ::std::string const&                                                       displaySlot,
         ::std::function<void(::ObjectiveSortOrder, ::std::vector<::PlayerScore>&)> sortMethod
-    ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::vector<::PlayerScore> getDisplayInfoSorted(
-        ::std::string const&                                                             displaySlot,
-        ::std::function<void(::ObjectiveSortOrder, ::std::vector<::PlayerScore>&)> const sortMethod
     ) const;
 #endif
 
@@ -291,21 +274,11 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ::DisplayObjective const* $setDisplayObjective(
         ::std::string const& displaySlotName,
         ::Objective const&   objective,
         ::ObjectiveSortOrder order
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::DisplayObjective const* $setDisplayObjective(
-        ::std::string const&       displaySlotName,
-        ::Objective const&         objective,
-        ::ObjectiveSortOrder const order
-    );
-#endif
 
     MCNAPI ::Objective* $clearDisplayObjective(::std::string const& displaySlotName);
 

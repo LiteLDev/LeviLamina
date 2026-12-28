@@ -148,7 +148,6 @@ public:
         bool                                     unhideServerSettings
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI WorldSettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
@@ -157,18 +156,6 @@ public:
         ::std::string                            initialPackId,
         bool                                     unhideServerSettings
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI WorldSettingsScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::LevelSummary const&                    levelSummary,
-        bool                                     createFromTemplate,
-        ::std::function<void()>                  onOpenCallback,
-        ::std::string const                      initialPackId,
-        bool                                     unhideServerSettings
-    );
-#endif
 
     MCNAPI bool _canChangeWorldOption() const;
 
@@ -256,7 +243,6 @@ public:
     MCNAPI void*
     $constructor(::std::shared_ptr<::MainMenuScreenModel> model, bool createWorld, bool unhideServerSettings);
 
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
@@ -265,18 +251,6 @@ public:
         ::std::string                            initialPackId,
         bool                                     unhideServerSettings
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::LevelSummary const&                    levelSummary,
-        bool                                     createFromTemplate,
-        ::std::function<void()>                  onOpenCallback,
-        ::std::string const                      initialPackId,
-        bool                                     unhideServerSettings
-    );
-#endif
     // NOLINTEND
 
 public:

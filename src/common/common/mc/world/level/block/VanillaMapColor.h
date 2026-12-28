@@ -17,7 +17,7 @@ namespace VanillaMapColor {
 // functions
 // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-MCNAPI ::mce::Color getColorFromPaletteColor(::SharedTypes::Legacy::PaletteColor const color);
+MCNAPI ::mce::Color getColorFromPaletteColor(::SharedTypes::Legacy::PaletteColor color);
 #endif
 // NOLINTEND
 

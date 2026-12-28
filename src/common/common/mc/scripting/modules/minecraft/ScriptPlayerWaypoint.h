@@ -43,7 +43,6 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     ScriptPlayerWaypoint(
         ::Scripting::WeakLifetimeScope const&,
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>,
@@ -51,17 +50,6 @@ public:
         ::ScriptModuleMinecraft::ScriptPlayerVisibilityRules const&,
         ::std::optional<::ScriptModuleMinecraft::ScriptRGB> const&
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    ScriptPlayerWaypoint(
-        ::Scripting::WeakLifetimeScope const&,
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>,
-        ::ScriptModuleMinecraft::ScriptWaypointTextureSelector const,
-        ::ScriptModuleMinecraft::ScriptPlayerVisibilityRules const&,
-        ::std::optional<::ScriptModuleMinecraft::ScriptRGB> const&
-    );
-#endif
     // NOLINTEND
 
 public:

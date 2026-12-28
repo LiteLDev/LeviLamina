@@ -43,13 +43,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void notifyHealthChange(float oldValue, float newValue) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void notifyHealthChange(float const oldValue, float const newValue) const;
-#endif
     // NOLINTEND
 
 public:

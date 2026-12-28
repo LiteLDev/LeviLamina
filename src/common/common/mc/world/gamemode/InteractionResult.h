@@ -15,12 +15,6 @@ public:
     // NOLINTBEGIN
     InteractionResult() = default;
 
-#if !defined(LL_PLAT_A)
     InteractionResult(bool, bool);
-#endif
-
-#if defined(LL_PLAT_A)
-    InteractionResult(bool const, bool const);
-#endif
     // NOLINTEND
 };

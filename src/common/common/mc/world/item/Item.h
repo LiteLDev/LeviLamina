@@ -376,7 +376,6 @@ public:
 
     virtual void fixupCommon(::ItemStackBase& stack, ::ILevel& level) const;
 
-#if !defined(LL_PLAT_A)
     virtual ::InHandUpdateType getInHandUpdateType(
         ::Player const&,
         ::ItemStack const& oldItem,
@@ -384,17 +383,6 @@ public:
         bool,
         bool slotChanged
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::InHandUpdateType getInHandUpdateType(
-        ::Player const&,
-        ::ItemStack const& oldItem,
-        ::ItemStack const& newItem,
-        bool const,
-        bool const slotChanged
-    ) const;
-#endif
 
     virtual bool validFishInteraction(int) const;
 
@@ -558,7 +546,7 @@ public:
     MCNAPI ::BaseGameVersion const& getRequiredBaseGameVersion() const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getSerializedName() const;
+    MCAPI ::std::string getSerializedName() const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::Legacy::UseAnimation getUseAnimation() const;
@@ -608,7 +596,7 @@ public:
     MCNAPI ::Item& setCreativeGroup(::std::string const& group);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void setDamageValue(::ItemStackBase& stack, short newDamage) const;
+    MCAPI void setDamageValue(::ItemStackBase& stack, short newDamage) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Item& setExplodable(bool boom);
@@ -986,25 +974,13 @@ public:
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) void $fixupCommon(::ItemStackBase& stack, ::ILevel& level) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::InHandUpdateType $getInHandUpdateType(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InHandUpdateType $getInHandUpdateType(
         ::Player const&,
         ::ItemStack const& oldItem,
         ::ItemStack const& newItem,
         bool,
         bool slotChanged
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::InHandUpdateType $getInHandUpdateType(
-        ::Player const&,
-        ::ItemStack const& oldItem,
-        ::ItemStack const& newItem,
-        bool const,
-        bool const slotChanged
-    ) const;
-#endif
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $validFishInteraction(int) const;
 

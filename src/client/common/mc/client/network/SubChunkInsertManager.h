@@ -72,7 +72,7 @@ public:
 
     MCNAPI ~SubChunkInsertManager();
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void addSubChunkInsertTask(::std::shared_ptr<::SubChunkPacketHandler> handler);
+    MCAPI void addSubChunkInsertTask(::std::shared_ptr<::SubChunkPacketHandler> handler);
 
 #if defined(LL_PLAT_A)
     MCNAPI void stopAndFlushTasks();

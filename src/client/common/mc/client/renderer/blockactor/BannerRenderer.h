@@ -66,23 +66,12 @@ public:
 
     MCNAPI void _setupBannerConstants(::BaseActorRenderContext& baseActorRenderContext, ::BlockActor& entity);
 
-#if defined(LL_PLAT_C)
     MCNAPI void renderByItem(
         ::BaseActorRenderContext&       renderContext,
         ::dragon::RenderMetadata const& renderMetadata,
         ::ItemStack const&              item,
         bool                            longPole
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void renderByItem(
-        ::BaseActorRenderContext&       renderContext,
-        ::dragon::RenderMetadata const& renderMetadata,
-        ::ItemStack const&              item,
-        bool const                      longPole
-    );
-#endif
 
     MCNAPI void renderInGui(
         ::BaseActorRenderContext&       renderContext,

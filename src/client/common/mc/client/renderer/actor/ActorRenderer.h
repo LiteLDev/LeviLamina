@@ -144,7 +144,6 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI static void _addLeashPinToOutput(
         ::Vec3 const&                                             fromLeashes,
         ::Vec3 const&                                             toLeashes,
@@ -155,20 +154,6 @@ public:
         float                                                     actorFrameAlpha,
         ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void _addLeashPinToOutput(
-        ::Vec3 const&                                             fromLeashes,
-        ::Vec3 const&                                             toLeashes,
-        ::Actor const&                                            actor,
-        ::Actor const*                                            roper,
-        ::ActorUniqueID const                                     roperID,
-        uint64 const                                              ropeIndex,
-        float const                                               actorFrameAlpha,
-        ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output
-    );
-#endif
 
     MCNAPI static void _drawRopeRange(
         ::BaseActorRenderContext& renderContext,
@@ -184,7 +169,6 @@ public:
         ::Vec3*                   endPoint
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI static void _getLeashPins(
         float                                                     actorFrameAlpha,
         ::BaseActorRenderContext&                                 renderContext,
@@ -192,17 +176,6 @@ public:
         ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output,
         ::Bedrock::small_vector_base<::Vec3>&                     leashFromOffsets
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void _getLeashPins(
-        float const                                               actorFrameAlpha,
-        ::BaseActorRenderContext&                                 renderContext,
-        ::Actor&                                                  actor,
-        ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output,
-        ::Bedrock::small_vector_base<::Vec3>&                     leashFromOffsets
-    );
-#endif
 
     MCNAPI static bool isDitheringEnabled(::BaseActorRenderContext const& renderContext, ::Actor const& actor);
 

@@ -68,7 +68,7 @@ public:
     MCNAPI OptionProperty(
         ::std::string                           name,
         ::OreUI::Detail::IPropertyObject* const parent,
-        ::gsl::not_null<::Option*> const        option
+        ::gsl::not_null<::Option*>              option
     );
     // NOLINTEND
 
@@ -98,11 +98,8 @@ public:
     );
 #endif
 
-    MCNAPI void* $constructor(
-        ::std::string                           name,
-        ::OreUI::Detail::IPropertyObject* const parent,
-        ::gsl::not_null<::Option*> const        option
-    );
+    MCNAPI void*
+    $constructor(::std::string name, ::OreUI::Detail::IPropertyObject* const parent, ::gsl::not_null<::Option*> option);
     // NOLINTEND
 
 public:
@@ -173,7 +170,7 @@ public:
     MCNAPI OptionProperty(
         ::std::string                           name,
         ::OreUI::Detail::IPropertyObject* const parent,
-        ::gsl::not_null<::Option*> const        option
+        ::gsl::not_null<::Option*>              option
     );
 #endif
     // NOLINTEND
@@ -185,13 +182,7 @@ public:
 
     OptionProperty(::OreUI::OptionProperty<::std::string>&&);
 
-#if defined(LL_PLAT_C)
     OptionProperty(::std::string, ::OreUI::Detail::IPropertyObject* const, ::IOptionRegistry&, ::OptionID);
-#endif
-
-#if defined(LL_PLAT_A)
-    OptionProperty(::std::string, ::OreUI::Detail::IPropertyObject* const, ::IOptionRegistry&, ::OptionID const);
-#endif
 
 #if defined(LL_PLAT_C)
     OptionProperty(
@@ -212,11 +203,8 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string                           name,
-        ::OreUI::Detail::IPropertyObject* const parent,
-        ::gsl::not_null<::Option*> const        option
-    );
+    MCNAPI void*
+    $constructor(::std::string name, ::OreUI::Detail::IPropertyObject* const parent, ::gsl::not_null<::Option*> option);
 #endif
     // NOLINTEND
 

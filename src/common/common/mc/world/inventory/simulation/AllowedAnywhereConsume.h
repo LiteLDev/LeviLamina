@@ -20,8 +20,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI
-    AllowedAnywhereConsume(::FullContainerName const& openContainerNetId, uchar const minSlot, uchar const maxSlot);
+    MCNAPI AllowedAnywhereConsume(::FullContainerName const& openContainerNetId, uchar minSlot, uchar maxSlot);
 #endif
     // NOLINTEND
 
@@ -44,7 +43,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::FullContainerName const& openContainerNetId, uchar const minSlot, uchar const maxSlot);
+    MCNAPI void* $constructor(::FullContainerName const& openContainerNetId, uchar minSlot, uchar maxSlot);
 #endif
     // NOLINTEND
 };

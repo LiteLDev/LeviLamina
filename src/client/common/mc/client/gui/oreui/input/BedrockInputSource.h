@@ -28,13 +28,7 @@ public:
     MCNAPI ~BedrockInputSource();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void handleInput(::OreUI::ViewInputHandler& inputHandler, ::OreUI::GamepadMode gamepadMode);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void handleInput(::OreUI::ViewInputHandler& inputHandler, ::OreUI::GamepadMode const gamepadMode);
-#endif
     // NOLINTEND
 
 public:

@@ -57,7 +57,7 @@ public:
 
     MCNAPI void appendRigid(::br::worldgen::TerrainAdjustment::Type type, ::std::vector<::br::worldgen::Rigid>& rigids);
 
-    MCNAPI bool isNearChunk(::ChunkPos chunkPos, int const distance) const;
+    MCNAPI bool isNearChunk(::ChunkPos chunkPos, int distance) const;
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::v1_21_50::PoolElementStructureSection serialize() const;

@@ -100,7 +100,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void _renderChestGear(
         ::BaseActorRenderContext&              renderContext,
         ::dragon::RenderMetadata               renderMetadata,
@@ -109,38 +108,15 @@ public:
         ::Mob&                                 mob,
         float                                  actorFrameAlpha
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void _renderChestGear(
-        ::BaseActorRenderContext&              renderContext,
-        ::dragon::RenderMetadata const         renderMetadata,
-        ::std::shared_ptr<::mce::TextureGroup> textureGroup,
-        ::ItemStack const&                     chestGear,
-        ::Mob&                                 mob,
-        float                                  actorFrameAlpha
-    );
-#endif
-
-#if defined(LL_PLAT_C)
-    MCAPI void _renderHeadGear(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void _renderHeadGear(
         ::BaseActorRenderContext&         renderContext,
         ::dragon::RenderMetadata          renderMetadata,
         ::ItemStack const&                headGear,
         ::Actor*                          actor,
         ::std::vector<::BoneOrientation>* boneOrientations
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _renderHeadGear(
-        ::BaseActorRenderContext&         renderContext,
-        ::dragon::RenderMetadata const    renderMetadata,
-        ::ItemStack const&                headGear,
-        ::Actor*                          actor,
-        ::std::vector<::BoneOrientation>* boneOrientations
-    );
-#endif
 
     MCNAPI void _renderMainHandItem(
         ::BaseActorRenderContext&         renderContext,
@@ -183,21 +159,11 @@ public:
         bool                           isMainHand
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI static void _applyDataDrivenBlockItemTransforms(
         ::MatrixStack::MatrixStackRef& worldMatrix,
         ::Block const&                 block,
         bool                           isMainHand
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void _applyDataDrivenBlockItemTransforms(
-        ::MatrixStack::MatrixStackRef& worldMatrix,
-        ::Block const&                 block,
-        bool const                     isMainHand
-    );
-#endif
 
     MCNAPI static bool _shouldRenderOffHandItem(::Mob const& mob, ::ItemStack const& offhandItemInstance);
     // NOLINTEND

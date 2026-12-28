@@ -38,8 +38,7 @@ public:
     MCNAPI ~Texture();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    bindTexture(::mce::RenderContext& renderContext, uint const textureUnit, uint const shaderStagesBits) const;
+    MCNAPI void bindTexture(::mce::RenderContext& renderContext, uint textureUnit, uint shaderStagesBits) const;
 
     MCNAPI void createTexture(::mce::RenderContext& renderContext, ::mce::TextureDescription const& textureDescription);
 
@@ -61,7 +60,7 @@ public:
 
     MCNAPI void transitionToPixelShaderResourceState() const;
 
-    MCNAPI void unbindTexture(::mce::RenderContext& renderContext, uint const shaderStagesBits) const;
+    MCNAPI void unbindTexture(::mce::RenderContext& renderContext, uint shaderStagesBits) const;
 #endif
     // NOLINTEND
 

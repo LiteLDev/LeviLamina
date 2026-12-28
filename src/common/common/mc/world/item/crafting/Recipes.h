@@ -173,7 +173,6 @@ public:
         ::std::string const& recipeId
     ) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void addDyedItemRecipe(
         ::std::string                recipeId,
         ::ItemInstance const&        result,
@@ -183,19 +182,6 @@ public:
         int                          priority,
         ::SemVersion const&          formatVersion
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void addDyedItemRecipe(
-        ::std::string                      recipeId,
-        ::ItemInstance const&              result,
-        ::RecipeIngredient const           itemToDye,
-        ::RecipeIngredient const           dye,
-        ::RecipeUnlockingRequirement const unlockingReq,
-        int const                          priority,
-        ::SemVersion const&                formatVersion
-    );
-#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI void addNetMappedRecipe(::RecipeNetId const& recipeNetId, ::std::unique_ptr<::Recipe> recipe);
@@ -204,7 +190,6 @@ public:
     void addRecipeListener(::std::weak_ptr<bool> lifePtr, ::std::function<void()> callback);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void addShapedRecipe(
         ::std::string                         recipeId,
         ::ItemInstance const&                 result,
@@ -231,38 +216,7 @@ public:
         ::SemVersion const&                   formatVersion,
         bool                                  assumeSymmetry
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void addShapedRecipe(
-        ::std::string                         recipeId,
-        ::ItemInstance const&                 result,
-        ::std::string const&                  r0,
-        ::std::string const&                  r1,
-        ::std::string const&                  r2,
-        ::std::vector<::Recipes::Type> const& types,
-        ::std::vector<::HashedString> const&  tags,
-        int const                             priority,
-        ::std::function<::std::unique_ptr<::ShapedRecipe>(
-            ::std::string,
-            int,
-            int,
-            ::std::vector<::RecipeIngredient> const&,
-            ::std::vector<::ItemInstance> const&,
-            ::HashedString,
-            bool,
-            int,
-            ::mce::UUID const*,
-            ::RecipeUnlockingRequirement const&,
-            ::SemVersion const&
-        )>                                    constructor,
-        ::RecipeUnlockingRequirement const&   unlockingReq,
-        ::SemVersion const&                   formatVersion,
-        bool const                            assumeSymmetry
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void addShapedRecipe(
         ::std::string                         recipeId,
         ::ItemInstance const&                 result,
@@ -288,37 +242,7 @@ public:
         ::SemVersion const&                   formatVersion,
         bool                                  assumeSymmetry
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void addShapedRecipe(
-        ::std::string                         recipeId,
-        ::ItemInstance const&                 result,
-        ::std::string const&                  r0,
-        ::std::string const&                  r1,
-        ::std::vector<::Recipes::Type> const& types,
-        ::std::vector<::HashedString> const&  tags,
-        int const                             priority,
-        ::std::function<::std::unique_ptr<::ShapedRecipe>(
-            ::std::string,
-            int,
-            int,
-            ::std::vector<::RecipeIngredient> const&,
-            ::std::vector<::ItemInstance> const&,
-            ::HashedString,
-            bool,
-            int,
-            ::mce::UUID const*,
-            ::RecipeUnlockingRequirement const&,
-            ::SemVersion const&
-        )>                                    constructor,
-        ::RecipeUnlockingRequirement const&   unlockingReq,
-        ::SemVersion const&                   formatVersion,
-        bool const                            assumeSymmetry
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void addShapedRecipe(
         ::std::string                         recipeId,
         ::ItemInstance const&                 result,
@@ -343,37 +267,9 @@ public:
         ::SemVersion const&                   formatVersion,
         bool                                  assumeSymmetry
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void addShapedRecipe(
-        ::std::string                         recipeId,
-        ::ItemInstance const&                 result,
-        ::std::string const&                  r0,
-        ::std::vector<::Recipes::Type> const& types,
-        ::std::vector<::HashedString> const&  tags,
-        int const                             priority,
-        ::std::function<::std::unique_ptr<::ShapedRecipe>(
-            ::std::string,
-            int,
-            int,
-            ::std::vector<::RecipeIngredient> const&,
-            ::std::vector<::ItemInstance> const&,
-            ::HashedString,
-            bool,
-            int,
-            ::mce::UUID const*,
-            ::RecipeUnlockingRequirement const&,
-            ::SemVersion const&
-        )>                                    constructor,
-        ::RecipeUnlockingRequirement const&   unlockingReq,
-        ::SemVersion const&                   formatVersion,
-        bool const                            assumeSymmetry
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI void addShapedRecipe(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void addShapedRecipe(
         ::std::string                         recipeId,
         ::ItemInstance const&                 result,
         ::std::vector<::std::string> const&   rows,
@@ -397,36 +293,7 @@ public:
         ::SemVersion const&                   formatVersion,
         bool                                  assumeSymmetry
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void addShapedRecipe(
-        ::std::string                         recipeId,
-        ::ItemInstance const&                 result,
-        ::std::vector<::std::string> const&   rows,
-        ::std::vector<::Recipes::Type> const& types,
-        ::std::vector<::HashedString> const&  tags,
-        int const                             priority,
-        ::std::function<::std::unique_ptr<::ShapedRecipe>(
-            ::std::string,
-            int,
-            int,
-            ::std::vector<::RecipeIngredient> const&,
-            ::std::vector<::ItemInstance> const&,
-            ::HashedString,
-            bool,
-            int,
-            ::mce::UUID const*,
-            ::RecipeUnlockingRequirement const&,
-            ::SemVersion const&
-        )>                                    constructor,
-        ::RecipeUnlockingRequirement const&   unlockingReq,
-        ::SemVersion const&                   formatVersion,
-        bool const                            assumeSymmetry
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void addShapedRecipe(
         ::std::string                         recipeId,
         ::std::vector<::ItemInstance> const&  result,
@@ -451,36 +318,7 @@ public:
         ::SemVersion const&                   formatVersion,
         bool                                  assumeSymmetry
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void addShapedRecipe(
-        ::std::string                         recipeId,
-        ::std::vector<::ItemInstance> const&  result,
-        ::std::vector<::std::string> const&   rows,
-        ::std::vector<::Recipes::Type> const& types,
-        ::std::vector<::HashedString> const&  tags,
-        int const                             priority,
-        ::std::function<::std::unique_ptr<::ShapedRecipe>(
-            ::std::string,
-            int,
-            int,
-            ::std::vector<::RecipeIngredient> const&,
-            ::std::vector<::ItemInstance> const&,
-            ::HashedString,
-            bool,
-            int,
-            ::mce::UUID const*,
-            ::RecipeUnlockingRequirement const&,
-            ::SemVersion const&
-        )>                                    constructor,
-        ::RecipeUnlockingRequirement const&   unlockingReq,
-        ::SemVersion const&                   formatVersion,
-        bool const                            assumeSymmetry
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void addShapelessRecipe(
         ::std::string                         recipeId,
         ::ItemInstance const&                 result,
@@ -500,29 +338,6 @@ public:
         ::RecipeUnlockingRequirement const&   unlockingReq,
         ::SemVersion const&                   formatVersion
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void addShapelessRecipe(
-        ::std::string                         recipeId,
-        ::ItemInstance const&                 result,
-        ::std::vector<::Recipes::Type> const& types,
-        ::std::vector<::HashedString> const&  tags,
-        int const                             priority,
-        ::std::function<::std::unique_ptr<::ShapelessRecipe>(
-            ::std::string,
-            ::std::vector<::RecipeIngredient> const&,
-            ::std::vector<::ItemInstance> const&,
-            ::HashedString,
-            int,
-            ::mce::UUID const*,
-            ::RecipeUnlockingRequirement const&,
-            ::SemVersion const&
-        )>                                    constructor,
-        ::RecipeUnlockingRequirement const&   unlockingReq,
-        ::SemVersion const&                   formatVersion
-    );
-#endif
 
     MCNAPI void addShulkerBoxRecipe(
         ::std::string&                        recipeId,
@@ -535,88 +350,36 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void clearRecipes();
 
-#if !defined(LL_PLAT_A)
-    MCAPI void forEachRecipeFor(::HashedString const& tag, ::brstd::function_ref<void(::Recipe const&)> callback) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void forEachRecipeFor(::HashedString const& tag, ::brstd::function_ref<void(::Recipe const&)> callback) const;
 
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    forEachRecipeFor(::HashedString const& tag, ::brstd::function_ref<void(::Recipe const&)> const callback) const;
-#endif
-
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void forEachRecipeFor(
         ::ItemInstance const&                        result,
         ::HashedString const&                        tag,
         ::brstd::function_ref<void(::Recipe const&)> callback
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void forEachRecipeFor(
-        ::ItemInstance const&                              result,
-        ::HashedString const&                              tag,
-        ::brstd::function_ref<void(::Recipe const&)> const callback
-    ) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void forEachRecipeFor(
         ::ItemInstance const&                        result,
         ::std::vector<::std::string> const&          tags,
         ::brstd::function_ref<void(::Recipe const&)> callback
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void forEachRecipeFor(
-        ::ItemInstance const&                              result,
-        ::std::vector<::std::string> const&                tags,
-        ::brstd::function_ref<void(::Recipe const&)> const callback
-    ) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void forEachRecipeFor(
         ::std::vector<::std::string> const&          tags,
         ::brstd::function_ref<void(::Recipe const&)> callback
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void forEachRecipeFor(
-        ::std::vector<::std::string> const&                tags,
-        ::brstd::function_ref<void(::Recipe const&)> const callback
-    ) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void
     forEachRecipeUntil(::HashedString const& tag, ::brstd::function_ref<bool(::Recipe const&)> callback) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    forEachRecipeUntil(::HashedString const& tag, ::brstd::function_ref<bool(::Recipe const&)> const callback) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void forEachRecipeUntil(
         ::ItemInstance const&                        result,
         ::HashedString const&                        tag,
         ::brstd::function_ref<bool(::Recipe const&)> callback
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void forEachRecipeUntil(
-        ::ItemInstance const&                              result,
-        ::HashedString const&                              tag,
-        ::brstd::function_ref<bool(::Recipe const&)> const callback
-    ) const;
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void forEachRecipeUntil(
         ::ItemInstance const&                        result,
         ::std::vector<::std::string> const&          tags,
@@ -625,13 +388,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void forEachRecipeUntil(
-        ::ItemInstance const&                              result,
-        ::std::vector<::std::string> const&                tags,
-        ::brstd::function_ref<bool(::Recipe const&)> const callback
-    ) const;
-
-    MCNAPI void forEachUnlockableRecipe(::brstd::function_ref<void(::Recipe const&)> const callback) const;
+    MCNAPI void forEachUnlockableRecipe(::brstd::function_ref<void(::Recipe const&)> callback) const;
 #endif
 
     MCNAPI void forEachUnlockableRecipeForIngredients(

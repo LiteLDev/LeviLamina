@@ -72,7 +72,7 @@ public:
     );
 
 #if defined(LL_PLAT_A)
-    MCNAPI float getBubbleAngle(float const a) const;
+    MCNAPI float getBubbleAngle(float a) const;
 #endif
 
 #if !defined(LL_PLAT_S)

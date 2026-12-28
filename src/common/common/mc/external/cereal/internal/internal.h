@@ -25,13 +25,7 @@ namespace cereal::internal {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::string toString(double d);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string toString(double const d);
-#endif
 
 MCNAPI void checkAndOverride(::entt::meta_type const& metaType, uint metaDataId);
 
@@ -103,13 +97,9 @@ MCNAPI void fillEnumDescription(
     ::cereal::DescriptionConfig                  config
 );
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::string makeEnumErrorMsg(::entt::meta_type const& type, ::cereal::ContextArea area);
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::string makeEnumErrorMsg(::entt::meta_type const& type, ::cereal::ContextArea const area);
-
 MCNAPI ::std::string formatMessage(::std::string_view fmt, ::std::string_view a);
 
 MCNAPI ::std::string formatMessage(::std::string_view fmt, ::std::string_view a, ::std::string_view b);

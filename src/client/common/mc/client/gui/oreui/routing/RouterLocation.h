@@ -31,23 +31,12 @@ public:
     // NOLINTBEGIN
     MCNAPI RouterLocation(::OreUI::RouterLocation const&);
 
-#if defined(LL_PLAT_C)
     MCNAPI RouterLocation(
         ::std::weak_ptr<::AbstractScene> scene,
         ::std::string const&             url,
         ::OreUI::RouteMode               mode,
         ::OreUI::RouteType               routeType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI RouterLocation(
-        ::std::weak_ptr<::AbstractScene> const scene,
-        ::std::string const&                   url,
-        ::OreUI::RouteMode                     mode,
-        ::OreUI::RouteType                     routeType
-    );
-#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) ~RouterLocation();
 
@@ -120,23 +109,12 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::OreUI::RouterLocation const&);
 
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::weak_ptr<::AbstractScene> scene,
         ::std::string const&             url,
         ::OreUI::RouteMode               mode,
         ::OreUI::RouteType               routeType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::weak_ptr<::AbstractScene> const scene,
-        ::std::string const&                   url,
-        ::OreUI::RouteMode                     mode,
-        ::OreUI::RouteType                     routeType
-    );
-#endif
     // NOLINTEND
 
 public:

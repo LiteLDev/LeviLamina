@@ -45,7 +45,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BlockEntityFallOnEvent(::BlockSource& region, ::BlockPos const pos, ::Actor& entity, float fallDistance);
+    MCNAPI BlockEntityFallOnEvent(::BlockSource& region, ::BlockPos pos, ::Actor& entity, float fallDistance);
 
     MCNAPI void callFallOnFor(::Block const& block);
 
@@ -94,7 +94,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const pos, ::Actor& entity, float fallDistance);
+    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos pos, ::Actor& entity, float fallDistance);
 #endif
     // NOLINTEND
 

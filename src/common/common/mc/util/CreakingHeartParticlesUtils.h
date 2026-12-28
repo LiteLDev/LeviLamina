@@ -18,7 +18,6 @@ namespace CreakingHeartParticlesUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void requestTrailParticles(
     ::BlockSource&    region,
     ::BlockPos const& creakingHeartPos,
@@ -26,17 +25,6 @@ MCNAPI void requestTrailParticles(
     int               toCreakingAmount,
     int               toCreakingHeartAmount
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void requestTrailParticles(
-    ::BlockSource&    region,
-    ::BlockPos const& creakingHeartPos,
-    ::Vec3 const&     creakingPos,
-    int const         toCreakingAmount,
-    int const         toCreakingHeartAmount
-);
-#endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI void emitTrailParticles(::Level& level, ::CompoundTag const& data, ::Random& random);

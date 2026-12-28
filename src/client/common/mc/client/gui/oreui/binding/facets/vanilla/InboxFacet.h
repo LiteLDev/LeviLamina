@@ -113,23 +113,12 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
         InboxMessageData(
             ::MessageData const&,
             ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>,
             ::Bedrock::NonOwnerPointer<::DateManager const>,
             ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        InboxMessageData(
-            ::MessageData const&,
-            ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>,
-            ::Bedrock::NonOwnerPointer<::DateManager const>,
-            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const
-        );
-#endif
         // NOLINTEND
 
     public:

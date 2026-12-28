@@ -57,7 +57,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::tm getDateTime(::DateManager::TimeZoneType const returnType) const;
+    MCNAPI ::tm getDateTime(::DateManager::TimeZoneType returnType) const;
 
     MCNAPI int64 getTime() const;
 
@@ -73,19 +73,17 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setTime(int64 const time);
+    MCNAPI void setTime(int64 time);
 
     MCNAPI void tick();
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string toString(::DateManager::TimeZoneType outputType, ::std::string const& format) const;
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::string toString(::DateManager::TimeZoneType const outputType, ::std::string const& format) const;
-
-    MCNAPI ::std::string toString_DateTime(::DateManager::TimeZoneType const outputType) const;
+    MCNAPI ::std::string toString_DateTime(::DateManager::TimeZoneType outputType) const;
 #endif
     // NOLINTEND
 
@@ -107,30 +105,19 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static int _parseTime(char const* str, uint64 len, uint* hours, uint* minutes, uint* seconds);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static int _parseTime(char const* str, uint64 const len, uint* hours, uint* minutes, uint* seconds);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI static int
     _parseTimeZone(char const* str, uint64 len, ::DateManager::TimeZoneType* type, int* hours, int* minutes);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static int
-    _parseTimeZone(char const* str, uint64 const len, ::DateManager::TimeZoneType* type, int* hours, int* minutes);
-
-    MCNAPI static double daysUntilDate(int64 const now, int64 const time);
+    MCNAPI static double daysUntilDate(int64 now, int64 time);
 #endif
 
     MCNAPI static ::std::string getCurrentTimestampFileName();
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::tm getRealDateTime(::DateManager::TimeZoneType const returnType);
+    MCNAPI static ::tm getRealDateTime(::DateManager::TimeZoneType returnType);
 #endif
 
     MCNAPI static int64 getRealTime();
@@ -153,7 +140,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::tm toDateTime(int64 const time, ::DateManager::TimeZoneType const returnType);
+    MCNAPI static ::tm toDateTime(int64 time, ::DateManager::TimeZoneType returnType);
 
     MCNAPI static int64 toEpochTime(::std::string const& strTime);
 #endif
@@ -165,16 +152,12 @@ public:
         int*                         resultTimeZoneMinutes
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI static int64 toEpochTime(::tm const* dateTime, ::DateManager::TimeZoneType inputType);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static int64 toEpochTime(::tm const* dateTime, ::DateManager::TimeZoneType const inputType);
-
     MCNAPI static ::std::string toString(
         int64 const&                          time,
-        ::DateManager::TimeZoneType const     outputType,
+        ::DateManager::TimeZoneType           outputType,
         ::std::string const&                  format,
         ::std::optional<::std::locale> const& locale
     );
@@ -188,16 +171,10 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::string toString_DateTime(int64 const& time, ::DateManager::TimeZoneType const outputType);
+    MCNAPI static ::std::string toString_DateTime(int64 const& time, ::DateManager::TimeZoneType outputType);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string toString_DateTime(::tm const& time, ::DateManager::TimeZoneType outputType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::string toString_DateTime(::tm const& time, ::DateManager::TimeZoneType const outputType);
-#endif
 
     MCNAPI static ::std::string toString_NetTimeSpan(::std::chrono::seconds value);
     // NOLINTEND

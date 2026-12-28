@@ -32,13 +32,7 @@ public:
 
     virtual void setAssociatedBlockPos(::BlockPos const& pos) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void setAssociatedEntityUniqueID(::ActorUniqueID uniqueID) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setAssociatedEntityUniqueID(::ActorUniqueID const uniqueID) /*override*/;
-#endif
 
     virtual bool _isStillValid() const /*override*/;
     // NOLINTEND
@@ -51,7 +45,7 @@ public:
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::BlockPos const&                              pos,
         ::BlockActorType                               type,
-        ::ActorUniqueID const                          uniqueID
+        ::ActorUniqueID                                uniqueID
     );
 
     MCNAPI ::BlockActor* _getBaseBlockEntity(::BlockPos const& pos, ::BlockActorType const& type) const;
@@ -85,7 +79,7 @@ public:
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::BlockPos const&                              pos,
         ::BlockActorType                               type,
-        ::ActorUniqueID const                          uniqueID
+        ::ActorUniqueID                                uniqueID
     );
 #endif
     // NOLINTEND
@@ -101,13 +95,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $setAssociatedBlockPos(::BlockPos const& pos);
 
-#if defined(LL_PLAT_C)
     MCNAPI void $setAssociatedEntityUniqueID(::ActorUniqueID uniqueID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $setAssociatedEntityUniqueID(::ActorUniqueID const uniqueID);
-#endif
 
     MCNAPI bool $_isStillValid() const;
     // NOLINTEND

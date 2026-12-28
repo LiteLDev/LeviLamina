@@ -73,15 +73,8 @@ MCNAPI bool minimalFilteredCharacter(int utf32char);
 
 MCNAPI bool nintendoAllowedCharacter(int utf32char);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::string
 sanitizeDisplayName(::std::string_view input, uint64 maxLength, ::brstd::function_ref<bool(int)> validCharFn);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string
-sanitizeDisplayName(::std::string_view const input, uint64 maxLength, ::brstd::function_ref<bool(int)> validCharFn);
-#endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI void CoherentBind(::cohtml::Binder* binder, ::Social::PlayerProfileState* state);
@@ -141,12 +134,11 @@ MCNAPI void xalOnStorageWrite(
     void const*                  data
 );
 
-MCNAPI char const* serviceIdentifierToString(::Social::MultiplayerServiceIdentifier const id);
+MCNAPI char const* serviceIdentifierToString(::Social::MultiplayerServiceIdentifier id);
 
 MCNAPI bool isProfileImageEncrypted(uchar const* data, uint64 size);
 
-MCNAPI bool
-containsValidDisplayNameCharacters(::std::string_view const input, ::brstd::function_ref<bool(int)> validCharFn);
+MCNAPI bool containsValidDisplayNameCharacters(::std::string_view input, ::brstd::function_ref<bool(int)> validCharFn);
 
 MCNAPI char const* profileImageOutcomeToString(::Social::ProfileImageFetchOutcome outcome);
 

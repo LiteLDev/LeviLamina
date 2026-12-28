@@ -347,6 +347,12 @@ MCNAPI void mtxMul(float* _result, float const* _a, float const* _b);
 MCNAPI void radixSort(uint* _keys, uint* _tempKeys, uint _size);
 
 #if defined(LL_PLAT_A)
+MCNAPI int writePrintf(::bx::WriterI* _writer, char const* _format, ...);
+
+MCNAPI int writePrintfVargs(::bx::WriterI* _writer, char const* _format, __builtin_va_list _argList);
+
+MCNAPI int writeRep(::bx::WriterI* _writer, uchar _byte, int _size, ::bx::Error* _err);
+
 MCNAPI float pow(float _a, float _b);
 
 MCNAPI float tan(float _a);
@@ -647,12 +653,6 @@ MCNAPI int vsnprintfRef(char* _out, int max, char const* _format, __builtin_va_l
 MCNAPI int write(::bx::WriterI* _writer, char const* _format, __builtin_va_list _argList, ::bx::Error* _err);
 
 MCNAPI int write(::bx::WriterI* _writer, ::bx::Error* _err, char const* _format, ...);
-
-MCNAPI int writePrintf(::bx::WriterI* _writer, char const* _format, ...);
-
-MCNAPI int writePrintfVargs(::bx::WriterI* _writer, char const* _format, __builtin_va_list _argList);
-
-MCNAPI int writeRep(::bx::WriterI* _writer, uchar _byte, int _size, ::bx::Error* _err);
 #endif
 // NOLINTEND
 

@@ -75,13 +75,13 @@ public:
     MCNAPI Rope();
 
     MCNAPI void _finalizeBucket(::AABBBucket& bucket);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI float _solveCollisions(bool checkDenyList);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI float _solveCollisions(bool const checkDenyList);
-
     MCNAPI void addWave(::RopeWave&& wave);
 #endif
 

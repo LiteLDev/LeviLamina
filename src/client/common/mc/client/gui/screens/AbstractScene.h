@@ -228,7 +228,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void _setSceneId(uint const sceneId);
+    MCNAPI void _setSceneId(uint sceneId);
 
     MCNAPI uint getSceneId() const;
 #endif

@@ -41,21 +41,9 @@ public:
     MCNAPI TexturePtr();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI TexturePtr(
-        ::BedrockTexture const&   bedrockTexture,
-        ::ResourceLocation const& resourceLocation,
-        ::cg::TextureSetLayerType textureType
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) TexturePtr(::BedrockTexture const& bedrockTexture, ::ResourceLocation const& resourceLocation, ::cg::TextureSetLayerType textureType);
 
 #if defined(LL_PLAT_A)
-    MCNAPI TexturePtr(
-        ::BedrockTexture const&         bedrockTexture,
-        ::ResourceLocation const&       resourceLocation,
-        ::cg::TextureSetLayerType const textureType
-    );
-
     MCNAPI TexturePtr(::mce::TexturePtr const& rhs);
 
     MCNAPI TexturePtr(::mce::TexturePtr&& rhs);
@@ -125,21 +113,14 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::BedrockTexture const&   bedrockTexture,
         ::ResourceLocation const& resourceLocation,
         ::cg::TextureSetLayerType textureType
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::BedrockTexture const&         bedrockTexture,
-        ::ResourceLocation const&       resourceLocation,
-        ::cg::TextureSetLayerType const textureType
-    );
-
     MCNAPI void* $constructor(::mce::TexturePtr const& rhs);
 
     MCNAPI void* $constructor(::mce::TexturePtr&& rhs);

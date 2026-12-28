@@ -120,13 +120,13 @@ public:
 
     MCNAPI ::std::string const& getExperienceId() const;
 
-    MCNAPI ::std::string const& getGameDescriptionAt(uint const gameIndex) const;
+    MCNAPI ::std::string const& getGameDescriptionAt(uint gameIndex) const;
 
-    MCNAPI ::Core::PathBuffer<::std::string> const& getGameImagePathAt(uint const gameIndex) const;
+    MCNAPI ::Core::PathBuffer<::std::string> const& getGameImagePathAt(uint gameIndex) const;
 
-    MCNAPI ::std::string const& getGameSubtitleAt(uint const gameIndex) const;
+    MCNAPI ::std::string const& getGameSubtitleAt(uint gameIndex) const;
 
-    MCNAPI ::std::string const& getGameTitleAt(uint const gameIndex) const;
+    MCNAPI ::std::string const& getGameTitleAt(uint gameIndex) const;
 
     MCNAPI ::Core::PathBuffer<::std::string> const& getIconPath() const;
 
@@ -146,7 +146,7 @@ public:
 
     MCNAPI int const getScreenshotCount() const;
 
-    MCNAPI ::Core::PathBuffer<::std::string> const& getScreenshotPathAt(uint const screenshotIndex) const;
+    MCNAPI ::Core::PathBuffer<::std::string> const& getScreenshotPathAt(uint screenshotIndex) const;
 
     MCNAPI ::std::string const& getTitle() const;
 

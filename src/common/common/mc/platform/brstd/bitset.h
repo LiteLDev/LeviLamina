@@ -29,13 +29,7 @@ public:
 
     explicit bitset(::std::array<uchar, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uchar);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uchar const);
-#endif
     // NOLINTEND
 
 public:
@@ -65,13 +59,7 @@ public:
 
     explicit bitset(::std::array<uint64, 16>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uint64);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uint64 const);
-#endif
     // NOLINTEND
 
 public:
@@ -100,13 +88,7 @@ public:
 
     explicit bitset(::std::array<uint64, 2>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uint64);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uint64 const);
-#endif
     // NOLINTEND
 
 public:
@@ -135,13 +117,7 @@ public:
 
     explicit bitset(::std::array<ushort, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(ushort);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(ushort const);
-#endif
     // NOLINTEND
 
 public:
@@ -170,13 +146,7 @@ public:
 
     explicit bitset(::std::array<ushort, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(ushort);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(ushort const);
-#endif
     // NOLINTEND
 
 public:
@@ -205,13 +175,7 @@ public:
 
     explicit bitset(::std::array<uint64, 3>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uint64);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uint64 const);
-#endif
     // NOLINTEND
 
 public:
@@ -240,13 +204,7 @@ public:
 
     explicit bitset(::std::array<ushort, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(ushort);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(ushort const);
-#endif
     // NOLINTEND
 
 public:
@@ -275,13 +233,7 @@ public:
 
     explicit bitset(::std::array<ushort, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(ushort);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(ushort const);
-#endif
     // NOLINTEND
 
 public:
@@ -310,13 +262,7 @@ public:
 
     explicit bitset(::std::array<uint, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uint const);
-#endif
     // NOLINTEND
 
 public:
@@ -345,13 +291,7 @@ public:
 
     explicit bitset(::std::array<uchar, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uchar);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uchar const);
-#endif
     // NOLINTEND
 
 public:
@@ -380,13 +320,7 @@ public:
 
     explicit bitset(::std::array<uint, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uint const);
-#endif
     // NOLINTEND
 
 public:
@@ -415,13 +349,7 @@ public:
 
     explicit bitset(::std::array<uchar, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uchar);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uchar const);
-#endif
     // NOLINTEND
 
 public:
@@ -450,13 +378,7 @@ public:
 
     explicit bitset(::std::array<uchar, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uchar);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uchar const);
-#endif
     // NOLINTEND
 
 public:
@@ -485,13 +407,7 @@ public:
 
     explicit bitset(::std::array<uchar, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uchar);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uchar const);
-#endif
     // NOLINTEND
 
 public:
@@ -520,13 +436,7 @@ public:
 
     explicit bitset(::std::array<uchar, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uchar);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uchar const);
-#endif
     // NOLINTEND
 
 public:
@@ -555,13 +465,7 @@ public:
 
     explicit bitset(::std::array<uint64, 2>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uint64);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uint64 const);
-#endif
     // NOLINTEND
 
 public:
@@ -590,13 +494,7 @@ public:
 
     explicit bitset(::std::array<uchar, 1>&&);
 
-#if !defined(LL_PLAT_A)
     explicit bitset(uchar);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit bitset(uchar const);
-#endif
     // NOLINTEND
 
 public:

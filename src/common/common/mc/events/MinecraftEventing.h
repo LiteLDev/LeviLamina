@@ -541,19 +541,10 @@ public:
 
     virtual void fireEventLockedItemGiven() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventWorldLoadTimes(
         ::std::string const&                             calledFromScreen,
         ::std::vector<::std::pair<::std::string, float>> progressHandlerLoadTimes
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventWorldLoadTimes(
-        ::std::string const&                                   calledFromScreen,
-        ::std::vector<::std::pair<::std::string, float>> const progressHandlerLoadTimes
-    ) /*override*/;
-#endif
 
     virtual void fireEventBlockPlacedByCommand(::Block const& placedBlock, int numberOfBlocksPlaced) /*override*/;
 
@@ -562,19 +553,10 @@ public:
     virtual void
     fireEventDevSlashCommandExecuted(::std::string const& commandName, ::std::string const& command) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireCommandParseTableTelemetry(
         bool                                                               isServer,
         ::std::vector<::IMinecraftEventing::CommandParseTableEntry> const& parseTableDetails
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireCommandParseTableTelemetry(
-        bool const                                                         isServer,
-        ::std::vector<::IMinecraftEventing::CommandParseTableEntry> const& parseTableDetails
-    ) const /*override*/;
-#endif
 
     virtual void
     fireEventPlayerTravelled(::Player* player, float metersTravelledSinceLastEvent, int newBiome) /*override*/;
@@ -592,13 +574,7 @@ public:
         ::std::string const& achievementId
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void updatePlayerUndergroundStatus(::Player* player, bool isUnderground) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void updatePlayerUndergroundStatus(::Player* player, bool const isUnderground);
-#endif
 
     virtual void
     fireEventPlayerAttemptingExploit(::Player* player, ::IMinecraftEventing::ExploitType exploitType) /*override*/;
@@ -661,23 +637,12 @@ public:
 
     virtual void fireEventOnSuccessfulClientLogin(::Level const* level) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventStartWorld(
         ::NetworkType                          networkType,
         ::std::string const&                   ipAddress,
         ::Social::MultiplayerServiceIdentifier friendWorldType
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventStartWorld(
-        ::NetworkType                                networkType,
-        ::std::string const&                         ipAddress,
-        ::Social::MultiplayerServiceIdentifier const friendWorldType
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventPlayerJoinWorld(
         uint const&                                        userId,
         ::SubClientId                                      subId,
@@ -705,39 +670,7 @@ public:
         ::Social::GameConnectionInfo const&                connectionInfo,
         ::EditorConnectionJoinIntent                       editorConnectionJoinIntent
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventPlayerJoinWorld(
-        uint const&                                              userId,
-        ::SubClientId const                                      subId,
-        bool                                                     isLocalServer,
-        ::std::optional<bool>                                    isUsingTURN,
-        ::IConnectionEventing::PlayerJoinWorldAttemptState const JoinState,
-        int                                                      attemptId,
-        ::Connection::DisconnectFailReason                       failReason,
-        ::Json::Value const&                                     failDebugInfo,
-        ::TransportLayer                                         transportLayer,
-        ::NetworkType                                            networkTypeOverride,
-        bool                                                     isConnectedToApplicationLayer,
-        bool                                                     isFilteringProfanity,
-        ::Social::MultiplayerServiceIdentifier                   multiplayerServiceIdentifier,
-        ::std::string const&                                     titleMessage,
-        ::std::string const&                                     errorMessage,
-        ::std::string const&                                     codeword,
-        ::std::string const&                                     partyId,
-        bool                                                     isPartyLeader,
-        bool                                                     isPartyDestination,
-        bool                                                     isServerTransfer,
-        ::Connection::ReconnectionType                           reconnectionType,
-        bool                                                     isDueToSuspend,
-        uint64                                                   connectionDurationMs,
-        ::Social::GameConnectionInfo const&                      connectionInfo,
-        ::EditorConnectionJoinIntent                             editorConnectionJoinIntent
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventClientLastPackets(
         uint const&          userId,
         ::SubClientId        subId,
@@ -745,17 +678,6 @@ public:
         ::Json::Value const& lastSentPackets,
         ::Json::Value const& lastReceivedPackets
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventClientLastPackets(
-        uint const&          userId,
-        ::SubClientId const  subId,
-        int                  correlationId,
-        ::Json::Value const& lastSentPackets,
-        ::Json::Value const& lastReceivedPackets
-    ) /*override*/;
-#endif
 
     virtual void fireEventSignalServiceConnect(
         ::SignalServiceConnectStage stage,
@@ -789,21 +711,11 @@ public:
         ::std::string const&               firstTimeStamp
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventOnServerAsyncJoinTaskVerdict(
         ::nonstd::expected<::AsyncJoinAllow, ::AsyncJoinDeny> const& joinVerdict,
         ::SubClientId                                                subId,
         uint                                                         verdictQueueLength
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventOnServerAsyncJoinTaskVerdict(
-        ::nonstd::expected<::AsyncJoinAllow, ::AsyncJoinDeny> const& joinVerdict,
-        ::SubClientId const                                          subId,
-        uint                                                         verdictQueueLength
-    ) /*override*/;
-#endif
 
     virtual void fireEventHttpClientError(::std::string const& error) /*override*/;
 
@@ -861,7 +773,6 @@ public:
 
     virtual void fireEventEduDemoConversion(::edu::Role role, ::LastClickedSource lastClickedSource) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventCloudSpoAuthenticationEdu(
         ::std::string const&       cloudWorldCorrelationId,
         ::EduCloudUtils::Operation spoTokenAcquisitionOperation,
@@ -870,20 +781,7 @@ public:
         ::std::optional<int64>     spoTokenAge,
         ::std::optional<bool>      spoTokenAcquiredIsNew
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventCloudSpoAuthenticationEdu(
-        ::std::string const&             cloudWorldCorrelationId,
-        ::EduCloudUtils::Operation const spoTokenAcquisitionOperation,
-        bool const                       spoTokenAcquisitionSucceeded,
-        ::std::optional<int64>           spoTokenTimeToExpiry,
-        ::std::optional<int64>           spoTokenAge,
-        ::std::optional<bool>            spoTokenAcquiredIsNew
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventCloudOperationStartedEdu(
         ::EduCloudUtils::Operation            operation,
         ::EduCloud::CloudItemType             cloudItemType,
@@ -891,19 +789,7 @@ public:
         uint64                                size,
         ::std::optional<::std::string> const& driveItemId
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventCloudOperationStartedEdu(
-        ::EduCloudUtils::Operation const      operation,
-        ::EduCloud::CloudItemType const       cloudItemType,
-        ::std::string const&                  cloudCorrelationId,
-        uint64 const                          size,
-        ::std::optional<::std::string> const& driveItemId
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventCloudOperationEndedEdu(
         ::EduCloudUtils::Operation            operation,
         ::EduCloud::CloudItemType             cloudItemType,
@@ -916,24 +802,7 @@ public:
         ::std::optional<::std::string> const& errorMessage,
         ::std::optional<::std::string> const& error
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventCloudOperationEndedEdu(
-        ::EduCloudUtils::Operation const      operation,
-        ::EduCloud::CloudItemType const       cloudItemType,
-        ::std::string const&                  cloudCorrelationId,
-        ::std::chrono::milliseconds const     elapsedTime,
-        uint const                            status,
-        uint64 const                          size,
-        ::std::optional<::std::string> const& driveItemId,
-        ::std::optional<::std::string> const& errorCode,
-        ::std::optional<::std::string> const& errorMessage,
-        ::std::optional<::std::string> const& error
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventCloudMyWorldsSummary(
         int totalWorldsCount,
         int placeholderCount,
@@ -941,49 +810,18 @@ public:
         int ctagMismatchCount,
         int conflictCount
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventCloudMyWorldsSummary(
-        int const totalWorldsCount,
-        int const placeholderCount,
-        int const needsUploadCount,
-        int const ctagMismatchCount,
-        int const conflictCount
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventCloudConflictCheckEdu(
         ::std::string const&                 cloudCorrelationId,
         ::EduCloud::ConflictResolutionStatus conflictStatus
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventCloudConflictCheckEdu(
-        ::std::string const&                       cloudCorrelationId,
-        ::EduCloud::ConflictResolutionStatus const conflictStatus
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventPopupFiredEdu(
         ::std::string const&    dialogType,
         ::std::string const&    experienceId,
         ::std::string const&    title,
         ::ActiveDirectoryAction postAction
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventPopupFiredEdu(
-        ::std::string const&          dialogType,
-        ::std::string const&          experienceId,
-        ::std::string const&          title,
-        ::ActiveDirectoryAction const postAction
-    ) /*override*/;
-#endif
 
     virtual void fireEventPlayIntegrityCheck(
         ::std::string const& result,
@@ -1051,23 +889,12 @@ public:
 
     virtual void fireEventRenderingSizeChanged() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventDiskStatus(
         ::DiskStatus              status,
         ::Core::LevelStorageState errorCode,
         uint64                    freeSpace,
         int64                     remoteRemainingStorageB
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventDiskStatus(
-        ::DiskStatus              status,
-        ::Core::LevelStorageState errorCode,
-        uint64                    freeSpace,
-        int64 const               remoteRemainingStorageB
-    ) /*override*/;
-#endif
 
     virtual void fireEventStorageAreaFull(
         ::std::string const&                            areaPath,
@@ -1191,14 +1018,7 @@ public:
     ) /*override*/;
 #endif
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventStoreOfferClicked(::std::string telemetryId, ::std::string const& productId) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void
-    fireEventStoreOfferClicked(::std::string const telemetryId, ::std::string const& productId) /*override*/;
-#endif
 
 #if !defined(LL_PLAT_A)
     virtual void fireEventPersonaOfferClicked(
@@ -1220,7 +1040,6 @@ public:
     ) /*override*/;
 #endif
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventSearchItemSelected(
         int                  correlationId,
         int                  sessionId,
@@ -1230,19 +1049,6 @@ public:
         int                  currentPage,
         ::std::string const& searchType
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventSearchItemSelected(
-        int const            correlationId,
-        int const            sessionId,
-        ::std::string const& productId,
-        int const            row,
-        int const            column,
-        int const            currentPage,
-        ::std::string const& searchType
-    ) /*override*/;
-#endif
 
     virtual void fireEventUserListUpdated(
         ::std::string const& productId,
@@ -1284,70 +1090,28 @@ public:
     ) /*override*/;
 #endif
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventStoreSessionResponse(
         ::std::string const& responseType,
         int                  status,
         int                  retryCount,
         bool                 asyncServicesManager
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventStoreSessionResponse(
-        ::std::string const& responseType,
-        int const            status,
-        int const            retryCount,
-        bool const           asyncServicesManager
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventStoreDiscoveryRequestResponse(
         int                                   retryAttempt,
         ::std::optional<int>                  errorStatus,
         ::std::optional<::std::string> const& errorMessage,
         ::std::optional<::std::string> const& errorCode
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventStoreDiscoveryRequestResponse(
-        int const                             retryAttempt,
-        ::std::optional<int>                  errorStatus,
-        ::std::optional<::std::string> const& errorMessage,
-        ::std::optional<::std::string> const& errorCode
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void
     fireEventStoreInventoryRefreshRequestResponse(int status, int retryAttempt, bool asyncServicesManager) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventStoreInventoryRefreshRequestResponse(
-        int const  status,
-        int const  retryAttempt,
-        bool const asyncServicesManager
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventInventoryVersionRefreshRequestResponse(
         int  status,
         int  retryAttempt,
         bool asyncServicesManager
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventInventoryVersionRefreshRequestResponse(
-        int const  status,
-        int const  retryAttempt,
-        bool const asyncServicesManager
-    ) /*override*/;
-#endif
 
 #if !defined(LL_PLAT_A)
     virtual void fireEventServerDrivenLayoutPageLoaded(
@@ -1527,13 +1291,7 @@ public:
     ) /*override*/;
 #endif
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventProfilerUsed(::std::string_view profilerName) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventProfilerUsed(::std::string_view const profilerName) /*override*/;
-#endif
 
     virtual void
     fireEventProfilerMetadata(::Bedrock::Profiling::Orchestrator::ProfilerMetadataParams const& params) /*override*/;
@@ -1707,23 +1465,12 @@ public:
 
     virtual void fireQuickPlayEvent() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void firePermissionsSetEvent(
         ::PlayerPermissionLevel  prevPlayerPermissionLevel,
         ::CommandPermissionLevel prevCommandPermissionLevel,
         ::PlayerPermissionLevel  playerPermissionLevel,
         ::CommandPermissionLevel commandPermissionLevel
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void firePermissionsSetEvent(
-        ::PlayerPermissionLevel const  prevPlayerPermissionLevel,
-        ::CommandPermissionLevel const prevCommandPermissionLevel,
-        ::PlayerPermissionLevel const  playerPermissionLevel,
-        ::CommandPermissionLevel const commandPermissionLevel
-    ) /*override*/;
-#endif
 
     virtual void fireExternalUriLaunched(::std::string const& uri) const /*override*/;
 
@@ -1786,16 +1533,8 @@ public:
         bool                 includesResource
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireLessonCompleteDialogOpened(::IMinecraftEventing::LessonCompleteDialogEntryPoint entryPoint) const
         /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void
-    fireLessonCompleteDialogOpened(::IMinecraftEventing::LessonCompleteDialogEntryPoint const entryPoint) const
-        /*override*/;
-#endif
 
     virtual void fireEventEduiOSPurchaseTransaction(::TransactionStatus const& status) const /*override*/;
 
@@ -1822,13 +1561,7 @@ public:
         ::std::string&                              level
     ) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventCodeBuilderScoreChanged(::std::string const& objective, int score) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventCodeBuilderScoreChanged(::std::string const& objective, int const score) const /*override*/;
-#endif
 
     virtual void fireEventEduServiceStatus(
         ::std::string const&                                               serviceName,
@@ -1888,7 +1621,6 @@ public:
     ) const /*override*/;
 #endif
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventLibrarySearchItemSelected(
         int                  sessionId,
         int                  correlationId,
@@ -1896,17 +1628,6 @@ public:
         int                  row,
         int                  column
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventLibrarySearchItemSelected(
-        int const            sessionId,
-        int const            correlationId,
-        ::std::string const& productId,
-        int const            row,
-        int const            column
-    ) const /*override*/;
-#endif
 
     virtual void fireEventControlTipsPanelUpdated(::EduControlPanelUpdateType updateType, double elapsedTimeSec) const
         /*override*/;
@@ -2069,7 +1790,6 @@ public:
         ::Bedrock::Http::Status returnCode
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventRealmDownload(
         ::std::string const& correlationId,
         ::std::string const& downloadStage,
@@ -2077,17 +1797,6 @@ public:
         int                  realmId,
         int                  fileSizeKB
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventRealmDownload(
-        ::std::string const& correlationId,
-        ::std::string const& downloadStage,
-        int const            errorCode,
-        int const            realmId,
-        int const            fileSizeKB
-    ) /*override*/;
-#endif
 
 #if !defined(LL_PLAT_A)
     virtual void fireEventRealmBackupDownloadFailed(
@@ -2101,15 +1810,14 @@ public:
 
 #if defined(LL_PLAT_A)
     virtual void fireEventRealmBackupDownloadFailed(
-        int const                        realmId,
+        int                              realmId,
         ::std::string const&             reason,
-        int64 const                      worldSizeBytes,
-        int64 const                      availableStorageBytes,
+        int64                            worldSizeBytes,
+        int64                            availableStorageBytes,
         ::gsl::span<::std::string const> packIds
     ) /*override*/;
 #endif
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventRealmUpload(
         ::std::string const& correlationId,
         ::std::string const& uploadStage,
@@ -2118,20 +1826,7 @@ public:
         int                  fileSizeKB,
         bool                 isPack
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventRealmUpload(
-        ::std::string const& correlationId,
-        ::std::string const& uploadStage,
-        int const            errorCode,
-        int const            realmId,
-        int const            fileSizeKB,
-        bool const           isPack
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventRealmsPackUpload(
         int                  realmId,
         int                  slotIndex,
@@ -2146,24 +1841,6 @@ public:
         int                  stackPosition,
         uint64               packSizeBytes
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventRealmsPackUpload(
-        int const            realmId,
-        int const            slotIndex,
-        ::std::string const& packId,
-        ::std::string const& packVersion,
-        ::PackType           packType,
-        ::std::string const& packClassification,
-        ::std::string const& packOptimizationVersion,
-        bool const           hasContentIdentity,
-        bool const           isPremium,
-        ::PackOrigin         packOrigin,
-        int const            stackPosition,
-        uint64 const         packSizeBytes
-    ) /*override*/;
-#endif
 
     virtual void
     fireRealmConnectionEventStart(::IMinecraftEventing::RealmConnectionFlow realmConnectionFlow) /*override*/;
@@ -2188,25 +1865,13 @@ public:
         ::std::set<::IMinecraftEventing::IgnoredNotificationSource> notificationSources
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireClubsOpenFeedScreenEvent(
         ::IMinecraftEventing::ClubsFeedScreenSource source,
         int64                                       realmId,
         ::std::string const&                        clubId,
         int                                         unreadPosts
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireClubsOpenFeedScreenEvent(
-        ::IMinecraftEventing::ClubsFeedScreenSource const source,
-        int64 const                                       realmId,
-        ::std::string const&                              clubId,
-        int                                               unreadPosts
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireClubsEngagementEvent(
         ::IMinecraftEventing::ClubsEngagementAction     action,
         ::IMinecraftEventing::ClubsEngagementTargetType engagementTargetType,
@@ -2214,17 +1879,6 @@ public:
         int64                                           realmId,
         ::std::string const&                            clubId
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireClubsEngagementEvent(
-        ::IMinecraftEventing::ClubsEngagementAction     action,
-        ::IMinecraftEventing::ClubsEngagementTargetType engagementTargetType,
-        char const*                                     target,
-        int64 const                                     realmId,
-        ::std::string const&                            clubId
-    ) /*override*/;
-#endif
 
     virtual void fireEventCopyWorldEducationEnabled() /*override*/;
 
@@ -2313,7 +1967,6 @@ public:
         ::StructureTelemetryClientData const*          telemetryClientData
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventSidebarNavigation(
         uint const&          userId,
         ::std::string const& layoutType,
@@ -2323,55 +1976,20 @@ public:
         bool                 areChildrenVisible,
         bool                 hasChildren
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventSidebarNavigation(
-        uint const&          userId,
-        ::std::string const& layoutType,
-        ::std::string const& telemetryId,
-        int const            depthLevel,
-        bool const           isSelected,
-        bool const           areChildrenVisible,
-        bool const           hasChildren
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventSidebarVerboseToggled(
         uint const&          userId,
         ::std::string const& layoutType,
         ::std::string const& verboseNavigationType,
         bool                 verboseState
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventSidebarVerboseToggled(
-        uint const&          userId,
-        ::std::string const& layoutType,
-        ::std::string const& verboseNavigationType,
-        bool const           verboseState
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventPersonaUserLoadedActive(
         ::persona::ProfileType personaProfile,
         ::std::string const&   classicSkinId,
         bool                   personaUsesClassicSkin
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventPersonaUserLoadedActive(
-        ::persona::ProfileType const personaProfile,
-        ::std::string const&         classicSkinId,
-        bool                         personaUsesClassicSkin
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventPersonaItemPreviewed(
         ::persona::ProfileType              personaProfile,
         ::std::string const&                itemOfferId,
@@ -2385,25 +2003,7 @@ public:
         double                              secondsToLoadContent,
         ::StoreEventData::StoreType         storeType
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventPersonaItemPreviewed(
-        ::persona::ProfileType const        personaProfile,
-        ::std::string const&                itemOfferId,
-        ::std::string const&                productId,
-        uint                                row,
-        uint                                column,
-        ::IMinecraftEventing::PromotionType promotionType,
-        bool                                isOwned,
-        ::std::string const&                creatorId,
-        ::std::string const&                creatorName,
-        double                              secondsToLoadContent,
-        ::StoreEventData::StoreType         storeType
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventPersonaAvatarUpdated(
         ::persona::ProfileType              personaProfile,
         ::std::vector<::std::string> const& newAppearancePieceIds,
@@ -2418,40 +2018,12 @@ public:
         ::std::vector<::std::string> const& emotesPieceIds,
         ::std::vector<::std::string> const& emoteSlotNumbers
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventPersonaAvatarUpdated(
-        ::persona::ProfileType const        personaProfile,
-        ::std::vector<::std::string> const& newAppearancePieceIds,
-        ::std::vector<bool> const&          newPieces,
-        ::std::vector<bool> const&          tintedPieces,
-        bool                                isNewPersona,
-        bool                                isBeingDeleted,
-        ::std::string const&                bodySize,
-        ::std::string const&                armSize,
-        ::std::string const&                classicSkinId,
-        bool                                usesClassicSkin,
-        ::std::vector<::std::string> const& emotesPieceIds,
-        ::std::vector<::std::string> const& emoteSlotNumbers
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventPersonaSkinChanged(
         ::persona::ProfileType personaProfile,
         ::std::string const&   classicSkinId,
         bool                   isClassicSkinUsed
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventPersonaSkinChanged(
-        ::persona::ProfileType const personaProfile,
-        ::std::string const&         classicSkinId,
-        bool                         isClassicSkinUsed
-    ) /*override*/;
-#endif
 
     virtual void
     fireEventPersonaAvatarsListed(::std::vector<::persona::ProfileType> const& profileTypesUsed) /*override*/;
@@ -2534,23 +2106,12 @@ public:
         ::Social::Events::OreUIScreenTrackingData const& trackingData
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventRealmsStoriesOptIn(
         ::std::string const& correlationId,
         ::std::string const& action,
         ::std::string const& realmId,
         bool                 isOwner
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventRealmsStoriesOptIn(
-        ::std::string const& correlationId,
-        ::std::string const& action,
-        ::std::string const& realmId,
-        bool const           isOwner
-    ) /*override*/;
-#endif
 
     virtual void fireEventOnboardingWorldCreationUsage(
         bool onboardingWorldCreationUsed,
@@ -2639,7 +2200,6 @@ public:
         bool                        isCachedResponse
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireBannedSkinVerificationEvent(
         uint const&          userId,
         ::std::string const& skinData,
@@ -2647,17 +2207,6 @@ public:
         int                  eventCode,
         ::std::string const& message
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireBannedSkinVerificationEvent(
-        uint const&          userId,
-        ::std::string const& skinData,
-        bool                 wasApproved,
-        int const            eventCode,
-        ::std::string const& message
-    ) /*override*/;
-#endif
 
     virtual void fireEventPlayerReportSent(
         bool                 successfulReportSent,
@@ -2682,18 +2231,8 @@ public:
         bool                            isGuest
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void
     fireEventSafetyHTTPRequest(::std::string const& method, ::std::string const& url, int responseCode) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventSafetyHTTPRequest(
-        ::std::string const& method,
-        ::std::string const& url,
-        int const            responseCode
-    ) /*override*/;
-#endif
 
     virtual void fireEventProfanityFilter(bool localFilter, bool remoteFilter, bool playerFilter) /*override*/;
 
@@ -2724,7 +2263,6 @@ public:
 
     virtual void fireNetworkChangedEvent(::std::string const& networkConnectionType) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventMessageServiceImpression(
         ::std::string const& messageId,
         ::std::string const& messageSessionId,
@@ -2733,20 +2271,7 @@ public:
         bool                 isControl,
         ::std::string const& instanceId
     ) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void fireEventMessageServiceImpression(
-        ::std::string const& messageId,
-        ::std::string const& messageSessionId,
-        ::std::string const& Surface,
-        ::std::string const& Template,
-        bool const           isControl,
-        ::std::string const& instanceId
-    ) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void fireEventMessageReceived(
         ::std::string const& messageId,
         ::std::string const& messageSessionId,
@@ -2755,18 +2280,6 @@ public:
         bool                 isControl,
         ::std::string const& instanceId
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventMessageReceived(
-        ::std::string const& messageId,
-        ::std::string const& messageSessionId,
-        ::std::string const& Surface,
-        ::std::string const& Template,
-        bool const           isControl,
-        ::std::string const& instanceId
-    ) /*override*/;
-#endif
 
     virtual void fireEventPartyPlayFabError(
         ::std::string const& functionName,
@@ -2807,38 +2320,20 @@ public:
 
     virtual void fireEventReceivedUniqueLauncherSessionId(::std::string const& launcherSessionId) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void
     firePlayerUnexpectedFallDamage(float fallDistance, bool isVehicle, float divergenceAmount) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void
-    firePlayerUnexpectedFallDamage(float const fallDistance, bool isVehicle, float const divergenceAmount) /*override*/;
-#endif
 
     virtual void fireEventActorMovementCorrectionDivergence(
         ::ActorType                 actorType,
         ::std::vector<float> const& divergences
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventDedicatedServerDiscoveryResponse(
         int                                   retryAttempt,
         ::std::optional<int>                  errorStatus,
         ::std::optional<::std::string> const& errorMessage,
         ::std::optional<::std::string> const& errorCode
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventDedicatedServerDiscoveryResponse(
-        int const                             retryAttempt,
-        ::std::optional<int>                  errorStatus,
-        ::std::optional<::std::string> const& errorMessage,
-        ::std::optional<::std::string> const& errorCode
-    ) /*override*/;
-#endif
 
     virtual void fireEventInGamePause(bool pauseStatus) /*override*/;
 
@@ -2920,13 +2415,7 @@ public:
         bool                 deviceSupportsReasonLowMem
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void fireEventImmersiveReaderStatus(::Bedrock::Http::Status status) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fireEventImmersiveReaderStatus(::Bedrock::Http::Status const status) /*override*/;
-#endif
 
     virtual void fireEventPacketSerializationMismatch(
         ::MinecraftPacketIds packetId,
@@ -3160,13 +2649,7 @@ public:
 
     MCNAPI static void fireEventItemUsed(::Player* player, ::ItemDescriptor const& item, ::ItemUseMethod useMethod);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static void fireEventJukeboxUsed(::Player* player, ::ItemDescriptor const& disc, ::BiomeIdType biome);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void fireEventJukeboxUsed(::Player* player, ::ItemDescriptor const& disc, ::BiomeIdType const biome);
-#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI static void fireEventLecternBlockUsed(
@@ -3248,15 +2731,9 @@ public:
         ::std::string const& errorList
     );
 
-#if defined(LL_PLAT_C)
-    MCNAPI static void fireEventTargetBlockHit(::Player* player, int redstoneLevel);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void fireEventTargetBlockHit(::Player* player, int const redstoneLevel);
-#endif
-
 #if !defined(LL_PLAT_S)
+    MCNAPI static void fireEventTargetBlockHit(::Player* player, int redstoneLevel);
+
     MCNAPI static void fireEventTradeCompleted(
         ::Player*               player,
         ::Actor*                trader,
@@ -3267,14 +2744,8 @@ public:
     );
 
     MCNAPI static void fireEventTrimApplied(::Player* player, ::ArmorTrim const& armorTrim);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI static void fireEventWaxOnWaxOff(::Player* player, int blockID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void fireEventWaxOnWaxOff(::Player* player, int const blockID);
 #endif
 
     MCNAPI static void fireEventWolfArmorDamageValueChanged(
@@ -3288,14 +2759,8 @@ public:
     MCNAPI static void fireEventWorldUnloaded(::Player* player, ::LevelData const& levelData, uint unloadReason);
 
     MCNAPI static void fireInviteStatusSent(::Player* player, ::std::vector<::std::string> invitationIds);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI static void fireRaidEvent(::Player* player, int currentwave, int totalWaves, bool success);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void fireRaidEvent(::Player* player, int const currentwave, int const totalWaves, bool const success);
 #endif
 
     MCNAPI static void
@@ -3450,19 +2915,10 @@ public:
 
     MCNAPI void $fireEventLockedItemGiven();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventWorldLoadTimes(
         ::std::string const&                             calledFromScreen,
         ::std::vector<::std::pair<::std::string, float>> progressHandlerLoadTimes
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventWorldLoadTimes(
-        ::std::string const&                                   calledFromScreen,
-        ::std::vector<::std::pair<::std::string, float>> const progressHandlerLoadTimes
-    );
-#endif
 
     MCNAPI void $fireEventBlockPlacedByCommand(::Block const& placedBlock, int numberOfBlocksPlaced);
 
@@ -3470,19 +2926,10 @@ public:
 
     MCNAPI void $fireEventDevSlashCommandExecuted(::std::string const& commandName, ::std::string const& command);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireCommandParseTableTelemetry(
         bool                                                               isServer,
         ::std::vector<::IMinecraftEventing::CommandParseTableEntry> const& parseTableDetails
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireCommandParseTableTelemetry(
-        bool const                                                         isServer,
-        ::std::vector<::IMinecraftEventing::CommandParseTableEntry> const& parseTableDetails
-    ) const;
-#endif
 
     MCNAPI void $fireEventPlayerTravelled(::Player* player, float metersTravelledSinceLastEvent, int newBiome);
 
@@ -3498,13 +2945,7 @@ public:
         ::std::string const& achievementId
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $updatePlayerUndergroundStatus(::Player* player, bool isUnderground);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $updatePlayerUndergroundStatus(::Player* player, bool const isUnderground);
-#endif
 
     MCNAPI void $fireEventPlayerAttemptingExploit(::Player* player, ::IMinecraftEventing::ExploitType exploitType);
 
@@ -3563,23 +3004,12 @@ public:
 
     MCNAPI void $fireEventOnSuccessfulClientLogin(::Level const* level);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventStartWorld(
         ::NetworkType                          networkType,
         ::std::string const&                   ipAddress,
         ::Social::MultiplayerServiceIdentifier friendWorldType
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventStartWorld(
-        ::NetworkType                                networkType,
-        ::std::string const&                         ipAddress,
-        ::Social::MultiplayerServiceIdentifier const friendWorldType
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventPlayerJoinWorld(
         uint const&                                        userId,
         ::SubClientId                                      subId,
@@ -3607,39 +3037,7 @@ public:
         ::Social::GameConnectionInfo const&                connectionInfo,
         ::EditorConnectionJoinIntent                       editorConnectionJoinIntent
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventPlayerJoinWorld(
-        uint const&                                              userId,
-        ::SubClientId const                                      subId,
-        bool                                                     isLocalServer,
-        ::std::optional<bool>                                    isUsingTURN,
-        ::IConnectionEventing::PlayerJoinWorldAttemptState const JoinState,
-        int                                                      attemptId,
-        ::Connection::DisconnectFailReason                       failReason,
-        ::Json::Value const&                                     failDebugInfo,
-        ::TransportLayer                                         transportLayer,
-        ::NetworkType                                            networkTypeOverride,
-        bool                                                     isConnectedToApplicationLayer,
-        bool                                                     isFilteringProfanity,
-        ::Social::MultiplayerServiceIdentifier                   multiplayerServiceIdentifier,
-        ::std::string const&                                     titleMessage,
-        ::std::string const&                                     errorMessage,
-        ::std::string const&                                     codeword,
-        ::std::string const&                                     partyId,
-        bool                                                     isPartyLeader,
-        bool                                                     isPartyDestination,
-        bool                                                     isServerTransfer,
-        ::Connection::ReconnectionType                           reconnectionType,
-        bool                                                     isDueToSuspend,
-        uint64                                                   connectionDurationMs,
-        ::Social::GameConnectionInfo const&                      connectionInfo,
-        ::EditorConnectionJoinIntent                             editorConnectionJoinIntent
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventClientLastPackets(
         uint const&          userId,
         ::SubClientId        subId,
@@ -3647,17 +3045,6 @@ public:
         ::Json::Value const& lastSentPackets,
         ::Json::Value const& lastReceivedPackets
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventClientLastPackets(
-        uint const&          userId,
-        ::SubClientId const  subId,
-        int                  correlationId,
-        ::Json::Value const& lastSentPackets,
-        ::Json::Value const& lastReceivedPackets
-    );
-#endif
 
     MCNAPI void $fireEventSignalServiceConnect(
         ::SignalServiceConnectStage stage,
@@ -3691,21 +3078,11 @@ public:
         ::std::string const&               firstTimeStamp
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventOnServerAsyncJoinTaskVerdict(
         ::nonstd::expected<::AsyncJoinAllow, ::AsyncJoinDeny> const& joinVerdict,
         ::SubClientId                                                subId,
         uint                                                         verdictQueueLength
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventOnServerAsyncJoinTaskVerdict(
-        ::nonstd::expected<::AsyncJoinAllow, ::AsyncJoinDeny> const& joinVerdict,
-        ::SubClientId const                                          subId,
-        uint                                                         verdictQueueLength
-    );
-#endif
 
     MCNAPI void $fireEventHttpClientError(::std::string const& error);
 
@@ -3763,7 +3140,6 @@ public:
 
     MCNAPI void $fireEventEduDemoConversion(::edu::Role role, ::LastClickedSource lastClickedSource);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventCloudSpoAuthenticationEdu(
         ::std::string const&       cloudWorldCorrelationId,
         ::EduCloudUtils::Operation spoTokenAcquisitionOperation,
@@ -3772,20 +3148,7 @@ public:
         ::std::optional<int64>     spoTokenAge,
         ::std::optional<bool>      spoTokenAcquiredIsNew
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventCloudSpoAuthenticationEdu(
-        ::std::string const&             cloudWorldCorrelationId,
-        ::EduCloudUtils::Operation const spoTokenAcquisitionOperation,
-        bool const                       spoTokenAcquisitionSucceeded,
-        ::std::optional<int64>           spoTokenTimeToExpiry,
-        ::std::optional<int64>           spoTokenAge,
-        ::std::optional<bool>            spoTokenAcquiredIsNew
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventCloudOperationStartedEdu(
         ::EduCloudUtils::Operation            operation,
         ::EduCloud::CloudItemType             cloudItemType,
@@ -3793,19 +3156,7 @@ public:
         uint64                                size,
         ::std::optional<::std::string> const& driveItemId
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventCloudOperationStartedEdu(
-        ::EduCloudUtils::Operation const      operation,
-        ::EduCloud::CloudItemType const       cloudItemType,
-        ::std::string const&                  cloudCorrelationId,
-        uint64 const                          size,
-        ::std::optional<::std::string> const& driveItemId
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventCloudOperationEndedEdu(
         ::EduCloudUtils::Operation            operation,
         ::EduCloud::CloudItemType             cloudItemType,
@@ -3818,24 +3169,7 @@ public:
         ::std::optional<::std::string> const& errorMessage,
         ::std::optional<::std::string> const& error
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventCloudOperationEndedEdu(
-        ::EduCloudUtils::Operation const      operation,
-        ::EduCloud::CloudItemType const       cloudItemType,
-        ::std::string const&                  cloudCorrelationId,
-        ::std::chrono::milliseconds const     elapsedTime,
-        uint const                            status,
-        uint64 const                          size,
-        ::std::optional<::std::string> const& driveItemId,
-        ::std::optional<::std::string> const& errorCode,
-        ::std::optional<::std::string> const& errorMessage,
-        ::std::optional<::std::string> const& error
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventCloudMyWorldsSummary(
         int totalWorldsCount,
         int placeholderCount,
@@ -3843,49 +3177,18 @@ public:
         int ctagMismatchCount,
         int conflictCount
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventCloudMyWorldsSummary(
-        int const totalWorldsCount,
-        int const placeholderCount,
-        int const needsUploadCount,
-        int const ctagMismatchCount,
-        int const conflictCount
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventCloudConflictCheckEdu(
         ::std::string const&                 cloudCorrelationId,
         ::EduCloud::ConflictResolutionStatus conflictStatus
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventCloudConflictCheckEdu(
-        ::std::string const&                       cloudCorrelationId,
-        ::EduCloud::ConflictResolutionStatus const conflictStatus
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventPopupFiredEdu(
         ::std::string const&    dialogType,
         ::std::string const&    experienceId,
         ::std::string const&    title,
         ::ActiveDirectoryAction postAction
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventPopupFiredEdu(
-        ::std::string const&          dialogType,
-        ::std::string const&          experienceId,
-        ::std::string const&          title,
-        ::ActiveDirectoryAction const postAction
-    );
-#endif
 
     MCNAPI void $fireEventPlayIntegrityCheck(
         ::std::string const& result,
@@ -3953,23 +3256,12 @@ public:
 
     MCNAPI void $fireEventRenderingSizeChanged();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventDiskStatus(
         ::DiskStatus              status,
         ::Core::LevelStorageState errorCode,
         uint64                    freeSpace,
         int64                     remoteRemainingStorageB
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventDiskStatus(
-        ::DiskStatus              status,
-        ::Core::LevelStorageState errorCode,
-        uint64                    freeSpace,
-        int64 const               remoteRemainingStorageB
-    );
-#endif
 
     MCNAPI void $fireEventStorageAreaFull(
         ::std::string const&                            areaPath,
@@ -4087,13 +3379,7 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventStoreOfferClicked(::std::string telemetryId, ::std::string const& productId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventStoreOfferClicked(::std::string const telemetryId, ::std::string const& productId);
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI void $fireEventPersonaOfferClicked(
@@ -4115,7 +3401,6 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventSearchItemSelected(
         int                  correlationId,
         int                  sessionId,
@@ -4125,19 +3410,6 @@ public:
         int                  currentPage,
         ::std::string const& searchType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventSearchItemSelected(
-        int const            correlationId,
-        int const            sessionId,
-        ::std::string const& productId,
-        int const            row,
-        int const            column,
-        int const            currentPage,
-        ::std::string const& searchType
-    );
-#endif
 
     MCNAPI void $fireEventUserListUpdated(
         ::std::string const& productId,
@@ -4176,66 +3448,24 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventStoreSessionResponse(
         ::std::string const& responseType,
         int                  status,
         int                  retryCount,
         bool                 asyncServicesManager
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventStoreSessionResponse(
-        ::std::string const& responseType,
-        int const            status,
-        int const            retryCount,
-        bool const           asyncServicesManager
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventStoreDiscoveryRequestResponse(
         int                                   retryAttempt,
         ::std::optional<int>                  errorStatus,
         ::std::optional<::std::string> const& errorMessage,
         ::std::optional<::std::string> const& errorCode
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventStoreDiscoveryRequestResponse(
-        int const                             retryAttempt,
-        ::std::optional<int>                  errorStatus,
-        ::std::optional<::std::string> const& errorMessage,
-        ::std::optional<::std::string> const& errorCode
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventStoreInventoryRefreshRequestResponse(int status, int retryAttempt, bool asyncServicesManager);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventStoreInventoryRefreshRequestResponse(
-        int const  status,
-        int const  retryAttempt,
-        bool const asyncServicesManager
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void
     $fireEventInventoryVersionRefreshRequestResponse(int status, int retryAttempt, bool asyncServicesManager);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventInventoryVersionRefreshRequestResponse(
-        int const  status,
-        int const  retryAttempt,
-        bool const asyncServicesManager
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI void $fireEventServerDrivenLayoutPageLoaded(
@@ -4403,13 +3633,7 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventProfilerUsed(::std::string_view profilerName);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventProfilerUsed(::std::string_view const profilerName);
-#endif
 
     MCNAPI void $fireEventProfilerMetadata(::Bedrock::Profiling::Orchestrator::ProfilerMetadataParams const& params);
 
@@ -4570,23 +3794,12 @@ public:
 
     MCNAPI void $fireQuickPlayEvent();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $firePermissionsSetEvent(
         ::PlayerPermissionLevel  prevPlayerPermissionLevel,
         ::CommandPermissionLevel prevCommandPermissionLevel,
         ::PlayerPermissionLevel  playerPermissionLevel,
         ::CommandPermissionLevel commandPermissionLevel
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $firePermissionsSetEvent(
-        ::PlayerPermissionLevel const  prevPlayerPermissionLevel,
-        ::CommandPermissionLevel const prevCommandPermissionLevel,
-        ::PlayerPermissionLevel const  playerPermissionLevel,
-        ::CommandPermissionLevel const commandPermissionLevel
-    );
-#endif
 
     MCNAPI void $fireExternalUriLaunched(::std::string const& uri) const;
 
@@ -4647,14 +3860,7 @@ public:
         bool                 includesResource
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireLessonCompleteDialogOpened(::IMinecraftEventing::LessonCompleteDialogEntryPoint entryPoint) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    $fireLessonCompleteDialogOpened(::IMinecraftEventing::LessonCompleteDialogEntryPoint const entryPoint) const;
-#endif
 
     MCNAPI void $fireInAppCodeBuilderActivated(
         ::OpenCodeMethod     method,
@@ -4679,13 +3885,7 @@ public:
         ::std::string&                              level
     ) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventCodeBuilderScoreChanged(::std::string const& objective, int score) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventCodeBuilderScoreChanged(::std::string const& objective, int const score) const;
-#endif
 
     MCNAPI void $fireEventEduServiceStatus(
         ::std::string const&                                               serviceName,
@@ -4744,7 +3944,6 @@ public:
     ) const;
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventLibrarySearchItemSelected(
         int                  sessionId,
         int                  correlationId,
@@ -4752,17 +3951,6 @@ public:
         int                  row,
         int                  column
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventLibrarySearchItemSelected(
-        int const            sessionId,
-        int const            correlationId,
-        ::std::string const& productId,
-        int const            row,
-        int const            column
-    ) const;
-#endif
 
     MCNAPI void $fireEventControlTipsPanelUpdated(::EduControlPanelUpdateType updateType, double elapsedTimeSec) const;
 
@@ -4916,7 +4104,6 @@ public:
     MCNAPI void
     $fireEventRealmsRealmSpecificCall(::std::string const& callName, int64 realmId, ::Bedrock::Http::Status returnCode);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventRealmDownload(
         ::std::string const& correlationId,
         ::std::string const& downloadStage,
@@ -4924,17 +4111,6 @@ public:
         int                  realmId,
         int                  fileSizeKB
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventRealmDownload(
-        ::std::string const& correlationId,
-        ::std::string const& downloadStage,
-        int const            errorCode,
-        int const            realmId,
-        int const            fileSizeKB
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI void $fireEventRealmBackupDownloadFailed(
@@ -4948,15 +4124,14 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void $fireEventRealmBackupDownloadFailed(
-        int const                        realmId,
+        int                              realmId,
         ::std::string const&             reason,
-        int64 const                      worldSizeBytes,
-        int64 const                      availableStorageBytes,
+        int64                            worldSizeBytes,
+        int64                            availableStorageBytes,
         ::gsl::span<::std::string const> packIds
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventRealmUpload(
         ::std::string const& correlationId,
         ::std::string const& uploadStage,
@@ -4965,20 +4140,7 @@ public:
         int                  fileSizeKB,
         bool                 isPack
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventRealmUpload(
-        ::std::string const& correlationId,
-        ::std::string const& uploadStage,
-        int const            errorCode,
-        int const            realmId,
-        int const            fileSizeKB,
-        bool const           isPack
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventRealmsPackUpload(
         int                  realmId,
         int                  slotIndex,
@@ -4993,24 +4155,6 @@ public:
         int                  stackPosition,
         uint64               packSizeBytes
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventRealmsPackUpload(
-        int const            realmId,
-        int const            slotIndex,
-        ::std::string const& packId,
-        ::std::string const& packVersion,
-        ::PackType           packType,
-        ::std::string const& packClassification,
-        ::std::string const& packOptimizationVersion,
-        bool const           hasContentIdentity,
-        bool const           isPremium,
-        ::PackOrigin         packOrigin,
-        int const            stackPosition,
-        uint64 const         packSizeBytes
-    );
-#endif
 
     MCNAPI void $fireRealmConnectionEventStart(::IMinecraftEventing::RealmConnectionFlow realmConnectionFlow);
 
@@ -5033,25 +4177,13 @@ public:
         ::std::set<::IMinecraftEventing::IgnoredNotificationSource> notificationSources
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireClubsOpenFeedScreenEvent(
         ::IMinecraftEventing::ClubsFeedScreenSource source,
         int64                                       realmId,
         ::std::string const&                        clubId,
         int                                         unreadPosts
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireClubsOpenFeedScreenEvent(
-        ::IMinecraftEventing::ClubsFeedScreenSource const source,
-        int64 const                                       realmId,
-        ::std::string const&                              clubId,
-        int                                               unreadPosts
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireClubsEngagementEvent(
         ::IMinecraftEventing::ClubsEngagementAction     action,
         ::IMinecraftEventing::ClubsEngagementTargetType engagementTargetType,
@@ -5059,17 +4191,6 @@ public:
         int64                                           realmId,
         ::std::string const&                            clubId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireClubsEngagementEvent(
-        ::IMinecraftEventing::ClubsEngagementAction     action,
-        ::IMinecraftEventing::ClubsEngagementTargetType engagementTargetType,
-        char const*                                     target,
-        int64 const                                     realmId,
-        ::std::string const&                            clubId
-    );
-#endif
 
     MCNAPI void $fireEventCopyWorldEducationEnabled();
 
@@ -5151,7 +4272,6 @@ public:
         ::StructureTelemetryClientData const*          telemetryClientData
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventSidebarNavigation(
         uint const&          userId,
         ::std::string const& layoutType,
@@ -5161,55 +4281,20 @@ public:
         bool                 areChildrenVisible,
         bool                 hasChildren
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventSidebarNavigation(
-        uint const&          userId,
-        ::std::string const& layoutType,
-        ::std::string const& telemetryId,
-        int const            depthLevel,
-        bool const           isSelected,
-        bool const           areChildrenVisible,
-        bool const           hasChildren
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventSidebarVerboseToggled(
         uint const&          userId,
         ::std::string const& layoutType,
         ::std::string const& verboseNavigationType,
         bool                 verboseState
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventSidebarVerboseToggled(
-        uint const&          userId,
-        ::std::string const& layoutType,
-        ::std::string const& verboseNavigationType,
-        bool const           verboseState
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventPersonaUserLoadedActive(
         ::persona::ProfileType personaProfile,
         ::std::string const&   classicSkinId,
         bool                   personaUsesClassicSkin
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventPersonaUserLoadedActive(
-        ::persona::ProfileType const personaProfile,
-        ::std::string const&         classicSkinId,
-        bool                         personaUsesClassicSkin
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventPersonaItemPreviewed(
         ::persona::ProfileType              personaProfile,
         ::std::string const&                itemOfferId,
@@ -5223,25 +4308,7 @@ public:
         double                              secondsToLoadContent,
         ::StoreEventData::StoreType         storeType
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventPersonaItemPreviewed(
-        ::persona::ProfileType const        personaProfile,
-        ::std::string const&                itemOfferId,
-        ::std::string const&                productId,
-        uint                                row,
-        uint                                column,
-        ::IMinecraftEventing::PromotionType promotionType,
-        bool                                isOwned,
-        ::std::string const&                creatorId,
-        ::std::string const&                creatorName,
-        double                              secondsToLoadContent,
-        ::StoreEventData::StoreType         storeType
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventPersonaAvatarUpdated(
         ::persona::ProfileType              personaProfile,
         ::std::vector<::std::string> const& newAppearancePieceIds,
@@ -5256,40 +4323,12 @@ public:
         ::std::vector<::std::string> const& emotesPieceIds,
         ::std::vector<::std::string> const& emoteSlotNumbers
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventPersonaAvatarUpdated(
-        ::persona::ProfileType const        personaProfile,
-        ::std::vector<::std::string> const& newAppearancePieceIds,
-        ::std::vector<bool> const&          newPieces,
-        ::std::vector<bool> const&          tintedPieces,
-        bool                                isNewPersona,
-        bool                                isBeingDeleted,
-        ::std::string const&                bodySize,
-        ::std::string const&                armSize,
-        ::std::string const&                classicSkinId,
-        bool                                usesClassicSkin,
-        ::std::vector<::std::string> const& emotesPieceIds,
-        ::std::vector<::std::string> const& emoteSlotNumbers
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventPersonaSkinChanged(
         ::persona::ProfileType personaProfile,
         ::std::string const&   classicSkinId,
         bool                   isClassicSkinUsed
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventPersonaSkinChanged(
-        ::persona::ProfileType const personaProfile,
-        ::std::string const&         classicSkinId,
-        bool                         isClassicSkinUsed
-    );
-#endif
 
     MCNAPI void $fireEventPersonaAvatarsListed(::std::vector<::persona::ProfileType> const& profileTypesUsed);
 
@@ -5362,23 +4401,12 @@ public:
     MCNAPI void
     $fireEventOreUIScreenTracking(uint const& userId, ::Social::Events::OreUIScreenTrackingData const& trackingData);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventRealmsStoriesOptIn(
         ::std::string const& correlationId,
         ::std::string const& action,
         ::std::string const& realmId,
         bool                 isOwner
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventRealmsStoriesOptIn(
-        ::std::string const& correlationId,
-        ::std::string const& action,
-        ::std::string const& realmId,
-        bool const           isOwner
-    );
-#endif
 
     MCNAPI void
     $fireEventOnboardingWorldCreationUsage(bool onboardingWorldCreationUsed, bool hasWorlds, bool hasOnlyBaseGamePacks);
@@ -5459,7 +4487,6 @@ public:
         bool                        isCachedResponse
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireBannedSkinVerificationEvent(
         uint const&          userId,
         ::std::string const& skinData,
@@ -5467,17 +4494,6 @@ public:
         int                  eventCode,
         ::std::string const& message
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireBannedSkinVerificationEvent(
-        uint const&          userId,
-        ::std::string const& skinData,
-        bool                 wasApproved,
-        int const            eventCode,
-        ::std::string const& message
-    );
-#endif
 
     MCNAPI void $fireEventPlayerReportSent(
         bool                 successfulReportSent,
@@ -5500,14 +4516,7 @@ public:
         bool                            isGuest
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventSafetyHTTPRequest(::std::string const& method, ::std::string const& url, int responseCode);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void
-    $fireEventSafetyHTTPRequest(::std::string const& method, ::std::string const& url, int const responseCode);
-#endif
 
     MCNAPI void $fireEventProfanityFilter(bool localFilter, bool remoteFilter, bool playerFilter);
 
@@ -5537,7 +4546,6 @@ public:
 
     MCNAPI void $fireNetworkChangedEvent(::std::string const& networkConnectionType);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventMessageServiceImpression(
         ::std::string const& messageId,
         ::std::string const& messageSessionId,
@@ -5546,20 +4554,7 @@ public:
         bool                 isControl,
         ::std::string const& instanceId
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventMessageServiceImpression(
-        ::std::string const& messageId,
-        ::std::string const& messageSessionId,
-        ::std::string const& Surface,
-        ::std::string const& Template,
-        bool const           isControl,
-        ::std::string const& instanceId
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventMessageReceived(
         ::std::string const& messageId,
         ::std::string const& messageSessionId,
@@ -5568,18 +4563,6 @@ public:
         bool                 isControl,
         ::std::string const& instanceId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventMessageReceived(
-        ::std::string const& messageId,
-        ::std::string const& messageSessionId,
-        ::std::string const& Surface,
-        ::std::string const& Template,
-        bool const           isControl,
-        ::std::string const& instanceId
-    );
-#endif
 
     MCNAPI void $fireEventPartyPlayFabError(
         ::std::string const& functionName,
@@ -5616,34 +4599,17 @@ public:
 
     MCNAPI void $fireEventReceivedUniqueLauncherSessionId(::std::string const& launcherSessionId);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $firePlayerUnexpectedFallDamage(float fallDistance, bool isVehicle, float divergenceAmount);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $firePlayerUnexpectedFallDamage(float const fallDistance, bool isVehicle, float const divergenceAmount);
-#endif
 
     MCNAPI void
     $fireEventActorMovementCorrectionDivergence(::ActorType actorType, ::std::vector<float> const& divergences);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventDedicatedServerDiscoveryResponse(
         int                                   retryAttempt,
         ::std::optional<int>                  errorStatus,
         ::std::optional<::std::string> const& errorMessage,
         ::std::optional<::std::string> const& errorCode
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventDedicatedServerDiscoveryResponse(
-        int const                             retryAttempt,
-        ::std::optional<int>                  errorStatus,
-        ::std::optional<::std::string> const& errorMessage,
-        ::std::optional<::std::string> const& errorCode
-    );
-#endif
 
     MCNAPI void $fireEventInGamePause(bool pauseStatus);
 
@@ -5723,13 +4689,7 @@ public:
         bool                 deviceSupportsReasonLowMem
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $fireEventImmersiveReaderStatus(::Bedrock::Http::Status status);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fireEventImmersiveReaderStatus(::Bedrock::Http::Status const status);
-#endif
 
     MCNAPI void $fireEventPacketSerializationMismatch(
         ::MinecraftPacketIds packetId,

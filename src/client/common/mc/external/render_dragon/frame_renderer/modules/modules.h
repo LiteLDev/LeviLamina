@@ -51,7 +51,6 @@ namespace dragon::framerenderer::modules {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI void averageLuminance(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
     ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
@@ -70,30 +69,7 @@ MCNAPI void averageLuminance(
           outAdaptedAverageLuminance,
     float passedTimeInFloat
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void averageLuminance(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
-    ::dragon::materials::MaterialResourceManager&                             materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&        materialResourceService,
-    ::mce::CheckedResourceService<::dragon::ResolvedTextureResource>&,
-    ::dragon::frameobject::components::MeshFilter const&,
-    ::cg::Resolution<ushort, (::cg::viewport::details::CoordinateContext)0> const& viewportResolution,
-    ::cg::Resolution<ushort, (::cg::viewport::details::CoordinateContext)1> const& surfaceResolution,
-    ::dragon::framerenderer::modules::AverageLuminanceParameters const&            averageLuminanceParameters,
-    bool const                                                                     adaptationEnabled,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&
-        inPreviousFrameAverageLuminance,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& inColor,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&
-          outAdaptedAverageLuminance,
-    float passedTimeInFloat
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void colorPostProcess(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&    decl,
     ::mce::CheckedResourceService<::dragon::ResolvedTextureResource>&            textureResourceService,
@@ -112,30 +88,7 @@ MCNAPI void colorPostProcess(
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& outColor,
     bool rasterizedColorEnabled
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void colorPostProcess(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&    decl,
-    ::mce::CheckedResourceService<::dragon::ResolvedTextureResource>&            textureResourceService,
-    ::dragon::frameobject::components::MeshFilter const&                         screenQuadFilter,
-    ::cg::Viewport<ushort, (::cg::viewport::details::CoordinateContext)0> const& renderViewport,
-    ::glm::vec2 const&                                                           viewportScale,
-    ::dragon::frameobject::components::MaterialFilter&&                          colorPostProcessMaterialFilter,
-    ::dragon::framerenderer::modules::ToneMappingParameters const&               tonemappingParameters,
-    ::dragon::framerenderer::modules::ColorGradingParameters const&              colorGradingParameters,
-    bool const                                                                   preExposureEnabled,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& inColor,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&
-        inPreExposureLuminance,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&  inAverageLuminance,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& inRasterizedColor,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& outColor,
-    bool const rasterizedColorEnabled
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void generateCubemapMips(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&     decl,
     ::Core::CpuRingBufferAllocator<uchar, 2, 0, ::Core::CheckedRingBuffer<2, 0>>& allocator,
@@ -147,21 +100,6 @@ MCNAPI void generateCubemapMips(
     ushort                                                                                        edgeLength,
     ::std::pair<ushort, ushort>                                                                   mipRange
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void generateCubemapMips(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&     decl,
-    ::Core::CpuRingBufferAllocator<uchar, 2, 0, ::Core::CheckedRingBuffer<2, 0>>& allocator,
-    ::dragon::materials::MaterialResourceManager&                                 materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&            materialResourceService,
-    ::dragon::frameobject::components::MeshFilter const&                          screenQuadFilter,
-    ::dragon::framegraph::detail::AbstractResource<::dragon::framerenderer::RenderContext> const* cubemapResource,
-    ::dragon::TextureDescription const&                                                           cubemapDesc,
-    ushort const                                                                                  edgeLength,
-    ::std::pair<ushort, ushort> const                                                             mipRange
-);
-#endif
 
 MCNAPI void convolveCubemaps(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&     decl,
@@ -193,7 +131,6 @@ MCNAPI ::dragon::framerenderer::modules::LightClusterData clusterLights(
     bool                                                                          pointLightContributionEnabled
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> localExposure(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&    decl,
     ::dragon::frameobject::IntraFrameAllocatorContainer&                         allocator,
@@ -212,28 +149,6 @@ MCNAPI ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::frameren
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& inColor,
     ::dragon::framerenderer::modules::postfx::BlurPyramid&                                          blurPyramid
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> localExposure(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&    decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                         allocator,
-    ::dragon::materials::MaterialResourceManager&                                materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&           materialResourceService,
-    ::mce::CheckedResourceService<::dragon::ResolvedTextureResource>&            textureResourceService,
-    ::dragon::frameobject::components::MeshFilter const&                         screenQuadFilter,
-    ::dragon::framerenderer::modules::LocalExposureParameters const&             localExposureParameters,
-    ::dragon::framerenderer::modules::LocalExposureData&                         localExposureData,
-    ::cg::Viewport<ushort, (::cg::viewport::details::CoordinateContext)0> const& renderViewport,
-    ::cg::Viewport<ushort, (::cg::viewport::details::CoordinateContext)1> const& screenViewport,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>& averageLuminance,
-    ::dragon::framegraph::dependency::BindMaterialTexture<::dragon::framerenderer::RenderContext>&
-               previousFrameAverageLuminance,
-    bool const preExposureEnabled,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>& inColor,
-    ::dragon::framerenderer::modules::postfx::BlurPyramid&                                          blurPyramid
-);
-#endif
 
 MCNAPI ::std::string buildPassName(::std::string const& basePassName, ::dragon::bgfximpl::GPUState const& gpuState);
 
@@ -247,7 +162,6 @@ MCNAPI void createCurveTexture(
     float                                                             defaultValue
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>
 calculateScreenSpaceReflections(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
@@ -270,32 +184,6 @@ calculateScreenSpaceReflections(
     ::std::optional<::mce::ServerResourcePointer<::dragon::ResolvedTextureResource>> previousTexture,
     ::mce::ServerResourcePointer<::dragon::ResolvedTextureResource> const&           currentSSRBuffer
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext>
-calculateScreenSpaceReflections(
-    ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>& decl,
-    ::dragon::frameobject::IntraFrameAllocatorContainer&                      allocator,
-    ::dragon::framerenderer::modules::ScreenSpaceReflectionsParameters const& ssrParameters,
-    ::dragon::rendering::Camera const&                                        passCamera,
-    ::dragon::rendering::Camera const&                                        previousCamera,
-    ::glm::vec2 const&                                                        viewportScale,
-    ::glm::vec2 const&                                                        previousViewportScale,
-    ::dragon::frameobject::components::MeshFilter const&                      screenQuadFilter,
-    ::dragon::materials::MaterialResourceManager&                             materialResourceManager,
-    ::mce::CheckedResourceService<::dragon::ResolvedMaterialResource>&        materialResourceService,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const&
-        normalsVelocityRaster,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const& erRaster,
-    ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext> const& depthBuffer,
-    ::std::optional<::dragon::framerenderer::modules::postfx::HiZBuffer> const                            hiZBuffer,
-    ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const&
-                                                                                     frameOutputColor,
-    ::std::optional<::mce::ServerResourcePointer<::dragon::ResolvedTextureResource>> previousTexture,
-    ::mce::ServerResourcePointer<::dragon::ResolvedTextureResource> const&           currentSSRBuffer
-);
-#endif
 
 MCNAPI void taau(
     ::dragon::framegraph::Declarator<::dragon::framerenderer::RenderContext>&     decl,

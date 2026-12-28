@@ -1251,8 +1251,7 @@ public:
     addChainedSubcommandValuesToExisting(uint index, ::std::vector<::std::pair<uint64, uint>> const& values);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void addEnumValueConstraints(
+    MCAPI void addEnumValueConstraints(
         ::std::string const&                enumName,
         ::std::vector<::std::string> const& values,
         ::SemanticConstraint                constraints
@@ -1362,13 +1361,7 @@ public:
 
     LL_PLATVAL_CA(MCFOLD, MCAPI)::CommandRegistry::Signature* findCommand(::std::string const& name);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void fireCommandParseTableTelemetry(::IMinecraftEventing const& eventing, bool isServer) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void fireCommandParseTableTelemetry(::IMinecraftEventing const& eventing, bool const isServer) const;
-#endif
 
     MCNAPI void forEachNonTerminal(::std::function<void(::CommandRegistry::Symbol)> func) const;
 
@@ -1710,7 +1703,6 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
-#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
@@ -1722,4 +1714,3 @@ MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, floa
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, int>();
 // clang-format on
-#endif

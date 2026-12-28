@@ -48,7 +48,6 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static ::ItemComprehensiveLoadResult parse(
         ::Puv::Input const&            input,
         ::Puv::Logger&                 logger,
@@ -58,19 +57,6 @@ public:
         ::PackLoadInfo const*          packLoadInfo,
         ::cereal::ReflectionCtx const* ctx
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::ItemComprehensiveLoadResult parse(
-        ::Puv::Input const&            input,
-        ::Puv::Logger&                 logger,
-        bool const                     isComponentBased,
-        ::SemVersion const&            documentVersion,
-        ::BedrockLoadContext const*    bedrockLoadContext,
-        ::PackLoadInfo const*          packLoadInfo,
-        ::cereal::ReflectionCtx const* ctx
-    );
-#endif
 
     MCNAPI static ::SharedTypes::v1_26_30::ItemDocument upgrade(::ItemComprehensiveLoadResult&& oldData);
     // NOLINTEND

@@ -38,7 +38,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ~BackwardsCompatTextureGroup();
 
-    MCNAPI void loadTextures(::gsl::span<::ResourceLocationPair> const texturesToLoad);
+    MCNAPI void loadTextures(::gsl::span<::ResourceLocationPair> texturesToLoad);
 #endif
     // NOLINTEND
 

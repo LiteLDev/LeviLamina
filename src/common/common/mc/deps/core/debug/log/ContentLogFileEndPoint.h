@@ -33,13 +33,7 @@ public:
     // NOLINTBEGIN
     virtual ~ContentLogFileEndPoint() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void log(::LogArea area, ::LogLevel level, char const* message) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void log(::LogArea const area, ::LogLevel const level, char const* message) /*override*/;
-#endif
 
     virtual void flush() /*override*/;
 
@@ -98,13 +92,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void $log(::LogArea area, ::LogLevel level, char const* message);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $log(::LogArea const area, ::LogLevel const level, char const* message);
-#endif
 
     MCNAPI void $flush();
 

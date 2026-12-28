@@ -67,13 +67,7 @@ public:
 
     MCNAPI bool const hasPlatformIcons() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void sendInvite(::std::string userId, ::Social::FriendInviteType entryType);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void sendInvite(::std::string const userId, ::Social::FriendInviteType const entryType);
-#endif
     // NOLINTEND
 
 public:

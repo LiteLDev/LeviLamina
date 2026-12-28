@@ -78,6 +78,7 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ~CameraPresets();
+#endif
 
     MCNAPI ::PuvLoadData::LoadResultWithTiming _parseAndLoadCameraPreset(
         ::std::string const&                               fileData,
@@ -85,16 +86,6 @@ public:
         ::cereal::ReflectionCtx const&                     ctx,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::PuvLoadData::LoadResultWithTiming _parseAndLoadCameraPreset(
-        ::std::string const&                                     fileData,
-        ::MolangVersion                                          molangVersion,
-        ::cereal::ReflectionCtx const&                           ctx,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI void _storeCameraList(::CameraPresets::CameraList&& list);
@@ -110,23 +101,12 @@ public:
     MCNAPI bool isEmpty() const;
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void loadPresets(
         ::ResourcePackManager&                             resourcePackManager,
         ::Experiments const&                               experiments,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator,
         ::IMinecraftEventing&                              eventing
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void loadPresets(
-        ::ResourcePackManager&                                   resourcePackManager,
-        ::Experiments const&                                     experiments,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator,
-        ::IMinecraftEventing&                                    eventing
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::CameraPresets& operator=(::CameraPresets&&);

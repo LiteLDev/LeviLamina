@@ -71,24 +71,16 @@ public:
 
     MCNAPI Blob(::mce::Blob&& rhs);
 
-    MCNAPI Blob(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 const size);
+    MCNAPI Blob(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 size);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI explicit Blob(uint64 size);
-#endif
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit Blob(uint64 size);
 
-#if defined(LL_PLAT_A)
-    MCNAPI explicit Blob(uint64 const size);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI Blob(uchar const* const ptr, uint64 size);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI Blob(uchar const* const ptr, uint64 const size);
-
     MCNAPI ~Blob();
 
     MCNAPI uchar const* cbegin() const;
@@ -97,7 +89,7 @@ public:
 
     MCNAPI bool empty() const;
 
-    MCNAPI void fillBlob(uchar const val);
+    MCNAPI void fillBlob(uchar val);
 
     MCNAPI uchar* get();
 
@@ -161,23 +153,13 @@ public:
 
     MCNAPI void* $constructor(::mce::Blob&& rhs);
 
-    MCNAPI void* $constructor(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 const size);
+    MCNAPI void* $constructor(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 size);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(uint64 size);
-#endif
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(uint64 size);
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uint64 const size);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(uchar const* const ptr, uint64 size);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uchar const* const ptr, uint64 const size);
 #endif
     // NOLINTEND
 

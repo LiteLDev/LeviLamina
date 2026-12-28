@@ -73,14 +73,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI ExpressionNode(::std::string string, short molangVersion);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ExpressionNode(::std::string string, short molangVersion);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ExpressionNode(::std::string const string, short molangVersion);
-
-    MCNAPI explicit ExpressionNode(float const f);
+    MCNAPI explicit ExpressionNode(float f);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~ExpressionNode();
@@ -105,14 +101,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI void* $constructor(::std::string string, short molangVersion);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string string, short molangVersion);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const string, short molangVersion);
-
-    MCNAPI void* $constructor(float const f);
+    MCNAPI void* $constructor(float f);
 #endif
     // NOLINTEND
 

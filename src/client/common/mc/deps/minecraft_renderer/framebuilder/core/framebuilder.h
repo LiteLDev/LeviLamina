@@ -15,9 +15,9 @@ namespace mce::framebuilder {
 MCNAPI ::dragon::mesh::VertexFormat translateVertexFormat(::mce::VertexFormat const& mceFormat);
 
 #if defined(LL_PLAT_A)
-MCNAPI float getDarknessScaleToExposure(float const darknessScale);
+MCNAPI float getDarknessScaleToExposure(float darknessScale);
 
-MCNAPI float getPointLightEmissionToLumens(uchar const lightEmission);
+MCNAPI float getPointLightEmissionToLumens(uchar lightEmission);
 
 MCNAPI float getShadowCutoff(float shadowFadeEnd);
 

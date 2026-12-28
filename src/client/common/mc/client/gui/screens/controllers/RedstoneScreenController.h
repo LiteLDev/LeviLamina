@@ -24,7 +24,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI RedstoneScreenController(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
@@ -32,17 +31,6 @@ public:
         ::ActorUniqueID                                uniqueId,
         ::RedstoneScreenType                           screenType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI RedstoneScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId,
-        ::RedstoneScreenType                           screenType
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -54,7 +42,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
@@ -62,17 +49,6 @@ public:
         ::ActorUniqueID                                uniqueId,
         ::RedstoneScreenType                           screenType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId,
-        ::RedstoneScreenType                           screenType
-    );
-#endif
     // NOLINTEND
 
 public:

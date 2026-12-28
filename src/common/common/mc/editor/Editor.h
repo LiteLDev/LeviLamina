@@ -45,9 +45,9 @@ MCNAPI ::std::string convertChatFormattingToEditorMarkup(::std::string_view text
 MCNAPI ::Editor::WorldType
 getEditorWorldType(::std::optional<bool> optIsEditorWorld, ::std::optional<bool> optIsEditorTestWorld);
 
-MCNAPI bool isEditorTestWorld(::Editor::WorldType const t);
+MCNAPI bool isEditorTestWorld(::Editor::WorldType t);
 
-MCNAPI bool isEditorWorld(::Editor::WorldType const t);
+MCNAPI bool isEditorWorld(::Editor::WorldType t);
 #endif
 // NOLINTEND
 

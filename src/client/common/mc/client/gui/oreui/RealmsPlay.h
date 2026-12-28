@@ -11,13 +11,7 @@ namespace OreUI::EntryPoints::RealmsPlay {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string composeRoute(::std::optional<::Realms::RealmId> realmId);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string composeRoute(::std::optional<::Realms::RealmId> const realmId);
-#endif
 // NOLINTEND
 
 // static variables

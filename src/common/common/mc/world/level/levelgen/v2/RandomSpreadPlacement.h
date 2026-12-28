@@ -30,21 +30,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI ::ChunkPos placementChunk(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ChunkPos placementChunk(
         ::br::worldgen::StructurePlacement const&           def,
         ::br::worldgen::ChunkGeneratorStructureState const& state,
         ::ChunkPos                                          chunkPos
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ChunkPos placementChunk(
-        ::br::worldgen::StructurePlacement const&           def,
-        ::br::worldgen::ChunkGeneratorStructureState const& state,
-        ::ChunkPos const                                    chunkPos
-    ) const;
-#endif
     // NOLINTEND
 };
 

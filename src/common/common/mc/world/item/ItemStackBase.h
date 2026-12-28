@@ -116,13 +116,7 @@ public:
 
     virtual void reinit(::Block const& block, int count) = 0;
 
-#if !defined(LL_PLAT_A)
     virtual void reinit(::std::string_view name, int count, int auxValue) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void reinit(::std::string_view const name, int count, int auxValue) = 0;
-#endif
 
     virtual void setNull(::std::optional<::std::string> reason);
 
@@ -168,13 +162,7 @@ public:
     MCNAPI bool _hasFullOrPartialTag(::HashedString const& string) const;
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool _isInstance(::std::string_view itemName) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool _isInstance(::std::string_view const itemName) const;
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void _loadItem(::CompoundTag const& compoundTag);
 
@@ -182,15 +170,9 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool _setItem(int id, bool doRemap);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void _updateCompareHashes();
+    MCAPI void _updateCompareHashes();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void add(int inCount);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void add(int const inCount);
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool addComponents(::Json::Value const& root, ::std::string& errorMsg);
 
@@ -291,20 +273,21 @@ public:
         ) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::string getEffectName(bool const playerIsCreative) const;
+    MCNAPI ::std::string getEffectName(bool playerIsCreative) const;
 
     MCNAPI int getEnchantSlot() const;
 
     MCNAPI int getEnchantValue() const;
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI ::Bedrock::Safety::RedactableString getFormattedHovertext(::Level& level, bool showCategory) const;
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Safety::RedactableString getFormattedHovertext(
+        ::Level& level,
+        bool     showCategory
+    ) const;
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::Bedrock::Safety::RedactableString getFormattedHovertext(::Level& level, bool const showCategory) const;
-
     MCNAPI ::HashedString const& getFullNameHash() const;
 #endif
 
@@ -523,7 +506,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool matchesEitherWearableCase(::CompoundTag const* userData) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool matchesItem(::ItemStackBase const& other) const;
+    MCAPI bool matchesItem(::ItemStackBase const& other) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::unique_ptr<::CompoundTag> moveUserData();
@@ -539,17 +522,9 @@ public:
     MCNAPI void refreshedInContainer(::Level& level) const;
 #endif
 
-#if defined(LL_PLAT_S)
-    MCAPI void remove(int inCount);
-#endif
-
-#if defined(LL_PLAT_C)
-    MCNAPI void remove(int inCount);
-#endif
+    LL_PLATVAL_AS(MCNAPI, MCAPI) void remove(int inCount);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void remove(int const inCount);
-
     MCNAPI void removeDamageValue();
 
     MCNAPI bool removeDynamicProperty(::std::string const& key, ::std::string const& collectionName);
@@ -576,13 +551,9 @@ public:
 
     MCNAPI void serializeComponents(::IDataOutput& output) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void set(int inCount);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void set(int inCount);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void set(int const inCount);
-
     MCNAPI void setAuxValue(short value);
 
     MCNAPI void setBlock(::Block const* block);
@@ -665,11 +636,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static bool _loadBlocksForCanPlaceOnCanDestroy(
-        ::std::vector<::BlockType const*>& blockList,
-        ::std::string const&               blockName
-    );
+    MCAPI static bool
+    _loadBlocksForCanPlaceOnCanDestroy(::std::vector<::BlockType const*>& blockList, ::std::string const& blockName);
 
 #if !defined(LL_PLAT_S)
     MCNAPI static void loadItemStacksFromDescriptor(

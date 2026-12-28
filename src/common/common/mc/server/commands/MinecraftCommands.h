@@ -61,23 +61,12 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit MinecraftCommands(::MinecraftCommandsArguments&& args);
 
-#if !defined(LL_PLAT_A)
     MCAPI ::Command* compileCommand(
         ::HashedString const&                       commandStr,
         ::CommandOrigin&                            origin,
         ::CurrentCmdVersion                         commandVersion,
         ::std::function<void(::std::string const&)> onParserError
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCAPI ::Command* compileCommand(
-        ::HashedString const&                       commandStr,
-        ::CommandOrigin&                            origin,
-        ::CurrentCmdVersion const                   commandVersion,
-        ::std::function<void(::std::string const&)> onParserError
-    );
-#endif
 
     MCNAPI void enqueueDeferredCommand(
         ::std::unique_ptr<::CommandContext> context,
@@ -105,7 +94,6 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void handleOutput(::CommandOrigin const& origin, ::CommandOutput const& output) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void initCoreEnums(
         ::ItemRegistryRef        itemRegistry,
         ::Level const&           level,
@@ -113,17 +101,6 @@ public:
         ::Experiments const&     experiments,
         ::BaseGameVersion const& worldBaseGameVersion
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void initCoreEnums(
-        ::ItemRegistryRef const  itemRegistry,
-        ::Level const&           level,
-        ::ActorFactory const&    actorFactory,
-        ::Experiments const&     experiments,
-        ::BaseGameVersion const& worldBaseGameVersion
-    );
-#endif
 
     MCNAPI void initCoreEnumsServer(
         ::ActorDefinitionGroup const& actorDefinitionGroup,
@@ -150,15 +127,10 @@ public:
     MCNAPI void runCommand(::Command& command, ::CommandOrigin& origin);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void
-    runCommand(::HashedString const& commandStr, ::CommandOrigin& origin, ::CurrentCmdVersion commandVersion);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void runCommand(::HashedString const& commandStr, ::CommandOrigin& origin, ::CurrentCmdVersion commandVersion);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    runCommand(::HashedString const& commandStr, ::CommandOrigin& origin, ::CurrentCmdVersion const commandVersion);
-
     MCNAPI void setOutputSender(::std::unique_ptr<::CommandOutputSender> outputSender);
 
     MCNAPI void setRegistryNetworkUpdateCallback(::std::function<void(::Packet const&)> callback) const;

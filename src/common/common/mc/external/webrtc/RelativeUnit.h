@@ -39,13 +39,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::DataRate operator-(::webrtc::DataRate) const;
+#endif
 
     MCNAPI double operator/(::webrtc::DataRate other) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI double operator/(::webrtc::DataRate const other) const;
-#endif
     // NOLINTEND
 
 public:

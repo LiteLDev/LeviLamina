@@ -40,7 +40,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit BlockEventBase(::BlockPos const pos);
+    MCNAPI explicit BlockEventBase(::BlockPos pos);
 #endif
     // NOLINTEND
 
@@ -62,7 +62,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockPos const pos);
+    MCNAPI void* $constructor(::BlockPos pos);
 #endif
     // NOLINTEND
 

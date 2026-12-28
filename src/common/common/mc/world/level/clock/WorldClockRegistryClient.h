@@ -37,14 +37,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI explicit WorldClockRegistryClient(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit WorldClockRegistryClient(
-        ::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator
-    );
 #endif
 
 #if defined(LL_PLAT_C)
@@ -79,12 +73,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator);
 #endif
     // NOLINTEND
 

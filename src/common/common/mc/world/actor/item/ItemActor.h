@@ -149,13 +149,7 @@ public:
     MCNAPI static ::AABB getLiquidAABB(::AABBShapeComponent const& aabbShapeComponent);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI static ::ItemActor* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::ItemActor* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ItemActor* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
     // NOLINTEND
 
 public:

@@ -36,23 +36,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI BlockContainerScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID                                uniqueId
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI BlockContainerScreenController(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) BlockContainerScreenController(::std::shared_ptr<::ClientInstanceScreenModel> model, ::Player& player, ::BlockPos const& pos, ::ActorUniqueID uniqueId);
     // NOLINTEND
 
 public:
@@ -64,23 +48,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::std::shared_ptr<::ClientInstanceScreenModel> model,
         ::Player&                                      player,
         ::BlockPos const&                              pos,
         ::ActorUniqueID                                uniqueId
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ClientInstanceScreenModel> model,
-        ::Player&                                      player,
-        ::BlockPos const&                              pos,
-        ::ActorUniqueID const                          uniqueId
-    );
-#endif
     // NOLINTEND
 
 public:

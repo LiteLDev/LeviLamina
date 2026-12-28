@@ -40,7 +40,6 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) = 0;
 
-#if defined(LL_PLAT_C)
     virtual void setState(
         ::OreUI::Detail::IdType const& id,
         ::OreUI::InvocationState       state,
@@ -48,17 +47,6 @@ public:
         uchar                          progress,
         ::std::optional<int>           error
     ) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void setState(
-        ::OreUI::Detail::IdType const&  id,
-        ::OreUI::InvocationState const  state,
-        ::OreUI::InvocationResult const result,
-        uchar const                     progress,
-        ::std::optional<int> const      error
-    ) = 0;
-#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(

@@ -31,13 +31,7 @@ public:
     // NOLINTBEGIN
     UpdateAbilitiesPacketPayload() = default;
 
-#if !defined(LL_PLAT_A)
     UpdateAbilitiesPacketPayload(::ActorUniqueID, ::LayeredAbilities const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    UpdateAbilitiesPacketPayload(::ActorUniqueID const, ::LayeredAbilities const&);
-#endif
     // NOLINTEND
 
 public:

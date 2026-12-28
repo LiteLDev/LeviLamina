@@ -161,13 +161,7 @@ public:
 
     virtual ::Json::Value const& getGlobalVariables() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void translateLegacyItemIdsInRepository(::ItemRegistryRef itemRegistry) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void translateLegacyItemIdsInRepository(::ItemRegistryRef const itemRegistry) /*override*/;
-#endif
 
     virtual ~UIDefRepository() /*override*/ = default;
     // NOLINTEND
@@ -277,13 +271,7 @@ public:
 
     MCNAPI ::Json::Value const& $getGlobalVariables() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void $translateLegacyItemIdsInRepository(::ItemRegistryRef itemRegistry);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $translateLegacyItemIdsInRepository(::ItemRegistryRef const itemRegistry);
-#endif
     // NOLINTEND
 
 public:

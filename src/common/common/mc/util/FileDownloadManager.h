@@ -84,7 +84,7 @@ public:
     MCNAPI bool canCancelDownload() const;
 #endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void downloadFile(
         ::std::string const&                                           downloadId,
         ::std::string const&                                           downloadUrl,
@@ -98,17 +98,6 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void downloadFile(
-        ::std::string const&                                           downloadId,
-        ::std::string const&                                           downloadUrl,
-        ::Core::Path const&                                            downloadPath,
-        uint64                                                         expectedFileSize,
-        uint64                                                         fromByteOffset,
-        ::std::string const&                                           downloadVersion,
-        ::std::function<void(::Core::Path const&, ::DownloaderResult)> onCompleteCallback,
-        int const                                                      slotIndex
-    );
-
     MCNAPI uint64 getDownloadSize() const;
 
     MCNAPI ::DownloadState getDownloadState() const;

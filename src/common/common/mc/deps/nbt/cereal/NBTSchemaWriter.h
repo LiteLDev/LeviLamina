@@ -89,13 +89,7 @@ public:
 
     virtual bool write(double value) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool write(::std::string_view value) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool write(::std::string_view const value) /*override*/;
-#endif
 
 #if !defined(LL_PLAT_A)
     virtual bool write(::gsl::span<uchar const> view) /*override*/;
@@ -109,21 +103,9 @@ public:
 
     virtual void writeAdditionalData(uint) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void writeAdditionalData(::std::string_view) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void writeAdditionalData(::std::string_view const) /*override*/;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view memberName) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool pushMember(::std::string_view const memberName) /*override*/;
-#endif
 
     virtual void popMember() /*override*/;
 
@@ -200,13 +182,7 @@ public:
 
     MCNAPI bool $write(double value);
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $write(::std::string_view value);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $write(::std::string_view const value);
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI bool $write(::gsl::span<uchar const> view);
@@ -220,21 +196,9 @@ public:
 
     MCNAPI void $writeAdditionalData(uint);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $writeAdditionalData(::std::string_view);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $writeAdditionalData(::std::string_view const);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI bool $pushMember(::std::string_view memberName);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $pushMember(::std::string_view const memberName);
-#endif
 
     MCNAPI void $popMember();
 

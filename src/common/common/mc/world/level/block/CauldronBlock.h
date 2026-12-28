@@ -95,13 +95,7 @@ public:
     virtual void neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const
         /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
-#endif
 
     virtual ::Brightness getLight(::Block const& block) const /*override*/;
 
@@ -117,19 +111,8 @@ public:
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void
-    setLiquidLevel(::BlockSource& region, ::BlockPos const& pos, int liquidLevel, ::CauldronLiquidType type) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setLiquidLevel(
-        ::BlockSource&             region,
-        ::BlockPos const&          pos,
-        int                        liquidLevel,
-        ::CauldronLiquidType const type
-    ) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void setLiquidLevel(::BlockSource& region, ::BlockPos const& pos, int liquidLevel, ::CauldronLiquidType type) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
@@ -200,21 +183,15 @@ public:
     );
 
     MCAPI static void _useInventory(::Player& player, ::ItemStack& current, ::ItemStack& replaceWith, int useCount);
+#endif
 
     MCNAPI static bool canReceiveStalactiteDrip(
         ::BlockSource&                        region,
         ::BlockPos const&                     pos,
         ::SharedTypes::v1_26_20::MaterialType liquidType
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static bool canReceiveStalactiteDrip(
-        ::BlockSource&                              region,
-        ::BlockPos const&                           pos,
-        ::SharedTypes::v1_26_20::MaterialType const liquidType
-    );
-
     MCNAPI static int clampLiquidLevel(int fillLevel);
 #endif
 
@@ -291,13 +268,7 @@ public:
 
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
-#endif
 
     MCNAPI ::Brightness $getLight(::Block const& block) const;
 

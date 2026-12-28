@@ -15,13 +15,7 @@ namespace TextToSpeechSystemFactory {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI ::std::unique_ptr<::TextToSpeechSystem> create(::Bedrock::NonOwnerPointer<::SoundEngine> soundEngine);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::unique_ptr<::TextToSpeechSystem> create(::Bedrock::NonOwnerPointer<::SoundEngine> const soundEngine);
-#endif
 // NOLINTEND
 
 } // namespace TextToSpeechSystemFactory

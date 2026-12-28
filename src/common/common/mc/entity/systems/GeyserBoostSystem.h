@@ -20,7 +20,6 @@ namespace GeyserBoostSystem {
 // NOLINTBEGIN
 MCNAPI void registerSystems(::EntitySystems& systems);
 
-#if !defined(LL_PLAT_A)
 MCNAPI void tick(
     ::StrictEntityContext const&,
     ::Optional<::MovementAbilitiesComponent const> maybeMovementAbilitiesComponent,
@@ -29,18 +28,6 @@ MCNAPI void tick(
     ::StateVectorComponent&                        stateVectorComponent,
     ::IConstBlockSource const&                     region
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void tick(
-    ::StrictEntityContext const&,
-    ::Optional<::MovementAbilitiesComponent const> const maybeMovementAbilitiesComponent,
-    ::MovementEffectsComponent const&                    movementEffectsComponent,
-    ::AABBShapeComponent const&                          aabbShapeComponent,
-    ::StateVectorComponent&                              stateVectorComponent,
-    ::IConstBlockSource const&                           region
-);
-#endif
 // NOLINTEND
 
 } // namespace GeyserBoostSystem

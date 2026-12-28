@@ -90,8 +90,7 @@ MCNAPI int ceil(float v);
 
 MCNAPI float clampedLerp(float from, float to, float alpha);
 
-MCNAPI float
-clampedMap(float const value, float const fromMin, float const fromMax, float const toMin, float const toMax);
+MCNAPI float clampedMap(float value, float fromMin, float fromMax, float toMin, float toMax);
 
 MCNAPI float cos(float f);
 
@@ -109,9 +108,9 @@ MCNAPI bool floatEqualsEpsilon(float a, float b, float limit);
 
 MCNAPI int floor(float v);
 
-MCNAPI float hermiteBlend(float const t);
+MCNAPI float hermiteBlend(float t);
 
-MCNAPI float inverseLerp(float const from, float const to, float const alpha);
+MCNAPI float inverseLerp(float from, float to, float alpha);
 
 MCNAPI bool isFinite(float f);
 
@@ -123,7 +122,7 @@ MCNAPI bool isWrappedRotationEpsilonEqual(float degreeA, float degreeB, float ep
 
 MCNAPI float lerpRotate(float from, float to, float alpha);
 
-MCNAPI float map(float const value, float const fromMin, float const fromMax, float const toMin, float const toMax);
+MCNAPI float map(float value, float fromMin, float fromMax, float toMin, float toMax);
 
 MCNAPI void safeIncrement(int& i);
 

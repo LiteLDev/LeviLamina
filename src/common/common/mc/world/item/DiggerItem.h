@@ -42,23 +42,12 @@ public:
         ::BaseGameVersion const& baseGameVersion
     ) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool                                 showCategory
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void appendFormattedHovertext(
-        ::ItemStackBase const&               stack,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const                           showCategory
-    ) const;
-#endif
 
     virtual bool canDestroySpecial(::Block const& block) const /*override*/;
 
@@ -141,23 +130,13 @@ public:
         ::BaseGameVersion const& baseGameVersion
     ) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool                                 showCategory
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $appendFormattedHovertext(
-        ::ItemStackBase const&               stack,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const                           showCategory
-    ) const;
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $canDestroySpecial(::Block const& block) const;
 

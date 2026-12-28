@@ -20,9 +20,9 @@ namespace cg {
 // NOLINTBEGIN
 #if defined(LL_PLAT_A)
 MCNAPI ::std::vector<::cg::GroupPoolDescription> createPoolDescriptions(
-    ::Scheduler&                                              scheduler,
-    ::WorkerPool&                                             rendererPool,
-    ::gsl::span<::std::reference_wrapper<::WorkerPool>> const helperPools
+    ::Scheduler&                                        scheduler,
+    ::WorkerPool&                                       rendererPool,
+    ::gsl::span<::std::reference_wrapper<::WorkerPool>> helperPools
 );
 #endif
 // NOLINTEND

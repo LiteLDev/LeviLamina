@@ -33,20 +33,9 @@ public:
 
     virtual ::World::WorldPacks& loadPackContentForWorld(::LevelSummary const& levelSummary) = 0;
 
-#if defined(LL_PLAT_C)
     virtual ::World::PackCollection
     getWorldPackCollection(::LevelSummary const& levelSummary, ::ContentType contentType, bool isEduMode) = 0;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::World::PackCollection getWorldPackCollection(
-        ::LevelSummary const& levelSummary,
-        ::ContentType const   contentType,
-        bool const            isEduMode
-    ) = 0;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual ::std::optional<::World::PackActionError> activatePack(
         ::LevelSummary const& levelSummary,
         ::ContentType         contentType,
@@ -54,19 +43,7 @@ public:
         bool                  isEduMode,
         bool                  force
     ) = 0;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<::World::PackActionError> activatePack(
-        ::LevelSummary const& levelSummary,
-        ::ContentType const   contentType,
-        ::std::string const&  packId,
-        bool const            isEduMode,
-        bool const            force
-    ) = 0;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual ::std::optional<::World::PackActionError> deactivatePack(
         ::LevelSummary const& levelSummary,
         ::ContentType         contentType,
@@ -74,17 +51,6 @@ public:
         bool                  isEduMode,
         bool                  force
     ) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<::World::PackActionError> deactivatePack(
-        ::LevelSummary const& levelSummary,
-        ::ContentType const   contentType,
-        ::std::string const&  packId,
-        bool const            isEduMode,
-        bool const            force
-    ) = 0;
-#endif
 
     virtual ::std::optional<::World::PackActionError> continuePackActivation(::LevelSummary const& levelSummary) = 0;
 
@@ -120,7 +86,6 @@ public:
 
     virtual bool hasLockedPacks(::LevelSummary const& levelSummary) const = 0;
 
-#if defined(LL_PLAT_C)
     virtual ::std::optional<::World::PackActionError> changePackPriority(
         ::LevelSummary const& levelSummary,
         ::ContentType         contentType,
@@ -128,27 +93,9 @@ public:
         int                   fromIndex,
         int                   toIndex
     ) = 0;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::std::optional<::World::PackActionError> changePackPriority(
-        ::LevelSummary const& levelSummary,
-        ::ContentType const   contentType,
-        ::std::string const&  packId,
-        int const             fromIndex,
-        int const             toIndex
-    ) = 0;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual ::World::PackCheckResult
     checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool isForRealms) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::World::PackCheckResult
-    checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool const isForRealms) = 0;
-#endif
 
     virtual ::std::vector<::World::PackDetails>
     getPackDetailsForWorld(::LevelSummary const& levelSummary, ::std::vector<::std::string> const& packIds) = 0;

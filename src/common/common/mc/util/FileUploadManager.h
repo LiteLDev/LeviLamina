@@ -82,31 +82,14 @@ public:
 
     virtual float getUploadProgress() const;
 
-#if !defined(LL_PLAT_A)
     virtual void archiveAndUploadFileToRealmStorage(
         ::std::string const& uploadId,
         ::Core::Path const&  path,
         int                  slotIndex,
         ::std::string const& realmsGuid
     ) = 0;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void archiveAndUploadFileToRealmStorage(
-        ::std::string const& uploadId,
-        ::Core::Path const&  path,
-        int const            slotIndex,
-        ::std::string const& realmsGuid
-    ) = 0;
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual void uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int slotIndex);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int const slotIndex);
-#endif
     // NOLINTEND
 
 public:
@@ -209,13 +192,7 @@ public:
     // NOLINTBEGIN
     MCNAPI float $getUploadProgress() const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int slotIndex);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int const slotIndex);
-#endif
     // NOLINTEND
 
 public:

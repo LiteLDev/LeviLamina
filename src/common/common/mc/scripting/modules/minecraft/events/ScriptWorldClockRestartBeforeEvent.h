@@ -29,7 +29,7 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI ScriptWorldClockRestartBeforeEvent(
-        ::gsl::not_null<::WorldClock*> const  clock,
+        ::gsl::not_null<::WorldClock*>        clock,
         int                                   newTime,
         ::Scripting::WeakLifetimeScope const& scope
     );
@@ -65,7 +65,7 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void*
-    $constructor(::gsl::not_null<::WorldClock*> const clock, int newTime, ::Scripting::WeakLifetimeScope const& scope);
+    $constructor(::gsl::not_null<::WorldClock*> clock, int newTime, ::Scripting::WeakLifetimeScope const& scope);
 #endif
     // NOLINTEND
 };

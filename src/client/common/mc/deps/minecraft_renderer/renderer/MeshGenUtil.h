@@ -14,7 +14,6 @@ namespace mce::MeshGenUtil {
 // NOLINTBEGIN
 MCNAPI ::mce::VertexLayout findVertexLayout(::mce::MeshData const& data, bool splitStream);
 
-#if defined(LL_PLAT_C)
 MCNAPI void generateOldStyleRenderChunk(
     ::mce::MeshData const&     data,
     ::mce::VertexLayout const& format,
@@ -23,20 +22,7 @@ MCNAPI void generateOldStyleRenderChunk(
     uint                       indexSize,
     ::std::vector<uchar>&      dataOut
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void generateOldStyleRenderChunk(
-    ::mce::MeshData const&     data,
-    ::mce::VertexLayout const& format,
-    uint64 const               vertexCount,
-    uint64 const               indexSegmentSize,
-    uint const                 indexSize,
-    ::std::vector<uchar>&      dataOut
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void generateOldStyleTintedUIElement(
     ::mce::MeshData const&     data,
     ::mce::VertexLayout const& format,
@@ -45,20 +31,7 @@ MCNAPI void generateOldStyleTintedUIElement(
     uint                       indexSize,
     ::std::vector<uchar>&      dataOut
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void generateOldStyleTintedUIElement(
-    ::mce::MeshData const&     data,
-    ::mce::VertexLayout const& format,
-    uint64 const               vertexCount,
-    uint64 const               indexSegmentSize,
-    uint const                 indexSize,
-    ::std::vector<uchar>&      dataOut
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI void generateOldStyleUIElement(
     ::mce::MeshData const&     data,
     ::mce::VertexLayout const& format,
@@ -67,18 +40,6 @@ MCNAPI void generateOldStyleUIElement(
     uint                       indexSize,
     ::std::vector<uchar>&      dataOut
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void generateOldStyleUIElement(
-    ::mce::MeshData const&     data,
-    ::mce::VertexLayout const& format,
-    uint64 const               vertexCount,
-    uint64 const               indexSegmentSize,
-    uint const                 indexSize,
-    ::std::vector<uchar>&      dataOut
-);
-#endif
 
 #if defined(LL_PLAT_C)
 MCAPI void generateOldStyleVertexBufferData(
@@ -89,6 +50,7 @@ MCAPI void generateOldStyleVertexBufferData(
     ::std::optional<::gsl::span<::glm::mat4x4>> bones,
     ::std::optional<::gsl::span<::glm::mat4x4>> previousBones
 );
+#endif
 
 MCNAPI void normalizeVerticesToOrthogonalFrame(
     ::mce::MeshData&   meshData,
@@ -98,25 +60,15 @@ MCNAPI void normalizeVerticesToOrthogonalFrame(
     float              zOffset,
     bool               downscaleOnly
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void normalizeVerticesToOrthogonalFrame(
-    ::mce::MeshData&   meshData,
-    uint               startingVertexIndex,
-    ::glm::vec2 const& frameMin,
-    ::glm::vec2 const& frameMax,
-    float const        zOffset,
-    bool               downscaleOnly
-);
-
 MCNAPI void generateOldStyleVertexBufferData(
-    ::mce::MeshData const&                            data,
-    ::mce::VertexLayout const&                        layout,
-    ::std::vector<uchar>&                             dataOut,
-    uint&                                             indexSize,
-    ::std::optional<::gsl::span<::glm::mat4x4>> const bones,
-    ::std::optional<::gsl::span<::glm::mat4x4>> const previousBones
+    ::mce::MeshData const&                      data,
+    ::mce::VertexLayout const&                  layout,
+    ::std::vector<uchar>&                       dataOut,
+    uint&                                       indexSize,
+    ::std::optional<::gsl::span<::glm::mat4x4>> bones,
+    ::std::optional<::gsl::span<::glm::mat4x4>> previousBones
 );
 #endif
 // NOLINTEND

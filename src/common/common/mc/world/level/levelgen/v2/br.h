@@ -29,13 +29,7 @@ dynamicStructureMobs(::br::LevelChunkDataRegistry const& reg, ::BlockPos pos, ::
 MCNAPI ::std::optional<::WeightedRandomList<::br::worldgen::SpawnerData>>
 findMobsPiece(::br::LevelChunkDataRegistry const& reg, ::br::StructureKey key, ::SpawnCategory::Type category);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::vector<::std::string> getStructureTypes(::br::LevelChunkDataRegistry const& reg, ::Vec3 pos);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::vector<::std::string> getStructureTypes(::br::LevelChunkDataRegistry const& reg, ::Vec3 const pos);
-#endif
 
 MCNAPI void insertStructure(
     ::br::LevelChunkDataRegistry& reg,

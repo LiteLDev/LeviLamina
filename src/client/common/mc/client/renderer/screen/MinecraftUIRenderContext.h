@@ -195,7 +195,6 @@ public:
 
     virtual void flushText(float deltaTime, ::std::optional<float> obfuscateSwitchTime) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void drawImage(
         ::mce::ClientTexture const& texture,
         ::glm::vec2 const&          position,
@@ -204,18 +203,6 @@ public:
         ::glm::vec2 const&          uvSize,
         bool                        colorCorrected
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void drawImage(
-        ::mce::ClientTexture const& texture,
-        ::glm::vec2 const&          position,
-        ::glm::vec2 const&          size,
-        ::glm::vec2 const&          uv,
-        ::glm::vec2 const&          uvSize,
-        bool const                  colorCorrected
-    ) /*override*/;
-#endif
 
     virtual void drawNineslice(::mce::ClientTexture const& texture, ::NinesliceInfo const& info) /*override*/;
 
@@ -382,7 +369,6 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void $flushText(float deltaTime, ::std::optional<float> obfuscateSwitchTime);
 
-#if defined(LL_PLAT_C)
     MCNAPI void $drawImage(
         ::mce::ClientTexture const& texture,
         ::glm::vec2 const&          position,
@@ -391,18 +377,6 @@ public:
         ::glm::vec2 const&          uvSize,
         bool                        colorCorrected
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $drawImage(
-        ::mce::ClientTexture const& texture,
-        ::glm::vec2 const&          position,
-        ::glm::vec2 const&          size,
-        ::glm::vec2 const&          uv,
-        ::glm::vec2 const&          uvSize,
-        bool const                  colorCorrected
-    );
-#endif
 
     MCNAPI void $drawNineslice(::mce::ClientTexture const& texture, ::NinesliceInfo const& info);
 

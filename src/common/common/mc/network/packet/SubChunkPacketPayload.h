@@ -93,19 +93,10 @@ public:
 
         explicit SubChunkPacketData(::SubChunkPacketPayload::SubChunkPosOffset const&);
 
-#if !defined(LL_PLAT_A)
         SubChunkPacketData(
             ::SubChunkPacketPayload::SubChunkPosOffset const&,
             ::SubChunkPacketPayload::SubChunkRequestResult
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        SubChunkPacketData(
-            ::SubChunkPacketPayload::SubChunkPosOffset const&,
-            ::SubChunkPacketPayload::SubChunkRequestResult const
-        );
-#endif
         // NOLINTEND
 
     public:

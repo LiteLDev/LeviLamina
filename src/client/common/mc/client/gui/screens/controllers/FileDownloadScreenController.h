@@ -72,7 +72,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI FileDownloadScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::string const&                     realmID,
@@ -82,19 +81,6 @@ public:
         ::std::string const&                     realmVersionName,
         ::std::function<void(bool)>              callback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI FileDownloadScreenController(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::std::string const&                     realmID,
-        int const                                slotIndex,
-        ::std::string const&                     realmName,
-        ::std::string const&                     realmVersion,
-        ::std::string const&                     realmVersionName,
-        ::std::function<void(bool)>              callback
-    );
-#endif
 
     MCNAPI void _startDownload();
     // NOLINTEND
@@ -108,7 +94,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::std::string const&                     realmID,
@@ -118,19 +103,6 @@ public:
         ::std::string const&                     realmVersionName,
         ::std::function<void(bool)>              callback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MainMenuScreenModel> model,
-        ::std::string const&                     realmID,
-        int const                                slotIndex,
-        ::std::string const&                     realmName,
-        ::std::string const&                     realmVersion,
-        ::std::string const&                     realmVersionName,
-        ::std::function<void(bool)>              callback
-    );
-#endif
     // NOLINTEND
 
 public:

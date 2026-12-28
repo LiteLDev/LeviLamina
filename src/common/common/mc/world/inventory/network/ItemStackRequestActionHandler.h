@@ -198,29 +198,20 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void _cacheLegacySlotIdAssignment(
         ::ContainerEnumName               containerName,
-        uchar const                       slot,
+        uchar                             slot,
         ::ItemStackLegacyRequestId const& legacyClientRequestId,
         ::ItemStackNetId const&           serverNetId
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI void _cacheSlotIdAssigment(
         ::ContainerRuntimeId const& containerRuntimeId,
         uchar                       requestSlot,
         uchar                       slot,
         ::ItemStackNetId const&     serverNetId
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _cacheSlotIdAssigment(
-        ::ContainerRuntimeId const& containerRuntimeId,
-        uchar const                 requestSlot,
-        uchar const                 slot,
-        ::ItemStackNetId const&     serverNetId
-    );
-
     MCNAPI ::ItemStackNetResult _getItemStackNetResult(::ContainerValidationResult const& result);
 #endif
 
@@ -238,23 +229,14 @@ public:
         ::ItemStackRequestActionHandler::RemoveType removeType
     );
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::ItemStackNetResult _handleTransfer(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackNetResult _handleTransfer(
         ::ItemStackRequestActionTransferBase const& requestAction,
         bool                                        isSrcHintSlot,
         bool                                        isDstHintSlot,
         bool                                        isSwap
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::ItemStackNetResult _handleTransfer(
-        ::ItemStackRequestActionTransferBase const& requestAction,
-        bool const                                  isSrcHintSlot,
-        bool const                                  isDstHintSlot,
-        bool const                                  isSwap
-    );
-
     MCNAPI void _initScreen(::ItemStackNetManagerScreen& screen);
 #endif
 
@@ -296,7 +278,7 @@ public:
     MCNAPI void clearCursorDragDeferredSlots();
 
     MCNAPI ::std::tuple<::ItemStackNetResult, ::std::vector<::ItemStackResponseContainerInfo>>
-    endRequest(::ItemStackNetResult const currentResult);
+    endRequest(::ItemStackNetResult currentResult);
 
     MCNAPI void endRequestBatch();
 #endif
@@ -329,15 +311,8 @@ public:
     MCNAPI void sendCursorDragDeferredReleases();
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::std::vector<::ItemInstance>
     tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::vector<::ItemInstance>
-    tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
-#endif
     // NOLINTEND
 
 public:

@@ -45,20 +45,17 @@ public:
     MCNAPI BottleItem(::std::string const& name, int id);
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI void _createBottledItem(::Actor& entity, ::ItemStack& instance, ::std::string_view itemToCreate) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _createBottledItem(::Actor& entity, ::ItemStack& instance, ::std::string_view itemToCreate) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _createBottledItem(::Actor& entity, ::ItemStack& instance, ::std::string_view const itemToCreate) const;
-
     MCNAPI void _fillBottleViaDispenser(
-        ::BlockSource&           region,
-        ::std::string_view const bottledItem,
-        ::Container&             container,
-        int                      slot,
-        ::Vec3 const&            pos,
-        uchar                    face
+        ::BlockSource&     region,
+        ::std::string_view bottledItem,
+        ::Container&       container,
+        int                slot,
+        ::Vec3 const&      pos,
+        uchar              face
     ) const;
 #endif
     // NOLINTEND

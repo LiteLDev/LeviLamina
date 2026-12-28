@@ -35,7 +35,7 @@ MCNAPI bool handleAddInviteLink(
     ::nonstd::expected<::Realms::InviteLink, ::Realms::Service::GenericRealmsError> result,
     bool&                                                                           refetchOnOpen,
     bool&                                                                           isPosting,
-    ::std::function<void()> const                                                   errorModalCallback
+    ::std::function<void()>                                                         errorModalCallback
 );
 #endif
 // NOLINTEND

@@ -82,15 +82,8 @@ MCNAPI ::LegacyTelemetryEventPacket packetForPOICauldronUsed(
     ::MinecraftEventing::POIBlockInteractionType interactionType
 );
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::LegacyTelemetryEventPacket
 packetForPiglinBarter(::Player const& player, short itemId, bool wasTargetingBarteringPlayer);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::LegacyTelemetryEventPacket
-packetForPiglinBarter(::Player const& player, short const itemId, bool const wasTargetingBarteringPlayer);
-#endif
 
 MCNAPI ::LegacyTelemetryEventPacket packetForPlayerDied(
     ::Player const&                         player,

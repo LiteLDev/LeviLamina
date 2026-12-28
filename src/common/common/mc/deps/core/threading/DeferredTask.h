@@ -27,7 +27,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI DeferredTask(::std::function<void()> const& callback, bool const canSkipExecution);
+    MCNAPI DeferredTask(::std::function<void()> const& callback, bool canSkipExecution);
 
     MCNAPI ~DeferredTask();
 
@@ -66,7 +66,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::function<void()> const& callback, bool const canSkipExecution);
+    MCNAPI void* $constructor(::std::function<void()> const& callback, bool canSkipExecution);
 #endif
     // NOLINTEND
 

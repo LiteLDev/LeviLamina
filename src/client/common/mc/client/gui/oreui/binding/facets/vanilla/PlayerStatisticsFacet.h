@@ -104,13 +104,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI explicit PlayerStatisticsFacet(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit PlayerStatisticsFacet(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager);
-#endif
 
     MCNAPI ::std::vector<::OreUI::PlayerStatisticsFacet::Statistic> const& getData();
 
@@ -134,13 +128,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager);
-#endif
     // NOLINTEND
 
 public:

@@ -456,10 +456,8 @@ MCNAPI ::std::istream& operator>>(::std::istream& sin, ::Json::Value& root);
 // NOLINTEND
 
 } // namespace Json
-#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::Json::Value>();
 // clang-format on
-#endif

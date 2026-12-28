@@ -123,21 +123,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI Block(ushort data, ::gsl::not_null<::BlockType*> oldBlock);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI Block(ushort const data, ::gsl::not_null<::BlockType*> oldBlock);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI Block(ushort data, ::gsl::not_null<::BlockType*> oldBlock, ::CompoundTag serId, uint const& runId);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI Block(ushort const data, ::gsl::not_null<::BlockType*> oldBlock, ::CompoundTag serId, uint const& runId);
-
     MCNAPI ::BlockOcclusionType _getBlockOcclusionType() const;
 #endif
 
@@ -198,13 +188,7 @@ public:
     MCNAPI bool attack(::Player* player, ::BlockPos const& pos) const;
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool breaksFallingBlocks(::BaseGameVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool breaksFallingBlocks(::BaseGameVersion const version) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool breaksFallingBlocks(::BaseGameVersion version) const;
 
     MCNAPI ::std::string buildDescriptionId() const;
 
@@ -400,7 +384,7 @@ public:
 
     MCNAPI ::MobSpawnerData const* getMobToSpawn(::SpawnConditions const& conditions, ::BlockSource& region) const;
 
-    MCNAPI ::VoxelShapes::VoxelShape const* getOcclusionFaceShape(uchar const face) const;
+    MCNAPI ::VoxelShapes::VoxelShape const* getOcclusionFaceShape(uchar face) const;
 
     MCNAPI ::VoxelShapes::VoxelShape const* getOcclusionShape() const;
 
@@ -448,7 +432,7 @@ public:
 
     MCNAPI bool hasComparatorSignal() const;
 
-    MCNAPI bool hasProperty(::BlockProperty type) const;
+    MCAPI bool hasProperty(::BlockProperty type) const;
 
     MCNAPI bool const hasRuntimeId() const;
 #endif
@@ -757,23 +741,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(ushort data, ::gsl::not_null<::BlockType*> oldBlock);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(ushort const data, ::gsl::not_null<::BlockType*> oldBlock);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void*
     $constructor(ushort data, ::gsl::not_null<::BlockType*> oldBlock, ::CompoundTag serId, uint const& runId);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void*
-    $constructor(ushort const data, ::gsl::not_null<::BlockType*> oldBlock, ::CompoundTag serId, uint const& runId);
-#endif
     // NOLINTEND
 
 public:

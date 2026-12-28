@@ -66,7 +66,6 @@ public:
         uint64                  currentTick
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::QueueRequestResult _queueRequestOrExecuteAction(
         ::DelayRequest  request,
         ::LevelStorage& levelStorage,
@@ -74,17 +73,8 @@ public:
         uint64          currentTick,
         bool            allowDuplicates
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::QueueRequestResult _queueRequestOrExecuteAction(
-        ::DelayRequest  request,
-        ::LevelStorage& levelStorage,
-        ::Dimension&    dimension,
-        uint64 const    currentTick,
-        bool            allowDuplicates
-    );
-
     MCNAPI void
     _saveRequest(::DelayRequest& request, ::std::string const& dimensionPrefix, ::LevelStorage& levelStorage);
 #endif
@@ -103,13 +93,7 @@ public:
         bool           allowDuplicates
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI void tick(::ServerLevel& level, ::Dimension& dimension, uint64 currentTick);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void tick(::ServerLevel& level, ::Dimension& dimension, uint64 const currentTick);
-#endif
     // NOLINTEND
 
 public:

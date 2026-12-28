@@ -71,13 +71,7 @@ public:
         ::IEducationOptions const*                                      educationOptions
     ) = 0;
 
-#if defined(LL_PLAT_C)
     virtual void configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void configureDocumentation(::GameModuleDocumentation&, ::ItemRegistryRef const) = 0;
-#endif
 
     virtual void tick(::IClientInstance const& client) = 0;
 
@@ -95,23 +89,12 @@ public:
 
     virtual ::std::unique_ptr<::ClientInputMappingFactory> createInputMappingFactory(::IClientInstance& client) = 0;
 
-#if defined(LL_PLAT_C)
     virtual ::std::shared_ptr<void> registerVanillaGoalsForUpgrader(
         ::Experiments const&              experiments,
         ::BaseGameVersion const&          baseGameVersion,
         ::ItemRegistryRef                 itemRegistryRef,
         ::ActorMigratedDefinitionFactory& migratedFactory
     ) const = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::std::shared_ptr<void> registerVanillaGoalsForUpgrader(
-        ::Experiments const&              experiments,
-        ::BaseGameVersion const&          baseGameVersion,
-        ::ItemRegistryRef const           itemRegistryRef,
-        ::ActorMigratedDefinitionFactory& migratedFactory
-    ) const = 0;
-#endif
 
     virtual ::ServerboundDiagnosticsPacket createServerboundDiagnosticsPacket() = 0;
 

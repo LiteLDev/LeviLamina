@@ -109,7 +109,6 @@ public:
             ::rapidjson::CrtAllocator> const& document
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::pair<
         ::SemVersion,
         ::rapidjson::GenericDocument<
@@ -117,17 +116,8 @@ public:
             ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
             ::rapidjson::CrtAllocator>>
     parseDocument(::std::string_view json, bool allowMissingVersionAsZero, bool logRapidjsonErrors);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::pair<
-        ::SemVersion,
-        ::rapidjson::GenericDocument<
-            ::rapidjson::UTF8<char>,
-            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
-            ::rapidjson::CrtAllocator>>
-    parseDocument(::std::string_view const json, bool const allowMissingVersionAsZero, bool const logRapidjsonErrors);
-
     MCNAPI static ::rapidjson::GenericStringBuffer<::rapidjson::UTF8<char>, ::rapidjson::CrtAllocator> stringify(
         ::rapidjson::GenericValue<
             ::rapidjson::UTF8<char>,

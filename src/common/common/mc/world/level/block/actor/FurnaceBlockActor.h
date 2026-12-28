@@ -184,7 +184,7 @@ public:
 
     MCNAPI void setStoredXP(int value);
 
-    MCNAPI void storeXPRewardForRemovingWithHopper(::ItemStackBase const& item, int const numItemsSmelted);
+    MCNAPI void storeXPRewardForRemovingWithHopper(::ItemStackBase const& item, int numItemsSmelted);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) int withdrawStoredXPReward();
@@ -207,13 +207,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static float getItemBurnDuration(::Item const& item, float burnInterval);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static int getXPRewardFromSmeltingItems(::ItemStackBase const& item, int numItemsSmelted);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static int getXPRewardFromSmeltingItems(::ItemStackBase const& item, int const numItemsSmelted);
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static bool isItemAllowedInFuelSlot(int slot, ::ItemStackBase const& item, int amount);
     // NOLINTEND

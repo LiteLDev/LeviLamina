@@ -32,49 +32,21 @@ public:
     // NOLINTBEGIN
     MCNAPI Potion(::Potion const&);
 
-#if !defined(LL_PLAT_A)
     MCNAPI Potion(::std::string_view nameId, ::std::string_view prefix);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI Potion(::std::string_view const nameId, ::std::string_view const prefix);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI Potion(
         ::std::string_view         nameId,
         ::std::string_view         descriptionID,
         ::MobEffectInstance const& mobEffect,
         ::PotionVariant            var
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI Potion(
-        ::std::string_view const   nameId,
-        ::std::string_view const   descriptionID,
-        ::MobEffectInstance const& mobEffect,
-        ::PotionVariant            var
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI Potion(
         ::std::string_view                 nameId,
         ::std::vector<::std::string>       descriptionIDs,
         ::std::vector<::MobEffectInstance> mobEffects,
         ::PotionVariant                    var
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI Potion(
-        ::std::string_view const           nameId,
-        ::std::vector<::std::string>       descriptionIDs,
-        ::std::vector<::MobEffectInstance> mobEffects,
-        ::PotionVariant                    var
-    );
-#endif
 
     MCNAPI ~Potion();
 
@@ -114,13 +86,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     explicit Potion(::std::string_view);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit Potion(::std::string_view const);
-#endif
 
     ::Potion& operator=(::Potion const&) = default;
     // NOLINTEND
@@ -134,13 +100,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static void addPotion(::std::shared_ptr<::Potion const> potion);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void addPotion(::std::shared_ptr<::Potion const> const potion);
-#endif
 
     MCNAPI static void appendMobEffectText(
         ::Bedrock::Safety::RedactableString& inOutHovertext,
@@ -161,31 +121,16 @@ public:
 
     MCNAPI static ::std::string getBasePotion(::PotionType type);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::string getPotencyDescription(
         ::PotionType               potionType,
         float                      timeMod,
         ::std::string_view         descID,
         ::MobEffectInstance const& effect
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::string getPotencyDescription(
-        ::PotionType               potionType,
-        float                      timeMod,
-        ::std::string_view const   descID,
-        ::MobEffectInstance const& effect
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::shared_ptr<::Potion const> getPotion(::std::string_view potionNameId);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::shared_ptr<::Potion const> getPotion(::std::string_view const potionNameId);
-
     MCNAPI static ::std::shared_ptr<::Potion const> getPotion(int potionId);
 
     MCNAPI static int getPotionCount();
@@ -233,49 +178,21 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Potion const&);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string_view nameId, ::std::string_view prefix);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string_view const nameId, ::std::string_view const prefix);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::string_view         nameId,
         ::std::string_view         descriptionID,
         ::MobEffectInstance const& mobEffect,
         ::PotionVariant            var
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string_view const   nameId,
-        ::std::string_view const   descriptionID,
-        ::MobEffectInstance const& mobEffect,
-        ::PotionVariant            var
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::string_view                 nameId,
         ::std::vector<::std::string>       descriptionIDs,
         ::std::vector<::MobEffectInstance> mobEffects,
         ::PotionVariant                    var
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string_view const           nameId,
-        ::std::vector<::std::string>       descriptionIDs,
-        ::std::vector<::MobEffectInstance> mobEffects,
-        ::PotionVariant                    var
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -34,7 +34,6 @@ namespace CopperBlockUtil {
 // NOLINTBEGIN
 MCNAPI bool tryDecrementAge(::BlockSource& region, ::BlockPos const& pos, ::CopperBehavior const& behavior);
 
-#if !defined(LL_PLAT_A)
 MCNAPI bool tryIncrementAge(
     ::BlockSource&          region,
     ::BlockPos const&       pos,
@@ -42,21 +41,9 @@ MCNAPI bool tryIncrementAge(
     float                   oxidizeChance,
     ::CopperBehavior const& behavior
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool tryIncrementAge(
-    ::BlockSource&          region,
-    ::BlockPos const&       pos,
-    float const             dailyChance,
-    float const             oxidizeChance,
-    ::CopperBehavior const& behavior
-);
-#endif
 
 MCNAPI bool tryLightningHitBlock(::BlockSource& region, ::BlockPos const& pos, ::CopperBehavior const& behavior);
 
-#if !defined(LL_PLAT_A)
 MCNAPI bool tryUseBlock(
     ::Player&               player,
     ::BlockPos const&       pos,
@@ -64,17 +51,6 @@ MCNAPI bool tryUseBlock(
     ::HandSlot              handSlot,
     ::CopperBehavior const& behavior
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool tryUseBlock(
-    ::Player&               player,
-    ::BlockPos const&       pos,
-    bool const              consumeTool,
-    ::HandSlot const        handSlot,
-    ::CopperBehavior const& behavior
-);
-#endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI void emitScrapeParticlesAroundPosition(::BlockSource& region, ::Vec3 const& pos);

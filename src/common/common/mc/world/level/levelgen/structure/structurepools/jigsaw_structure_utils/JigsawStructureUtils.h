@@ -28,25 +28,14 @@ namespace JigsawStructureUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-MCAPI bool canAttach(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+bool canAttach(
     ::JigsawStructureUtils::JigsawBlockMetadataCacheHandle cacheHandle,
     ::JigsawStructureUtils::JigsawBlockMetadataCacheHandle rhsCacheHandle,
     ::Rotation                                             rotation,
     ::Rotation                                             rhsRotation,
     bool                                                   ignoreNameCheck
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool canAttach(
-    ::JigsawStructureUtils::JigsawBlockMetadataCacheHandle cacheHandle,
-    ::JigsawStructureUtils::JigsawBlockMetadataCacheHandle rhsCacheHandle,
-    ::Rotation                                             rotation,
-    ::Rotation                                             rhsRotation,
-    bool const                                             ignoreNameCheck
-);
-#endif
 
 LL_PLATVAL_CA(MCAPI, MCNAPI) uchar getFrontFacing(::JigsawStructureUtils::JigsawBlockMetadataCacheHandle cacheHandle, ::Rotation rotation);
 
@@ -63,7 +52,7 @@ MCNAPI ::BlockPos getPosition(
 
 MCNAPI ::BlockPos getSize(::BlockPos const& size, ::Rotation rotation);
 
-MCNAPI bool ignoresJigsawBlockNameCheck(::StructurePoolElementType const elementType);
+MCNAPI bool ignoresJigsawBlockNameCheck(::StructurePoolElementType elementType);
 #endif
 // NOLINTEND
 

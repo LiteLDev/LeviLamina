@@ -18,26 +18,15 @@ public:
     MCAPI Keymapping(::Keymapping const&);
 
 #if defined(LL_PLAT_A)
-    MCNAPI Keymapping(::std::string_view const action, ::std::vector<int> const& defaultKeys);
+    MCNAPI Keymapping(::std::string_view action, ::std::vector<int> const& defaultKeys);
 #endif
 
-#if defined(LL_PLAT_C)
     MCAPI Keymapping(::std::string_view action, ::std::vector<int> const& defaultKeys, bool allowRemap, bool sharedKey);
-#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) Keymapping(::std::string_view action, int defaultKey);
 
 #if defined(LL_PLAT_A)
-    MCAPI
-    Keymapping(::std::string_view const action, ::std::vector<int> const& defaultKeys, bool allowRemap, bool sharedKey);
-#endif
-
-#if defined(LL_PLAT_C)
-    MCAPI Keymapping(::std::string_view action, int defaultKey);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI Keymapping(::std::string_view const action, int defaultKey);
-
-    MCNAPI Keymapping(::std::string_view const action, int defaultKey, bool allowRemap, bool sharedKey);
+    MCNAPI Keymapping(::std::string_view action, int defaultKey, bool allowRemap, bool sharedKey);
 #endif
 
     MCAPI ~Keymapping();
@@ -87,31 +76,16 @@ public:
     MCAPI void* $constructor(::Keymapping const&);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string_view const action, ::std::vector<int> const& defaultKeys);
+    MCNAPI void* $constructor(::std::string_view action, ::std::vector<int> const& defaultKeys);
 #endif
 
-#if defined(LL_PLAT_C)
     MCAPI void*
     $constructor(::std::string_view action, ::std::vector<int> const& defaultKeys, bool allowRemap, bool sharedKey);
-#endif
+
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::std::string_view action, int defaultKey);
 
 #if defined(LL_PLAT_A)
-    MCAPI void* $constructor(
-        ::std::string_view const  action,
-        ::std::vector<int> const& defaultKeys,
-        bool                      allowRemap,
-        bool                      sharedKey
-    );
-#endif
-
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(::std::string_view action, int defaultKey);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string_view const action, int defaultKey);
-
-    MCNAPI void* $constructor(::std::string_view const action, int defaultKey, bool allowRemap, bool sharedKey);
+    MCNAPI void* $constructor(::std::string_view action, int defaultKey, bool allowRemap, bool sharedKey);
 #endif
     // NOLINTEND
 

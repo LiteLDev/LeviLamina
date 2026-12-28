@@ -52,20 +52,18 @@ MCNAPI ::std::string toJsonString(::cereal::DynamicValue const& value);
 
 MCNAPI ::Json::Value toJsonValue(::cereal::DynamicValue const& value);
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
 MCNAPI ::std::optional<::std::string> toJsonString(::std::optional<::cereal::DynamicValue> value);
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::optional<::std::string> toJsonString(::std::optional<::cereal::DynamicValue> const value);
-
 MCNAPI bool derivesFromComponentStorage(::entt::meta_type const& type);
 
 MCNAPI ::std::string const* documentation(::entt::meta_type const& type, uint member);
 
 MCNAPI ::std::string_view getName(::entt::meta_type const& type);
 
-MCNAPI uint enttHash(::std::string_view const str);
+MCNAPI uint enttHash(::std::string_view str);
 #endif
 // NOLINTEND
 

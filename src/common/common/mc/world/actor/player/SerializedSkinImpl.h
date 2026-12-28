@@ -59,7 +59,6 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit SerializedSkinImpl(::SubClientConnectionRequest const& request);
 
-#if !defined(LL_PLAT_A)
     MCNAPI SerializedSkinImpl(
         ::std::string const&      name,
         ::std::string const&      resourcePatch,
@@ -80,30 +79,8 @@ public:
         bool                      isPrimaryUser,
         bool                      overridesPlayerAppearance
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI SerializedSkinImpl(
-        ::std::string const&      name,
-        ::std::string const&      resourcePatch,
-        ::mce::Image const&       skinImage,
-        ushort const&             skinImageWidth,
-        ushort const&             skinImageHeight,
-        ::mce::Image const&       capeImage,
-        ushort const&             capeImageWidth,
-        ushort const&             capeImageHeight,
-        ::Json::Value&&           geometryData,
-        ::MinEngineVersion const& geometryDataMinEngineVersion,
-        ::std::string const&      animationData,
-        ::std::string const&      capeId,
-        bool                      isTrustedSkin,
-        bool                      isPremium,
-        bool                      isPersona,
-        bool                      isPersonaCapeOnClassicSkin,
-        bool const                isPrimaryUser,
-        bool                      overridesPlayerAppearance
-    );
-
     MCNAPI bool isValid() const;
 #endif
 
@@ -156,7 +133,6 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::SubClientConnectionRequest const& request);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::string const&      name,
         ::std::string const&      resourcePatch,
@@ -177,29 +153,5 @@ public:
         bool                      isPrimaryUser,
         bool                      overridesPlayerAppearance
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string const&      name,
-        ::std::string const&      resourcePatch,
-        ::mce::Image const&       skinImage,
-        ushort const&             skinImageWidth,
-        ushort const&             skinImageHeight,
-        ::mce::Image const&       capeImage,
-        ushort const&             capeImageWidth,
-        ushort const&             capeImageHeight,
-        ::Json::Value&&           geometryData,
-        ::MinEngineVersion const& geometryDataMinEngineVersion,
-        ::std::string const&      animationData,
-        ::std::string const&      capeId,
-        bool                      isTrustedSkin,
-        bool                      isPremium,
-        bool                      isPersona,
-        bool                      isPersonaCapeOnClassicSkin,
-        bool const                isPrimaryUser,
-        bool                      overridesPlayerAppearance
-    );
-#endif
     // NOLINTEND
 };

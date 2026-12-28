@@ -110,13 +110,7 @@ public:
 
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool belowAngryThreshold(::ActorUniqueID id) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool belowAngryThreshold(::ActorUniqueID const id) const;
-#endif
 
     MCNAPI bool canBeNuisance(::Actor* owner, ::Actor* target) const;
 

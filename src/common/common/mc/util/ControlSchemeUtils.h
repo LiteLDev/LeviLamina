@@ -69,27 +69,18 @@ MCNAPI ::ControlScheme::Scheme resolveControlSchemeOnCameraSetCommand(
 
 MCNAPI void setBaseGameVersion(::BaseGameVersion const& version);
 
-#if !defined(LL_PLAT_A)
 MCNAPI bool setControlScheme(
     ::Player&                                           player,
     ::ControlScheme::Scheme                             mControlScheme,
     ::ServerCameraAllowedControlSchemesComponent const* allowedSchemesComponent,
     ::std::string const&                                preset
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI bool setControlScheme(
-    ::Player&                                           player,
-    ::ControlScheme::Scheme const                       mControlScheme,
-    ::ServerCameraAllowedControlSchemesComponent const* allowedSchemesComponent,
-    ::std::string const&                                preset
-);
-
 MCNAPI bool isUnlockedRelativeStrafe(::gsl::not_null<::ControlSchemeComponent*> component);
 
 MCNAPI void sendControlSchemeToClient(
-    ::ControlScheme::Scheme const          scheme,
+    ::ControlScheme::Scheme                scheme,
     ::PacketSender&                        sender,
     ::UserEntityIdentifierComponent const* userIdentifier
 );

@@ -113,33 +113,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI BlockMaterialInstancesDescription(
-        ::std::string const& textureName,
-        ::BlockRenderLayer   renderLayer,
-        float                ambientOcclusion,
-        bool                 faceDimming,
-        ::TintMethod         tintMethod,
-        bool                 randomizeUVRotation,
-        bool                 supportsTextureVariations,
-        bool                 alphaMaskedTint,
-        bool                 dithering
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI BlockMaterialInstancesDescription(
-        ::std::string const&     textureName,
-        ::BlockRenderLayer const renderLayer,
-        float                    ambientOcclusion,
-        bool                     faceDimming,
-        ::TintMethod             tintMethod,
-        bool                     randomizeUVRotation,
-        bool                     supportsTextureVariations,
-        bool                     alphaMaskedTint,
-        bool                     dithering
-    );
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) BlockMaterialInstancesDescription(::std::string const& textureName, ::BlockRenderLayer renderLayer, float ambientOcclusion, bool faceDimming, ::TintMethod tintMethod, bool randomizeUVRotation, bool supportsTextureVariations, bool alphaMaskedTint, bool dithering);
 
     MCNAPI explicit BlockMaterialInstancesDescription(
         ::std::vector<::BlockMaterialInstancesDescription::BlockMaterialData> const& materialDatas
@@ -188,8 +162,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI void* $constructor(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void* $constructor(
         ::std::string const& textureName,
         ::BlockRenderLayer   renderLayer,
         float                ambientOcclusion,
@@ -200,21 +174,6 @@ public:
         bool                 alphaMaskedTint,
         bool                 dithering
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string const&     textureName,
-        ::BlockRenderLayer const renderLayer,
-        float                    ambientOcclusion,
-        bool                     faceDimming,
-        ::TintMethod             tintMethod,
-        bool                     randomizeUVRotation,
-        bool                     supportsTextureVariations,
-        bool                     alphaMaskedTint,
-        bool                     dithering
-    );
-#endif
 
     MCNAPI void*
     $constructor(::std::vector<::BlockMaterialInstancesDescription::BlockMaterialData> const& materialDatas);

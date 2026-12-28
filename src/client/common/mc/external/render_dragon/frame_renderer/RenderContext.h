@@ -31,7 +31,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::dragon::framerenderer::CommandContext> getContextForWork(
         ::Core::CpuRingBufferAllocator<uchar, 2, 0, ::Core::CheckedRingBuffer<2, 0>>& allocator,
         ushort                                                                        viewId,
@@ -40,18 +39,6 @@ public:
         ::dragon::ResolvedMissingTextures const&                                      missingTextures,
         ::std::optional<uint>                                                         bindingSignature
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::dragon::framerenderer::CommandContext> getContextForWork(
-        ::Core::CpuRingBufferAllocator<uchar, 2, 0, ::Core::CheckedRingBuffer<2, 0>>& allocator,
-        ushort const                                                                  viewId,
-        ::dragon::framerenderer::BgfxEncoderPool&                                     encodersPool,
-        ::dragon::platform::ResourcesManager&                                         resourcesManager,
-        ::dragon::ResolvedMissingTextures const&                                      missingTextures,
-        ::std::optional<uint>                                                         bindingSignature
-    );
-#endif
     // NOLINTEND
 
 public:

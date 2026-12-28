@@ -22,13 +22,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     explicit NetworkSession(::TransportLayer);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit NetworkSession(::TransportLayer const);
-#endif
     // NOLINTEND
 
 public:

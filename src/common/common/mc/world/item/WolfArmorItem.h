@@ -39,23 +39,12 @@ public:
 
     virtual int getAnimationFrameFor(::Mob*, bool, ::ItemStack const* item, bool) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               item,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool                                 showCategory
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void appendFormattedHovertext(
-        ::ItemStackBase const&               item,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const                           showCategory
-    ) const /*override*/;
-#endif
 
     virtual ::std::string buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const /*override*/;
 
@@ -101,23 +90,12 @@ public:
 
     MCNAPI int $getAnimationFrameFor(::Mob*, bool, ::ItemStack const* item, bool) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               item,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool                                 showCategory
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $appendFormattedHovertext(
-        ::ItemStackBase const&               item,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const                           showCategory
-    ) const;
-#endif
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const;
 

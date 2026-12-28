@@ -120,7 +120,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::ContainerScreenContext _containerScreenContext(::BlockPos const& blockPos);
 
-    MCNAPI ::ContainerScreenContext _containerScreenContext(::ActorUniqueID const actorId);
+    MCNAPI ::ContainerScreenContext _containerScreenContext(::ActorUniqueID actorId);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::ContainerModel> _getContainer(

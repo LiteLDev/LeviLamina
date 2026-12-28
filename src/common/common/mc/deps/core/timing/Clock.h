@@ -36,7 +36,7 @@ public:
 
     MCNAPI void resume();
 
-    MCNAPI void update(float const deltaTime, float const currentTime);
+    MCNAPI void update(float deltaTime, float currentTime);
 #endif
     // NOLINTEND
 

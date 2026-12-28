@@ -83,12 +83,6 @@ public:
 
     virtual ::Json::Value const& getGlobalVariables() const = 0;
 
-#if defined(LL_PLAT_C)
     virtual void translateLegacyItemIdsInRepository(::ItemRegistryRef itemRegistry) = 0;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void translateLegacyItemIdsInRepository(::ItemRegistryRef const itemRegistry) = 0;
-#endif
     // NOLINTEND
 };

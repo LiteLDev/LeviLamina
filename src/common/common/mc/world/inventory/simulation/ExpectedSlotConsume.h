@@ -23,9 +23,9 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ExpectedSlotConsume(
         ::FullContainerName const& openContainerNetId,
-        uchar const                slot,
+        uchar                      slot,
         ::ItemStack const&         item,
-        uchar const                amountOverride
+        uchar                      amountOverride
     );
 #endif
     // NOLINTEND
@@ -56,9 +56,9 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::FullContainerName const& openContainerNetId,
-        uchar const                slot,
+        uchar                      slot,
         ::ItemStack const&         item,
-        uchar const                amountOverride
+        uchar                      amountOverride
     );
 #endif
     // NOLINTEND

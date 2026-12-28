@@ -6,7 +6,7 @@ namespace CommandSelectorUtil {
 
 // functions
 // NOLINTBEGIN
-MCNAPI bool isValidSelector(::std::string_view const selector, bool isCodeBuilderEnabled);
+MCNAPI bool isValidSelector(::std::string_view selector, bool isCodeBuilderEnabled);
 // NOLINTEND
 
 } // namespace CommandSelectorUtil

@@ -11,7 +11,7 @@ namespace TntRendererUtility {
 
 // functions
 // NOLINTBEGIN
-MCNAPI ::TntRendererUtility::RenderingInfo getRenderingInfo(int const fuse, float const frameAlpha);
+MCNAPI ::TntRendererUtility::RenderingInfo getRenderingInfo(int fuse, float frameAlpha);
 // NOLINTEND
 
 } // namespace TntRendererUtility

@@ -126,7 +126,7 @@ public:
     MCNAPI void populatePickPics(::std::vector<::PageContent> const& pages);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setExitPage(int const page);
+    MCNAPI void setExitPage(int page);
 #endif
 
     MCNAPI void startBookExport();

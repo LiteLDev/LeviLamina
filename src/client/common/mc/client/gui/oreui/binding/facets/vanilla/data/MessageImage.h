@@ -36,21 +36,11 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI MessageImage(
         ::ImageData const&                                         image,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI MessageImage(
-        ::ImageData const&                                         image,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const
-    );
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI MessageImage(::OreUI::MessageImage const&);
@@ -80,21 +70,11 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::ImageData const&                                         image,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::ImageData const&                                         image,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
-        ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const
-    );
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::OreUI::MessageImage const&);

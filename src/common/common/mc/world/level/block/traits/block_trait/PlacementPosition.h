@@ -150,13 +150,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     PlacementPosition(bool, bool);
-#endif
-
-#if defined(LL_PLAT_A)
-    PlacementPosition(bool const, bool const);
-#endif
 
     explicit PlacementPosition(::BlockTrait::PlacementPosition::EnabledStates const&);
     // NOLINTEND

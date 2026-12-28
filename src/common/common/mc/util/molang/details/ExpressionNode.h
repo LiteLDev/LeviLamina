@@ -67,21 +67,9 @@ public:
 
     MCNAPI bool _processTernaryAndConditionalExpressions();
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool _validate(::MolangVersion version, bool inLoop, int inAssignmentLHSDepth) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool _validate(::MolangVersion const version, bool inLoop, int inAssignmentLHSDepth) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI bool _validateChildrenAreNumerical(::MolangVersion version) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool _validateChildrenAreNumerical(::MolangVersion const version) const;
-#endif
 
     MCNAPI bool areAllChildrenEqual() const;
 
@@ -146,7 +134,7 @@ public:
     MCNAPI void validateArrayVariables() const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool _optimize(::MolangVersion const version, ::RenderParams& outRenderParams, int recursionDepth);
+    MCNAPI bool _optimize(::MolangVersion version, ::RenderParams& outRenderParams, int recursionDepth);
 #endif
     // NOLINTEND
 

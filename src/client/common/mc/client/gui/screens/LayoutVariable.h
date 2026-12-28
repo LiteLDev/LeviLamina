@@ -101,13 +101,7 @@ public:
 
     MCNAPI bool isSatisfiable() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void overrideRenderableLayoutRule(::UIControl& control, ::LayoutVariableType type);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void overrideRenderableLayoutRule(::UIControl& control, ::LayoutVariableType const type);
-#endif
 
     MCNAPI void removeDeadDependencies();
 
@@ -117,13 +111,7 @@ public:
 
     MCNAPI void setOverrideValue(float inValue);
 
-#if defined(LL_PLAT_C)
     MCNAPI void setRelativeLayoutRule(::UIControl& control, ::UIControl& relativeTo, ::LayoutVariableType type);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setRelativeLayoutRule(::UIControl& control, ::UIControl& relativeTo, ::LayoutVariableType const type);
-#endif
 
     MCNAPI ::std::string toString(::LayoutVariableStringType type) const;
     // NOLINTEND

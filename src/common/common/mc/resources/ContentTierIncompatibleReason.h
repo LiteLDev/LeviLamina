@@ -22,7 +22,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit ContentTierIncompatibleReason(uint const errorValue);
+    MCNAPI explicit ContentTierIncompatibleReason(uint errorValue);
 
     MCNAPI uint const addError(::ContentTierIncompatibleReason const& reason);
 
@@ -34,7 +34,7 @@ public:
 
     MCNAPI ::std::vector<::std::string> getI18nErrorLabelList(::std::string const& i18nPrefix) const;
 
-    MCNAPI bool const isErrorReason(uint const reason) const;
+    MCNAPI bool const isErrorReason(uint reason) const;
 
     MCNAPI bool const isFatal() const;
 
@@ -82,7 +82,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uint const errorValue);
+    MCNAPI void* $constructor(uint errorValue);
 #endif
     // NOLINTEND
 };

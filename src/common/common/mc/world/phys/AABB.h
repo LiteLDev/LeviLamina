@@ -33,7 +33,7 @@ public:
     MCNAPI ::Vec3 axisInside(::AABB const& other, ::Vec3 axis) const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::AABBHitResult clip(::Vec3 const& a, ::Vec3 const& b) const;
+    MCAPI ::AABBHitResult clip(::Vec3 const& a, ::Vec3 const& b) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Vec3 clipCollide(::AABB const& c, ::Vec3 const& velocity, bool oneWay, float* penetration) const;
@@ -55,7 +55,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB cloneAndGrow(::Vec3 const& distance) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::AABB cloneAndGrow(float radius) const;
+    MCAPI ::AABB cloneAndGrow(float radius) const;
 
     MCNAPI ::AABB cloneAndShrink(::Vec3 const& offset) const;
 

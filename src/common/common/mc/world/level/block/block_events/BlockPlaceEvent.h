@@ -42,7 +42,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BlockPlaceEvent(::BlockSource& region, ::BlockPos const pos, ::Block const& previousBlock);
+    MCNAPI BlockPlaceEvent(::BlockSource& region, ::BlockPos pos, ::Block const& previousBlock);
 
     MCNAPI void configureRenderParamsForTrigger(::RenderParams& params) const;
 
@@ -70,7 +70,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const pos, ::Block const& previousBlock);
+    MCNAPI void* $constructor(::BlockSource& region, ::BlockPos pos, ::Block const& previousBlock);
 #endif
     // NOLINTEND
 

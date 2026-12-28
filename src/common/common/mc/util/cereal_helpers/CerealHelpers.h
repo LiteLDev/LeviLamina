@@ -116,8 +116,8 @@ MCNAPI bool checkBoolSchema(
 MCNAPI bool checkBrightnessSchema(
     ::rapidjson::
         GenericValue<::rapidjson::UTF8<char>, ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>> const& value,
-    uchar const                                                                                                   min,
-    uchar const                                                                                                   max
+    uchar                                                                                                         min,
+    uchar                                                                                                         max
 );
 
 MCNAPI bool checkEnumSchema(

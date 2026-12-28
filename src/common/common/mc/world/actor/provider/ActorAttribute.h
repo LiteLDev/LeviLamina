@@ -13,7 +13,7 @@ namespace ActorAttribute {
 // NOLINTBEGIN
 LL_PLATVAL_CA(MCAPI, MCNAPI) int getHealth(::EntityContext const& provider);
 
-LL_PLATVAL_CA(MCAPI, MCNAPI) int getMaxHealth(::EntityContext const& provider);
+MCAPI int getMaxHealth(::EntityContext const& provider);
 
 #if defined(LL_PLAT_A)
 MCNAPI int clampVisualHealth(float value);

@@ -65,21 +65,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI WorldSeedCatalogModel(
         ::Bedrock::NotNullNonOwnerPtr<::DateManager const>                dateManager,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&      userManager,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI WorldSeedCatalogModel(
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const          dateManager,
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&      userManager,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
-    );
-#endif
 
     MCNAPI ~WorldSeedCatalogModel();
 
@@ -115,21 +105,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::Bedrock::NotNullNonOwnerPtr<::DateManager const>                dateManager,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&      userManager,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const          dateManager,
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&      userManager,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
-    );
-#endif
     // NOLINTEND
 
 public:

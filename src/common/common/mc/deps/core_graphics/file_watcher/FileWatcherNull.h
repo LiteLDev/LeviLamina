@@ -24,7 +24,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit FileWatcherNull(::std::chrono::milliseconds const);
+    MCNAPI explicit FileWatcherNull(::std::chrono::milliseconds);
 #endif
     // NOLINTEND
 
@@ -46,7 +46,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::chrono::milliseconds const);
+    MCNAPI void* $constructor(::std::chrono::milliseconds);
 #endif
     // NOLINTEND
 

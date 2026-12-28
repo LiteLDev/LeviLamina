@@ -18,13 +18,7 @@ namespace Puv {
 // NOLINTBEGIN
 MCNAPI ::Puv::Logger makeLogger(::cereal::BasicSerializerContext const& log);
 
-#if !defined(LL_PLAT_A)
-MCAPI ::std::optional<::SemVersion> pickJsonFormatVersion(::std::string_view input);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::optional<::SemVersion> pickJsonFormatVersion(::std::string_view const input);
-#endif
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::SemVersion> pickJsonFormatVersion(::std::string_view input);
 
 MCNAPI ::Puv::VersionRange sanitizeRange(::Puv::VersionRange const& range, ::SemVersion const& currentGameSemVersion);
 

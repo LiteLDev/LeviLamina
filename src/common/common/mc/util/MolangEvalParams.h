@@ -68,9 +68,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::RenderParams& mErrorRenderParams();
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::MolangEvalParams& mThreadLocalMolangEvalParams();
-#endif
     // NOLINTEND
 
 public:

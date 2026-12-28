@@ -135,21 +135,12 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool isFeaturePassDefined(::std::string const& featurePass) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void loadFromDefinitions(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void loadFromDefinitions(
         ::IWorldRegistriesProvider&  worldRegistries,
         ::ResourcePackManager const& rpm,
         bool                         clientSideGenEnabled
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void loadFromDefinitions(
-        ::IWorldRegistriesProvider&  worldRegistries,
-        ::ResourcePackManager const& rpm,
-        bool const                   clientSideGenEnabled
-    );
-#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI void loadFromJsonData(

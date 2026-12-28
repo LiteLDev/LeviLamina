@@ -16,7 +16,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI CommandIntegerRange();
+    MCAPI CommandIntegerRange();
 
     MCNAPI CommandIntegerRange(int minVal, int maxVal, bool invert, bool inclusive);
 
@@ -38,7 +38,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor();
+    MCAPI void* $constructor();
 
     MCNAPI void* $constructor(int minVal, int maxVal, bool invert, bool inclusive);
 #endif

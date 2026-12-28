@@ -62,13 +62,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     DeferredDescriptor(::std::string_view, int);
-#endif
-
-#if defined(LL_PLAT_A)
-    DeferredDescriptor(::std::string_view const, int);
-#endif
     // NOLINTEND
 
 public:

@@ -137,15 +137,8 @@ public:
 
     MCNAPI ::std::map<::std::string, ::RealmsAPI::InviteAction> _getInvitesToSend() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::RealmPlayer*
     _getRealmPlayerAtIndex(int index, ::RealmsAllowListScreenController::RealmPlayerList realmPlayerList);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::RealmPlayer*
-    _getRealmPlayerAtIndex(int const index, ::RealmsAllowListScreenController::RealmPlayerList const realmPlayerList);
-#endif
 
     MCNAPI void _handleDoesNotHavePermission(::std::function<void()> newWorldCallback);
 
@@ -186,21 +179,13 @@ public:
 
     MCNAPI void sendInvitesWithProgress(::std::function<void()> callback);
 
-#if defined(LL_PLAT_C)
     MCNAPI void sendUserPermission(
         ::std::string const&    xuid,
         ::PlayerPermissionLevel permission,
         ::PlayerPermissionLevel oldPermission
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void sendUserPermission(
-        ::std::string const&          xuid,
-        ::PlayerPermissionLevel const permission,
-        ::PlayerPermissionLevel const oldPermission
-    );
-
     MCNAPI void updateWorld(::Realms::World const& world, ::std::function<void()> callback);
 
     MCNAPI ::RealmsAllowListScreenController::RealmPlayerList const

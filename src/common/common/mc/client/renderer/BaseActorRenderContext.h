@@ -145,7 +145,7 @@ public:
 
     MCNAPI ::Vec3 const& getCameraPosition() const;
 
-    MCNAPI ::Vec2 getCameraRotation(float const a) const;
+    MCNAPI ::Vec2 getCameraRotation(float a) const;
 
     MCNAPI ::Vec3 const& getCameraTargetPosition() const;
 

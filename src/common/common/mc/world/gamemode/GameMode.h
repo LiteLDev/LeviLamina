@@ -135,13 +135,7 @@ public:
 
     virtual void startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot);
 
-#if !defined(LL_PLAT_A)
     virtual bool buildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, bool isSimTick);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool buildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, bool const isSimTick);
-#endif
 
     virtual void continueBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, float buildDelayScale);
 
@@ -310,13 +304,8 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot);
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool $buildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, bool isSimTick);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $buildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, bool const isSimTick);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $buildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, bool isSimTick);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void $continueBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, float buildDelayScale);

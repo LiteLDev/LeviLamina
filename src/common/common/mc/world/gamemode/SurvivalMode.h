@@ -32,51 +32,20 @@ public:
     // NOLINTBEGIN
     virtual bool attack(::Actor& entity, ::Vec3 const& hitPosition) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool interact(::Actor& entity, ::Vec3 const& location, ::HandSlot handSlot) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool interact(::Actor& entity, ::Vec3 const& location, ::HandSlot const handSlot);
-#endif
 
     virtual bool destroyBlock(::BlockPos const& pos, uchar face) /*override*/;
 
     virtual bool startDestroyBlock(::BlockPos const& pos, uchar face, bool& hasDestroyedBlock) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual bool buildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, bool isSimTick) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual bool buildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot, bool const isSimTick);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual bool useItem(::ItemStack& item, ::HandSlot handSlot) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual bool useItem(::ItemStack& item, ::HandSlot const handSlot);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual bool useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot handSlot) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual bool useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual ::InteractionResult useItemOn(
         ::ItemStack&      item,
         ::BlockPos const& at,
@@ -86,19 +55,6 @@ public:
         ::Block const*    targetBlock,
         bool              isFirstEvent
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::InteractionResult useItemOn(
-        ::ItemStack&      item,
-        ::BlockPos const& at,
-        uchar             face,
-        ::Vec3 const&     hit,
-        ::HandSlot const  handSlot,
-        ::Block const*    targetBlock,
-        bool              isFirstEvent
-    );
-#endif
 
     virtual void tick() /*override*/;
 
@@ -152,52 +108,23 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $attack(::Actor& entity, ::Vec3 const& hitPosition);
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool $interact(::Actor& entity, ::Vec3 const& location, ::HandSlot handSlot);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $interact(::Actor& entity, ::Vec3 const& location, ::HandSlot const handSlot);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $interact(::Actor& entity, ::Vec3 const& location, ::HandSlot handSlot);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $destroyBlock(::BlockPos const& pos, uchar face);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $startDestroyBlock(::BlockPos const& pos, uchar face, bool& hasDestroyedBlock);
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot);
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $startBuildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $buildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, bool isSimTick);
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool $buildBlock(::BlockPos const& pos, uchar face, ::HandSlot handSlot, bool isSimTick);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $useItem(::ItemStack& item, ::HandSlot handSlot);
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool $buildBlock(::BlockPos const& pos, uchar face, ::HandSlot const handSlot, bool const isSimTick);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot handSlot);
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool $useItem(::ItemStack& item, ::HandSlot handSlot);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $useItem(::ItemStack& item, ::HandSlot const handSlot);
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI bool $useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot handSlot);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool $useItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot);
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI ::InteractionResult $useItemOn(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $useItemOn(
         ::ItemStack&      item,
         ::BlockPos const& at,
         uchar             face,
@@ -206,19 +133,6 @@ public:
         ::Block const*    targetBlock,
         bool              isFirstEvent
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::InteractionResult $useItemOn(
-        ::ItemStack&      item,
-        ::BlockPos const& at,
-        uchar             face,
-        ::Vec3 const&     hit,
-        ::HandSlot const  handSlot,
-        ::Block const*    targetBlock,
-        bool              isFirstEvent
-    );
-#endif
 
     MCNAPI void $tick();
 

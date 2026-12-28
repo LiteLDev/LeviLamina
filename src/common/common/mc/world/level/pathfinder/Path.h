@@ -56,7 +56,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~Path();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void buildFromNodes(::std::vector<::Path::Node>&& nodeArray, ::PathCompletionType const completionType);
+    MCNAPI void buildFromNodes(::std::vector<::Path::Node>&& nodeArray, ::PathCompletionType completionType);
 
     MCNAPI ::BlockPos const& currentPos() const;
 #endif

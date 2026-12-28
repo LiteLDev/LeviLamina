@@ -20,7 +20,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI RecentFocusVector(int const size, bool const includeMagnetControls);
+    MCNAPI RecentFocusVector(int size, bool includeMagnetControls);
 #endif
 
     MCNAPI ~RecentFocusVector();
@@ -41,7 +41,7 @@ public:
     MCNAPI ::std::shared_ptr<::UIControl> getLastGoodFocusedControl(::std::shared_ptr<::UIControl> lastFocusedControl);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setIncludeMagnetControls(bool const include);
+    MCNAPI void setIncludeMagnetControls(bool include);
 #endif
     // NOLINTEND
 
@@ -63,7 +63,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(int const size, bool const includeMagnetControls);
+    MCNAPI void* $constructor(int size, bool includeMagnetControls);
 #endif
     // NOLINTEND
 

@@ -73,7 +73,6 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
         MCNAPI LiveQuery(
             ::OreUI::Detail::Binder const&             binder,
             ::OreUI::Detail::IdType const&             id,
@@ -82,18 +81,6 @@ public:
             ::OreUI::Detail::QueryRegistry*            registry,
             int                                        rank
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI LiveQuery(
-            ::OreUI::Detail::Binder const&             binder,
-            ::OreUI::Detail::IdType const&             id,
-            ::OreUI::ECapabilities const               capabilities,
-            ::std::unique_ptr<::OreUI::Detail::IQuery> query,
-            ::OreUI::Detail::QueryRegistry*            registry,
-            int const                                  rank
-        );
-#endif
 
         MCNAPI LiveQuery(::OreUI::Detail::QueryRegistry::LiveQuery&& other);
 
@@ -120,7 +107,6 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
         MCNAPI void* $constructor(
             ::OreUI::Detail::Binder const&             binder,
             ::OreUI::Detail::IdType const&             id,
@@ -129,18 +115,6 @@ public:
             ::OreUI::Detail::QueryRegistry*            registry,
             int                                        rank
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(
-            ::OreUI::Detail::Binder const&             binder,
-            ::OreUI::Detail::IdType const&             id,
-            ::OreUI::ECapabilities const               capabilities,
-            ::std::unique_ptr<::OreUI::Detail::IQuery> query,
-            ::OreUI::Detail::QueryRegistry*            registry,
-            int const                                  rank
-        );
-#endif
 
         MCNAPI void* $constructor(::OreUI::Detail::QueryRegistry::LiveQuery&& other);
         // NOLINTEND
@@ -234,35 +208,20 @@ public:
 
     virtual void onBindingsReleased() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void update(double time) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void update(double const time) /*override*/;
-#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void _createQuery(
         ::OreUI::Detail::IdType const&             id,
         ::OreUI::ECapabilities                     capabilities,
         ::std::unique_ptr<::OreUI::Detail::IQuery> query,
         int                                        rank
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _createQuery(
-        ::OreUI::Detail::IdType const&             id,
-        ::OreUI::ECapabilities const               capabilities,
-        ::std::unique_ptr<::OreUI::Detail::IQuery> query,
-        int const                                  rank
-    );
-
     MCNAPI void _onQueryChanged(::OreUI::Detail::QueryRegistry::LiveQuery const* query);
 
     MCNAPI ::std::vector<::OreUI::Debug::QueryInformation> getQueryInformation() const;
@@ -304,13 +263,7 @@ public:
 
     MCNAPI void $onBindingsReleased();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $update(double time);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $update(double const time);
-#endif
     // NOLINTEND
 
 public:

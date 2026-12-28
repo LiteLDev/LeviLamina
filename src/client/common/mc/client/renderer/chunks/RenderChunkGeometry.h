@@ -204,13 +204,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI static ::std::vector<::mce::ServerTexture> createTerrainTextureList(::SubClientId player);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::std::vector<::mce::ServerTexture> createTerrainTextureList(::SubClientId player);
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::vector<::mce::ServerTexture> createTerrainTextureList(::SubClientId const player);
-
     MCNAPI static void deinitTextures();
 #endif
 

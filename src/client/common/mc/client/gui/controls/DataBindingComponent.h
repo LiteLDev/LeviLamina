@@ -105,7 +105,6 @@ public:
     MCNAPI explicit DataBindingComponent(::UIControl& owner);
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void _addBindings(
         ::BindingType        bindingType,
         ::std::string const& collectionName,
@@ -113,17 +112,6 @@ public:
         ::std::string const& bindingNameOverride,
         ::BindingCondition   bindingCondition
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _addBindings(
-        ::BindingType            bindingType,
-        ::std::string const&     collectionName,
-        ::UiExpression&          bindingExpression,
-        ::std::string const&     bindingNameOverride,
-        ::BindingCondition const bindingCondition
-    );
-#endif
 
     MCNAPI void
     _bind(::ScreenController& controller, bool visible, ::std::vector<::DataBindingComponent::DataBinding>& bindings);
@@ -132,55 +120,24 @@ public:
     MCNAPI void _updateCollectionBindingIndicies();
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void addCollectionBinding(
         ::std::string const& collectionName,
         ::UiExpression       bindingExpression,
         ::std::string const& bindingNameOverride,
         ::BindingCondition   bindingCondition
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void addCollectionBinding(
-        ::std::string const&     collectionName,
-        ::UiExpression           bindingExpression,
-        ::std::string const&     bindingNameOverride,
-        ::BindingCondition const bindingCondition
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void addCollectionDetailsBinding(
         ::std::string const& collectionName,
         ::std::string const& collectionPrefix,
         ::BindingCondition   bindingCondition
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void addCollectionDetailsBinding(
-        ::std::string const&     collectionName,
-        ::std::string const&     collectionPrefix,
-        ::BindingCondition const bindingCondition
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void addGlobalBinding(
         ::UiExpression       bindingExpression,
         ::std::string const& bindingNameOverride,
         ::BindingCondition   bindingCondition
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void addGlobalBinding(
-        ::UiExpression           bindingExpression,
-        ::std::string const&     bindingNameOverride,
-        ::BindingCondition const bindingCondition
-    );
-#endif
 
     MCNAPI void addViewBinding(
         ::std::shared_ptr<::UIControl>& sourceControl,

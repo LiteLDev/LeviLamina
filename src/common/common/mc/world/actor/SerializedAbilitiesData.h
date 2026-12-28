@@ -58,13 +58,7 @@ public:
     MCNAPI SerializedAbilitiesData();
 #endif
 
-#if !defined(LL_PLAT_A)
     MCAPI SerializedAbilitiesData(::ActorUniqueID targetPlayer, ::LayeredAbilities const& layeredAbilities);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI SerializedAbilitiesData(::ActorUniqueID const targetPlayer, ::LayeredAbilities const& layeredAbilities);
-#endif
 
 #if !defined(LL_PLAT_A)
     MCAPI ~SerializedAbilitiesData();
@@ -100,13 +94,7 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-#if !defined(LL_PLAT_A)
     MCAPI void* $constructor(::ActorUniqueID targetPlayer, ::LayeredAbilities const& layeredAbilities);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ActorUniqueID const targetPlayer, ::LayeredAbilities const& layeredAbilities);
-#endif
     // NOLINTEND
 
 public:

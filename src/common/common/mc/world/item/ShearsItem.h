@@ -74,7 +74,6 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static void onShearsUsed(
         ::BlockSource&                         region,
         ::Level&                               level,
@@ -83,18 +82,6 @@ public:
         ::BlockPos const&                      pos,
         ::SharedTypes::Legacy::LevelSoundEvent levelSoundEvent
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void onShearsUsed(
-        ::BlockSource&                               region,
-        ::Level&                                     level,
-        ::Actor*                                     owner,
-        ::ItemStack&                                 shears,
-        ::BlockPos const&                            pos,
-        ::SharedTypes::Legacy::LevelSoundEvent const levelSoundEvent
-    );
-#endif
     // NOLINTEND
 
 public:

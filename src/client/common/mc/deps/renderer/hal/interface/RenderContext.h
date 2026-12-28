@@ -37,7 +37,7 @@ public:
 
     MCNAPI void clearContextState();
 
-    MCNAPI void clearDepthStencilBuffer(float const depth, uchar const stencil, ::mce::ViewportInfo const* vpInfo);
+    MCNAPI void clearDepthStencilBuffer(float depth, uchar stencil, ::mce::ViewportInfo const* vpInfo);
 
     MCNAPI void endFrame();
 
@@ -47,7 +47,7 @@ public:
 
     MCNAPI bool isWithinFrame();
 
-    MCNAPI void setScissorRect(int const x, int const y, uint const w, uint const h);
+    MCNAPI void setScissorRect(int x, int y, uint w, uint h);
 #endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void setViewportWithFullScissor(::mce::ViewportInfo const& viewportInfo);

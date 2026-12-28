@@ -53,23 +53,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI SkullBlockRenderer(
         ::std::shared_ptr<::ActorResourceDefinition> definition,
         ::std::shared_ptr<::mce::TextureGroup>       textureGroup,
         ::BaseGameVersion const&                     baseGameVersion,
         ::Experiments const&
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI SkullBlockRenderer(
-        ::std::shared_ptr<::ActorResourceDefinition> const definition,
-        ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
-        ::BaseGameVersion const&                           baseGameVersion,
-        ::Experiments const&
-    );
-#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void renderInGui(
@@ -109,23 +98,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::ActorResourceDefinition> definition,
         ::std::shared_ptr<::mce::TextureGroup>       textureGroup,
         ::BaseGameVersion const&                     baseGameVersion,
         ::Experiments const&
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::ActorResourceDefinition> const definition,
-        ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
-        ::BaseGameVersion const&                           baseGameVersion,
-        ::Experiments const&
-    );
-#endif
     // NOLINTEND
 
 public:

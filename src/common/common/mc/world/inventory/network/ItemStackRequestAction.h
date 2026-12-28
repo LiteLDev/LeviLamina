@@ -42,7 +42,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit ItemStackRequestAction(::ItemStackRequestActionType const actionType);
+    MCNAPI explicit ItemStackRequestAction(::ItemStackRequestActionType actionType);
 
     MCNAPI ::ItemStackRequestActionType getActionType() const;
 #endif
@@ -86,7 +86,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ItemStackRequestActionType const actionType);
+    MCNAPI void* $constructor(::ItemStackRequestActionType actionType);
 #endif
     // NOLINTEND
 

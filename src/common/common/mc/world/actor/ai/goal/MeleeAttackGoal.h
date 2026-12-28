@@ -17,25 +17,14 @@ struct GoalId;
 class MeleeAttackGoal : public ::MeleeAttackBaseGoal {
 public:
     // MeleeAttackGoal inner types define
-#if !defined(LL_PLAT_A)
     using AttackReachEvaluator = bool (*)(::Mob const&, ::Vec3 const&, float, float, float, float, int);
-#endif
-#if defined(LL_PLAT_A)
-    using AttackReachEvaluator =
-        bool (*)(::Mob const&, ::Vec3 const&, float const, float const, float const, float const, int const);
-#endif
 
     using LineOfSightEvaluator = bool (*)(::Mob const&, ::Actor const&);
 
 public:
     // member variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     bool (*mReachEvaluator)(::Mob const&, ::Vec3 const&, float, float, float, float, int);
-#endif
-#if defined(LL_PLAT_A)
-    bool (*mReachEvaluator)(::Mob const&, ::Vec3 const&, float const, float const, float const, float const, int const);
-#endif
     bool (*mLineOfSightEvaluator)(::Mob const&, ::Actor const&);
     float mReachMultiplier;
     // NOLINTEND
@@ -75,7 +64,6 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static bool _canReachTarget(
         ::Mob const&  mob,
         ::Vec3 const& targetPosition,
@@ -85,21 +73,7 @@ public:
         float         targetXZDistanceSqr,
         int           attackTicks
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static bool _canReachTarget(
-        ::Mob const&  mob,
-        ::Vec3 const& targetPosition,
-        float const   attackReachSq,
-        float const   targetMinY,
-        float const   targetMaxY,
-        float const   targetXZDistanceSqr,
-        int const     attackTicks
-    );
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI static bool _canReachTargetLegacy(
         ::Mob const& mob,
         ::Vec3 const&,
@@ -109,19 +83,6 @@ public:
         float targetXZDistanceSqr,
         int   attackTicks
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static bool _canReachTargetLegacy(
-        ::Mob const& mob,
-        ::Vec3 const&,
-        float const attackReachSq,
-        float const targetMinY,
-        float const targetMaxY,
-        float const targetXZDistanceSqr,
-        int const   attackTicks
-    );
-#endif
 
     MCNAPI static bool _isTargetInLineOfSight(::Mob const& mob, ::Actor const& target);
 

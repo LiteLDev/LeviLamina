@@ -148,7 +148,7 @@ public:
     loadActor(::CompoundTag* tag, ::DataLoadHelper& dataLoadHelper, ::DimensionHeightRange const& heightRange);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::OwnerPtr<::EntityContext> loadActor(
+    MCAPI ::OwnerPtr<::EntityContext> loadActor(
         ::CompoundTag*                tag,
         ::DataLoadHelper&             dataLoadHelper,
         ::DimensionHeightRange const& heightRange,

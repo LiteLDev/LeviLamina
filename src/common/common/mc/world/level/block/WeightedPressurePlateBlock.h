@@ -46,8 +46,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI
-    WeightedPressurePlateBlock(::std::string const& nameId, int id, ::Material const& material, int const maxWeight);
+    MCNAPI WeightedPressurePlateBlock(::std::string const& nameId, int id, ::Material const& material, int maxWeight);
 #endif
     // NOLINTEND
 
@@ -69,7 +68,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material, int const maxWeight);
+    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material, int maxWeight);
 #endif
     // NOLINTEND
 

@@ -21,15 +21,10 @@ namespace mce::framebuilder::bgfxbridge::materialutil {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI ::dragon::frameobject::components::PassState
 extractRenderDragonPass(::mce::MaterialPtr const& mat, ::mce::PrimitiveMode realPrimitiveMode);
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::dragon::frameobject::components::PassState
-extractRenderDragonPass(::mce::MaterialPtr const& mat, ::mce::PrimitiveMode const realPrimitiveMode);
-
 MCNAPI ::dragon::rendering::StencilFaceDescription
 translateStencilFaceDescription(::mce::StencilFaceDescription const& desc);
 #endif

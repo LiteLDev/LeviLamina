@@ -164,9 +164,9 @@ public:
 
     MCNAPI void setDraggable(::ui::Draggable draggable);
 
-    MCNAPI void setFollowsCursor(bool const followsCursor);
+    MCNAPI void setFollowsCursor(bool followsCursor);
 
-    MCNAPI void setFollowsCursorInsideParent(bool const followsCursorInsideParent);
+    MCNAPI void setFollowsCursorInsideParent(bool followsCursorInsideParent);
 
     MCNAPI void setInactive();
 

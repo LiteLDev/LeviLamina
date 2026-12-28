@@ -9,7 +9,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::string toUtf8(::std::basic_string_view<wchar_t, ::std::char_traits<wchar_t>> const src);
+    MCNAPI static ::std::string toUtf8(::std::basic_string_view<wchar_t, ::std::char_traits<wchar_t>> src);
 #endif
 
     MCNAPI static ::std::string toUtf8(wchar_t const* src, int srcLen);

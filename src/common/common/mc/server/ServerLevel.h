@@ -125,23 +125,12 @@ public:
 
     virtual ::TradeTables* getTradeTables() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void runCommand(
         ::HashedString const& commandStr,
         ::CommandOrigin&      origin,
         ::CommandOriginSystem originSystem,
         ::CurrentCmdVersion   commandVersion
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void runCommand(
-        ::HashedString const&     commandStr,
-        ::CommandOrigin&          origin,
-        ::CommandOriginSystem     originSystem,
-        ::CurrentCmdVersion const commandVersion
-    ) /*override*/;
-#endif
 
     virtual void
     runCommand(::Command& command, ::CommandOrigin& origin, ::CommandOriginSystem originSystem) /*override*/;
@@ -283,23 +272,12 @@ public:
 
     MCNAPI ::TradeTables* $getTradeTables();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $runCommand(
         ::HashedString const& commandStr,
         ::CommandOrigin&      origin,
         ::CommandOriginSystem originSystem,
         ::CurrentCmdVersion   commandVersion
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $runCommand(
-        ::HashedString const&     commandStr,
-        ::CommandOrigin&          origin,
-        ::CommandOriginSystem     originSystem,
-        ::CurrentCmdVersion const commandVersion
-    );
-#endif
 
     MCNAPI void $runCommand(::Command& command, ::CommandOrigin& origin, ::CommandOriginSystem originSystem);
 

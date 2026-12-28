@@ -62,7 +62,7 @@ public:
     MCNAPI void addRecentFocusControl(::std::weak_ptr<::UIControl> weakControl);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::UIControl> gainFocus(bool const includeMagnetControls);
+    MCNAPI ::std::shared_ptr<::UIControl> gainFocus(bool includeMagnetControls);
 
     MCNAPI bool getFocusContainerDataFromDirection(
         ::ui::CardinalDirection                    dir,
@@ -70,13 +70,7 @@ public:
     ) const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::string getFocusNavigationModeName(::ui::CardinalDirection dir) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::string getFocusNavigationModeName(::ui::CardinalDirection const dir) const;
-#endif
 
     MCNAPI ::std::shared_ptr<::UIControl> getLastFocusedControl();
 
@@ -93,27 +87,19 @@ public:
     MCNAPI bool isAncestorFocusContainer(::FocusContainerComponent& focusContainerComp) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool isFocusNavigationModeContained(
-        ::ui::CardinalDirection const dir,
-        ::FocusContainerComponent*    toFocusContainerComp
-    ) const;
+    MCNAPI bool
+    isFocusNavigationModeContained(::ui::CardinalDirection dir, ::FocusContainerComponent* toFocusContainerComp) const;
 
-    MCNAPI bool isFocusNavigationModeCustom(::ui::CardinalDirection const dir) const;
+    MCNAPI bool isFocusNavigationModeCustom(::ui::CardinalDirection dir) const;
 
-    MCNAPI bool isFocusNavigationModeStop(::ui::CardinalDirection const dir) const;
+    MCNAPI bool isFocusNavigationModeStop(::ui::CardinalDirection dir) const;
 
     MCNAPI bool isWrappingAllowed() const;
 #endif
 
     MCNAPI void loseFocus(::std::weak_ptr<::UIControl> lastControl);
 
-#if defined(LL_PLAT_C)
     MCNAPI void setFocusNavigationModeOverride(::ui::CardinalDirection dir, ::std::string const& str);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setFocusNavigationModeOverride(::ui::CardinalDirection const dir, ::std::string const& str);
-#endif
 
     MCNAPI void setLastFocusedControl(::std::weak_ptr<::UIControl> control);
 

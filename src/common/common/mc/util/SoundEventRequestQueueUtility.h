@@ -21,7 +21,6 @@ namespace SoundEventRequestQueueUtility {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI bool tryQueueFromSystem(
     ::SoundEventRequestQueueComponent&          requestQueue,
     ::StrictEntityContext const&                entity,
@@ -33,23 +32,7 @@ MCNAPI bool tryQueueFromSystem(
     ::SharedTypes::Legacy::ActorLocation        location,
     int                                         soundData
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool tryQueueFromSystem(
-    ::SoundEventRequestQueueComponent&           requestQueue,
-    ::StrictEntityContext const&                 entity,
-    ::ActorDataFlagComponent const&              actorFlags,
-    ::ActorDefinitionIdentifierComponent const&  actorIdentifier,
-    ::ActorUniqueIDComponent const&              actorUniqueID,
-    ::DimensionTypeComponent const&              dimensionType,
-    ::SharedTypes::Legacy::LevelSoundEvent const soundEvent,
-    ::SharedTypes::Legacy::ActorLocation const   location,
-    int const                                    soundData
-);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI bool tryQueueSynchronizedFromSystem(
     ::SoundEventRequestQueueComponent&          requestQueue,
     ::StrictEntityContext const&                entity,
@@ -62,24 +45,7 @@ MCNAPI bool tryQueueSynchronizedFromSystem(
     int                                         soundData,
     bool                                        isGlobal
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool tryQueueSynchronizedFromSystem(
-    ::SoundEventRequestQueueComponent&           requestQueue,
-    ::StrictEntityContext const&                 entity,
-    ::ActorDataFlagComponent const&              actorFlags,
-    ::ActorDefinitionIdentifierComponent const&  actorIdentifier,
-    ::ActorUniqueIDComponent const&              actorUniqueID,
-    ::DimensionTypeComponent const&              dimensionType,
-    ::SharedTypes::Legacy::LevelSoundEvent const soundEvent,
-    ::SharedTypes::Legacy::ActorLocation const   location,
-    int const                                    soundData,
-    bool const                                   isGlobal
-);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI bool tryQueueSynchronizedFromSystem(
     ::SoundEventRequestQueueComponent&          requestQueue,
     ::ActorDataFlagComponent const&             actorFlags,
@@ -91,21 +57,6 @@ MCNAPI bool tryQueueSynchronizedFromSystem(
     int                                         soundData,
     bool                                        isGlobal
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool tryQueueSynchronizedFromSystem(
-    ::SoundEventRequestQueueComponent&           requestQueue,
-    ::ActorDataFlagComponent const&              actorFlags,
-    ::ActorDefinitionIdentifierComponent const&  actorIdentifier,
-    ::ActorUniqueIDComponent const&              actorUniqueID,
-    ::DimensionTypeComponent const&              dimensionType,
-    ::SharedTypes::Legacy::LevelSoundEvent const soundEvent,
-    ::Vec3 const&                                location,
-    int const                                    soundData,
-    bool const                                   isGlobal
-);
-#endif
 // NOLINTEND
 
 } // namespace SoundEventRequestQueueUtility

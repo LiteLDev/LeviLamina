@@ -27,7 +27,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI UpdateBlockPacketPayload(::BlockPos const& pos, uint layer, uint const runtimeId, uchar updateFlags);
+    MCNAPI UpdateBlockPacketPayload(::BlockPos const& pos, uint layer, uint runtimeId, uchar updateFlags);
 
     MCNAPI ::Block const& getBlock(::ILevel const& level) const;
 #endif
@@ -47,7 +47,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BlockPos const& pos, uint layer, uint const runtimeId, uchar updateFlags);
+    MCNAPI void* $constructor(::BlockPos const& pos, uint layer, uint runtimeId, uchar updateFlags);
 #endif
     // NOLINTEND
 };

@@ -23,23 +23,11 @@ namespace LeashableUtility {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI ::Interaction attemptCutInteraction(::Actor& owner, ::Player& player, ::HandSlot handSlot);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::Interaction attemptCutInteraction(::Actor& owner, ::Player& player, ::HandSlot const handSlot);
-#endif
 
 MCNAPI bool canLeashBeStolen(::Actor& actor);
 
-#if !defined(LL_PLAT_A)
 MCNAPI bool canStayLeashedTo(::Actor const& actor, ::Actor const& leashHolder, float maxDistance);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool canStayLeashedTo(::Actor const& actor, ::Actor const& leashHolder, float const maxDistance);
-#endif
 
 MCNAPI void forEachLeashedActor(::Actor const& leashHolder, ::brstd::function_ref<void(::Actor&)> callback);
 
@@ -52,14 +40,8 @@ getPreset(::Actor const& leashedActor, ::LeashableComponent const& leashableComp
 
 MCNAPI bool isAboveHardDistance(::Actor const& actor);
 
-#if !defined(LL_PLAT_A)
-MCAPI void leash(::Actor& entityToLeash, ::Actor& leashHolder, bool emitGameEvent, bool executeEntityEvent);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void
-leash(::Actor& entityToLeash, ::Actor& leashHolder, bool const emitGameEvent, bool const executeEntityEvent);
-#endif
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void leash(::Actor& entityToLeash, ::Actor& leashHolder, bool emitGameEvent, bool executeEntityEvent);
 
 MCNAPI void onLeashHolderSet(::ActorUniqueID const& newLeashHolderID, ::Actor& actor);
 

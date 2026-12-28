@@ -130,21 +130,9 @@ public:
 
     virtual void mute(bool muted) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual bool addListener(int handle) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual bool addListener(int const handle) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void removeListener(int handle) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void removeListener(int const handle) /*override*/;
-#endif
 
     virtual void setMainVolume(float vol) /*override*/;
 
@@ -324,7 +312,6 @@ public:
 
     virtual bool wasSoundStoppedExplicitly(::ServerSoundHandle serverSoundHandle) const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual uint64 registerLoop(
         ::SoundItem const&                          soundItem,
         ::std::weak_ptr<::SoundEvent>               soundEvent,
@@ -333,18 +320,6 @@ public:
         float                                       fadeInDuration,
         float                                       fadeOutDuration
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual uint64 registerLoop(
-        ::SoundItem const&                          soundItem,
-        ::std::weak_ptr<::SoundEvent> const         soundEvent,
-        ::std::string const&                        eventName,
-        ::std::function<void(::LoopingSoundState&)> getSoundState,
-        float                                       fadeInDuration,
-        float                                       fadeOutDuration
-    ) /*override*/;
-#endif
 
     virtual void unregisterLoop(uint64 handle, bool hard) /*override*/;
 
@@ -531,21 +506,9 @@ public:
 
     MCNAPI void $mute(bool muted);
 
-#if defined(LL_PLAT_C)
     MCNAPI bool $addListener(int handle);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool $addListener(int const handle);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void $removeListener(int handle);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $removeListener(int const handle);
-#endif
 
     MCNAPI void $setMainVolume(float vol);
 
@@ -706,7 +669,6 @@ public:
 
     MCNAPI bool $wasSoundStoppedExplicitly(::ServerSoundHandle serverSoundHandle) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI uint64 $registerLoop(
         ::SoundItem const&                          soundItem,
         ::std::weak_ptr<::SoundEvent>               soundEvent,
@@ -715,18 +677,6 @@ public:
         float                                       fadeInDuration,
         float                                       fadeOutDuration
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI uint64 $registerLoop(
-        ::SoundItem const&                          soundItem,
-        ::std::weak_ptr<::SoundEvent> const         soundEvent,
-        ::std::string const&                        eventName,
-        ::std::function<void(::LoopingSoundState&)> getSoundState,
-        float                                       fadeInDuration,
-        float                                       fadeOutDuration
-    );
-#endif
 
     MCNAPI void $unregisterLoop(uint64 handle, bool hard);
 

@@ -242,9 +242,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI static ::BackgroundTaskBase*& gCurrentTask();
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::BackgroundTaskBase*& gCurrentTask();
     // NOLINTEND
 
 public:

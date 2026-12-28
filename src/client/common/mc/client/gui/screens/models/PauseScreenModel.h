@@ -23,8 +23,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    fireClubsOpenFeedScreenEvent(::Realms::RealmId const realmId, ::std::string const& clubId, int unreadPosts);
+    MCNAPI void fireClubsOpenFeedScreenEvent(::Realms::RealmId realmId, ::std::string const& clubId, int unreadPosts);
 #endif
 
     MCNAPI void fireFriendsDrawerOpenedEvent();

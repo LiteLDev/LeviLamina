@@ -53,7 +53,7 @@ public:
     MCNAPI BlockBreakEvent(
         ::BlockChangeContext const& destructionContext,
         ::BlockSource&              region,
-        ::BlockPos const            pos,
+        ::BlockPos                  pos,
         ::Block const&              destroyedBlock
     );
 
@@ -93,7 +93,7 @@ public:
     MCNAPI void* $constructor(
         ::BlockChangeContext const& destructionContext,
         ::BlockSource&              region,
-        ::BlockPos const            pos,
+        ::BlockPos                  pos,
         ::Block const&              destroyedBlock
     );
 #endif

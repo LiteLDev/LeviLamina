@@ -27,7 +27,7 @@ public:
 
     MCNAPI explicit FrameBufferAttachmentDescription(::mce::TextureDescription const& other);
 
-    MCNAPI void setTextureFormatAndAttachmentType(::mce::TextureFormat const textureFormat);
+    MCNAPI void setTextureFormatAndAttachmentType(::mce::TextureFormat textureFormat);
 #endif
     // NOLINTEND
 
@@ -42,13 +42,9 @@ public:
 
 #if defined(LL_PLAT_C)
     explicit FrameBufferAttachmentDescription(::mce::TextureDescription const& other);
+#endif
 
     FrameBufferAttachmentDescription(uint, uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    FrameBufferAttachmentDescription(uint const, uint const);
-#endif
 
     ::mce::FrameBufferAttachmentDescription& operator=(::mce::FrameBufferAttachmentDescription const&) = default;
     // NOLINTEND

@@ -146,7 +146,6 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static void _addPiece(
         ::Bedrock::NotNullNonOwnerPtr<::StructureManager>   structureManager,
         ::BlockPos const&                                   position,
@@ -157,20 +156,6 @@ public:
         bool                                                isLarge,
         float                                               baseIntegrity
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void _addPiece(
-        ::Bedrock::NotNullNonOwnerPtr<::StructureManager>   structureManager,
-        ::BlockPos const&                                   position,
-        ::Rotation const&                                   rotation,
-        ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
-        ::Random&                                           random,
-        ::OceanRuinConfiguration const&                     configuration,
-        bool const                                          isLarge,
-        float const                                         baseIntegrity
-    );
-#endif
     // NOLINTEND
 
 public:

@@ -67,13 +67,9 @@ MCNAPI bool tryPlaceBedParts(
     ::Block const&    headBlock
 );
 
-#if !defined(LL_PLAT_A)
 MCNAPI void trySleepInBed(::Player& player, ::BlockSource& region, ::BlockPos const& headPos, bool setsRespawn);
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void trySleepInBed(::Player& player, ::BlockSource& region, ::BlockPos const& headPos, bool const setsRespawn);
-
 MCNAPI void calculateHeadAndFeetPos(::Actor const& entity, ::BlockPos& feetPos, ::BlockPos& headPos);
 
 MCNAPI int calculatePlacementDirection(::Actor const& entity);

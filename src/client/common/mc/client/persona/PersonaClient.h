@@ -178,21 +178,11 @@ public:
 
     virtual bool isSelectedSkinPlatformLocked() const /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void sendNewPlayerSkinPacket(
         ::persona::ProfileType profileType,
         ::std::string const&   oldSkinName,
         bool                   isClassicSkin
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void sendNewPlayerSkinPacket(
-        ::persona::ProfileType const profileType,
-        ::std::string const&         oldSkinName,
-        bool                         isClassicSkin
-    ) /*override*/;
-#endif
 
     virtual ::IPersonaRepository const& getPersonaRepository() const /*override*/;
 
@@ -222,7 +212,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI PersonaClient(
         ::std::shared_ptr<::SkinRepository>                   skinRepository,
         ::PersonaRepository&                                  personaRepository,
@@ -235,39 +224,18 @@ public:
         ::IClientInstance&                                    client,
         ::std::function<void()>                               onPersonaSyncedCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI PersonaClient(
-        ::std::shared_ptr<::SkinRepository>                         skinRepository,
-        ::PersonaRepository&                                        personaRepository,
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager,
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const    dateManager,
-        ::Bedrock::NotNullNonOwnerPtr<::PersonaService> const       personaService,
-        ::std::weak_ptr<::OptionRegistry>                           options,
-        uint const&                                                 userId,
-        int const&                                                  controllerId,
-        ::IClientInstance&                                          client,
-        ::std::function<void()>                                     onPersonaSyncedCallback
-    );
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI bool _canSendPlatformLockedSkinToCurrentConnection() const;
+#endif
 
     MCNAPI ::std::function<void(::std::string const&)>
     _constructCreatePersonaCallback(::persona::ProfileType profileType, ::std::function<void()>&& callback);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::function<void(::std::string const&)>
-    _constructCreatePersonaCallback(::persona::ProfileType const profileType, ::std::function<void()>&& callback);
-#endif
 
     MCNAPI void _createDefaultPersonaInSlot(::persona::ProfileType profileToPlace, int defaultIndexOverride);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::persona::ProfileType _findNextAvailableSlot(int const index);
+    MCNAPI ::persona::ProfileType _findNextAvailableSlot(int index);
 #endif
 
     MCNAPI void _firstTimePersonaSlotSetup();
@@ -296,21 +264,11 @@ public:
 
     MCNAPI void _setAppearanceOption(::Skin const* newAppearance);
 
-#if defined(LL_PLAT_C)
     MCNAPI void _setSelectedAppearance(
         ::Skin const*                       newAppearance,
         bool                                notifyPersonaService,
         ::std::function<void(::SkinHandle)> requestCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _setSelectedAppearance(
-        ::Skin const*                       newAppearance,
-        bool const                          notifyPersonaService,
-        ::std::function<void(::SkinHandle)> requestCallback
-    );
-#endif
 
     MCNAPI void _startInitForEdu(::std::string const& skinToUse);
 
@@ -355,17 +313,17 @@ public:
 
     MCNAPI void changePersonaPiece(
         ::persona::PersonaCharacterHandle const& handle,
-        ::SharedTypes::persona::PieceType const  pieceType,
+        ::SharedTypes::persona::PieceType        pieceType,
         ::mce::UUID const&                       pieceId,
         ::std::string const&                     productId,
         ::persona::FreeItemState const&          freeItemState,
-        ::SharedTypes::persona::PieceSide const  side,
+        ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     );
 
     MCNAPI void changePersonaTintColor(
         ::persona::PersonaCharacterHandle const& handle,
-        ::SharedTypes::persona::PieceType const  pieceType,
+        ::SharedTypes::persona::PieceType        pieceType,
         ::mce::Color const&                      color,
         ushort                                   channel,
         ::std::function<void(bool)>              callback
@@ -373,7 +331,7 @@ public:
 
     MCNAPI void changePersonaTintColors(
         ::persona::PersonaCharacterHandle const&          handle,
-        ::SharedTypes::persona::PieceType const           pieceType,
+        ::SharedTypes::persona::PieceType                 pieceType,
         ::std::vector<::persona::color::ColorInfo> const& tintColors,
         ::std::function<void(bool)>                       callback
     );
@@ -385,18 +343,8 @@ public:
         ::std::function<void()> callback
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void
     createPersona(::persona::ProfileType profileType, uint defaultAppearanceIndex, ::std::function<void()> callback);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void createPersona(
-        ::persona::ProfileType  profileType,
-        uint const              defaultAppearanceIndex,
-        ::std::function<void()> callback
-    );
-#endif
 
     MCNAPI void equipDefaultSkin();
 
@@ -481,13 +429,9 @@ public:
     MCNAPI bool isLegacySkinMissingEntitlement() const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool isPersonaAppearanceLoading(int slot) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool isPersonaAppearanceLoading(int const slot) const;
-
     MCNAPI bool isPersonaInitializationComplete() const;
 
     MCNAPI bool isSelectedSkinInitialized() const;
@@ -513,7 +457,7 @@ public:
     MCNAPI void removePieceByType(
         ::persona::PersonaCharacterHandle const& handle,
         ::SharedTypes::persona::PieceType const& pieceTypeToRemove,
-        ::SharedTypes::persona::PieceSide const  side,
+        ::SharedTypes::persona::PieceSide        side,
         ::std::function<void(bool)>              callback
     );
 
@@ -607,7 +551,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::SkinRepository>                   skinRepository,
         ::PersonaRepository&                                  personaRepository,
@@ -620,22 +563,6 @@ public:
         ::IClientInstance&                                    client,
         ::std::function<void()>                               onPersonaSyncedCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::SkinRepository>                         skinRepository,
-        ::PersonaRepository&                                        personaRepository,
-        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const userManager,
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const    dateManager,
-        ::Bedrock::NotNullNonOwnerPtr<::PersonaService> const       personaService,
-        ::std::weak_ptr<::OptionRegistry>                           options,
-        uint const&                                                 userId,
-        int const&                                                  controllerId,
-        ::IClientInstance&                                          client,
-        ::std::function<void()>                                     onPersonaSyncedCallback
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -651,18 +578,8 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isSelectedSkinPlatformLocked() const;
 
-#if defined(LL_PLAT_C)
     MCNAPI void
     $sendNewPlayerSkinPacket(::persona::ProfileType profileType, ::std::string const& oldSkinName, bool isClassicSkin);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $sendNewPlayerSkinPacket(
-        ::persona::ProfileType const profileType,
-        ::std::string const&         oldSkinName,
-        bool                         isClassicSkin
-    );
-#endif
 
     MCNAPI ::IPersonaRepository const& $getPersonaRepository() const;
 

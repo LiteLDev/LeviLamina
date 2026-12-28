@@ -144,14 +144,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI Trade2ScreenController(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID uniqueID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI
-    Trade2ScreenController(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID const uniqueID);
-#endif
 
     MCNAPI void _changeLeftTab(int dir);
 
@@ -175,13 +168,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID uniqueID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::shared_ptr<::ClientInstanceScreenModel> pModel, ::ActorUniqueID const uniqueID);
-#endif
     // NOLINTEND
 
 public:

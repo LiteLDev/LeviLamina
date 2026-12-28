@@ -14,7 +14,7 @@ MCNAPI bool isValidTypeString(::std::string const& layoutTypeStr);
 MCNAPI ::sidebar::navigationLayout::Type typeFromString(::std::string const& layoutTypeStr);
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::string const& stringFromType(::sidebar::navigationLayout::Type const layoutType);
+MCNAPI ::std::string const& stringFromType(::sidebar::navigationLayout::Type layoutType);
 #endif
 // NOLINTEND
 

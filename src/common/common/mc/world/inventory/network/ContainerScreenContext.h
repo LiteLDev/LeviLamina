@@ -38,15 +38,15 @@ public:
     MCNAPI ContainerScreenContext();
 
     MCNAPI ContainerScreenContext(
-        ::Player&                                  player,
-        ::SharedTypes::Legacy::ContainerType const screenContainerType,
-        ::BlockPos const&                          blockPos
+        ::Player&                            player,
+        ::SharedTypes::Legacy::ContainerType screenContainerType,
+        ::BlockPos const&                    blockPos
     );
 
     MCNAPI ContainerScreenContext(
-        ::Player&                                  player,
-        ::SharedTypes::Legacy::ContainerType const screenContainerType,
-        ::ActorUniqueID const&                     actorId
+        ::Player&                            player,
+        ::SharedTypes::Legacy::ContainerType screenContainerType,
+        ::ActorUniqueID const&               actorId
     );
 
     MCNAPI ::gsl::not_null<::StackRefResult<::IContainerRegistryAccess>> getContainerRegistryAccess() const;
@@ -55,7 +55,7 @@ public:
 
     MCNAPI ::SharedTypes::Legacy::ContainerType getScreenContainerType() const;
 
-    MCNAPI bool operator==(::SharedTypes::Legacy::ContainerType const screenContainerType) const;
+    MCNAPI bool operator==(::SharedTypes::Legacy::ContainerType screenContainerType) const;
 
     MCNAPI ::Actor* tryGetActor() const;
 #endif
@@ -94,15 +94,15 @@ public:
     MCNAPI void* $constructor();
 
     MCNAPI void* $constructor(
-        ::Player&                                  player,
-        ::SharedTypes::Legacy::ContainerType const screenContainerType,
-        ::BlockPos const&                          blockPos
+        ::Player&                            player,
+        ::SharedTypes::Legacy::ContainerType screenContainerType,
+        ::BlockPos const&                    blockPos
     );
 
     MCNAPI void* $constructor(
-        ::Player&                                  player,
-        ::SharedTypes::Legacy::ContainerType const screenContainerType,
-        ::ActorUniqueID const&                     actorId
+        ::Player&                            player,
+        ::SharedTypes::Legacy::ContainerType screenContainerType,
+        ::ActorUniqueID const&               actorId
     );
 #endif
     // NOLINTEND

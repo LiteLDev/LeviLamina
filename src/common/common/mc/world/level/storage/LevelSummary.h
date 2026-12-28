@@ -84,7 +84,7 @@ public:
         bool                 isBetaRetailLevel
     );
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI LevelSummary(
         ::std::string const&                  id,
         ::std::string const&                  name,
@@ -116,42 +116,6 @@ public:
         ::BaseGameVersion const&              baseGameVersion,
         ::Editor::WorldType                   editorWorldType,
         bool                                  uncompleteWorldFileOnDisk,
-        ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI LevelSummary(
-        ::std::string const&                  id,
-        ::std::string const&                  name,
-        int64                                 lastSaved,
-        ::GameType                            gameType,
-        bool                                  isHardcore,
-        bool                                  playerHasDied,
-        int                                   time,
-        bool                                  showDaysPlayed,
-        ::SharedTypes::Legacy::Difficulty     gameDifficulty,
-        ::LevelSeed64                         seed,
-        int                                   npv,
-        uint64                                sizeOnDisk,
-        bool                                  confirmedPlatformLockedContent,
-        bool                                  isMultiplayerEnabled,
-        bool                                  lanBroadcastIntent,
-        ::Social::GamePublishSetting          xblBroadcastIntent,
-        bool                                  commandsEnabled,
-        ::EducationEditionOffer               eduOffer,
-        ::GameVersion const&                  lastLoadedWithGameVersion,
-        ::GameVersion const&                  minCompatibleClientVersion,
-        ::StorageVersion                      storageVersion,
-        ::Core::Path const&                   path,
-        ::ContentIdentity const&              premiumContentIdentity,
-        ::std::string const&                  messUserId,
-        bool const                            isSingleUseWorld,
-        ::EduSharedUriResource const&         eduSharedUriResource,
-        ::Experiments const&                  experiments,
-        ::BaseGameVersion const&              baseGameVersion,
-        ::Editor::WorldType                   editorWorldType,
-        bool const                            uncompleteWorldFileOnDisk,
         ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
     );
 #endif
@@ -227,7 +191,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void setCloudSaveFileName(::std::string const& value);
 
-    MCNAPI void setEduCloudWorldSyncState(::EduCloud::WorldSyncState const state);
+    MCNAPI void setEduCloudWorldSyncState(::EduCloud::WorldSyncState state);
 
     MCNAPI void setEducationCreatorId(::std::string const& id);
 
@@ -331,7 +295,7 @@ public:
         bool                 isBetaRetailLevel
     );
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(
         ::std::string const&                  id,
         ::std::string const&                  name,
@@ -363,42 +327,6 @@ public:
         ::BaseGameVersion const&              baseGameVersion,
         ::Editor::WorldType                   editorWorldType,
         bool                                  uncompleteWorldFileOnDisk,
-        ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string const&                  id,
-        ::std::string const&                  name,
-        int64                                 lastSaved,
-        ::GameType                            gameType,
-        bool                                  isHardcore,
-        bool                                  playerHasDied,
-        int                                   time,
-        bool                                  showDaysPlayed,
-        ::SharedTypes::Legacy::Difficulty     gameDifficulty,
-        ::LevelSeed64                         seed,
-        int                                   npv,
-        uint64                                sizeOnDisk,
-        bool                                  confirmedPlatformLockedContent,
-        bool                                  isMultiplayerEnabled,
-        bool                                  lanBroadcastIntent,
-        ::Social::GamePublishSetting          xblBroadcastIntent,
-        bool                                  commandsEnabled,
-        ::EducationEditionOffer               eduOffer,
-        ::GameVersion const&                  lastLoadedWithGameVersion,
-        ::GameVersion const&                  minCompatibleClientVersion,
-        ::StorageVersion                      storageVersion,
-        ::Core::Path const&                   path,
-        ::ContentIdentity const&              premiumContentIdentity,
-        ::std::string const&                  messUserId,
-        bool const                            isSingleUseWorld,
-        ::EduSharedUriResource const&         eduSharedUriResource,
-        ::Experiments const&                  experiments,
-        ::BaseGameVersion const&              baseGameVersion,
-        ::Editor::WorldType                   editorWorldType,
-        bool const                            uncompleteWorldFileOnDisk,
         ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
     );
 #endif

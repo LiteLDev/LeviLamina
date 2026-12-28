@@ -23,6 +23,7 @@ MCNAPI bool bindMigrationTextures(
     ::gsl::span<::std::variant<::std::monostate, ::mce::TexturePtr, ::mce::ClientTexture, ::mce::ServerTexture> const>
         textures
 );
+#endif
 
 MCNAPI bool bindTexture(
     ::mce::RenderContext&       renderContext,
@@ -30,16 +31,8 @@ MCNAPI bool bindTexture(
     ::mce::ServerTexture const& serverTexture,
     uint                        textureIdx
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI bool bindTexture(
-    ::mce::RenderContext&       renderContext,
-    ::mce::ShaderConstants&     shaderConstants,
-    ::mce::ServerTexture const& serverTexture,
-    uint const                  textureIdx
-);
-
 MCNAPI bool bindMigrationTextures(
     ::mce::RenderContext&         renderContext,
     ::mce::GlobalConstantBuffers& globalConstantBuffers,

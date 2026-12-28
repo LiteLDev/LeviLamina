@@ -105,13 +105,7 @@ public:
     // NOLINTBEGIN
     MCNAPI BiomeRegistry();
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::Biome& _register(::std::string_view name, ::BiomeIdType id);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Biome& _register(::std::string_view const name, ::BiomeIdType id);
-#endif
 
     MCNAPI void _save(::LevelStorage& levelStorage) const;
 
@@ -128,13 +122,9 @@ public:
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI) bool biomeHasTag(::Biome const& biome, ::IDType<::BiomeTagIDType> const& tagID) const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI bool biomeHasTag(::Biome const& biome, uint64 tagHash) const;
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool biomeHasTag(::Biome const& biome, uint64 tagHash) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool biomeHasTag(::Biome const& biome, uint64 const tagHash) const;
-
     MCNAPI void forEachBiome(::brstd::function_ref<void(::Biome const&)> callback) const;
 
     MCNAPI void forEachNonConstBiome(::brstd::function_ref<void(::Biome&)> callback);
@@ -205,9 +195,9 @@ public:
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::Biome const* lookupByName(::std::string const& name) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::Biome& registerBiomeWithExplicitId(::std::string_view const name, ::BiomeIdType id);
+    MCNAPI ::Biome& registerBiomeWithExplicitId(::std::string_view name, ::BiomeIdType id);
 
-    MCNAPI ::Biome& registerCustomBiome(::std::string_view const name);
+    MCNAPI ::Biome& registerCustomBiome(::std::string_view name);
 
     MCNAPI void registrationFinished();
 

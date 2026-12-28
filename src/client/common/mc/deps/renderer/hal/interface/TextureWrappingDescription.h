@@ -20,7 +20,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit TextureWrappingDescription(::mce::TextureWrapping const textureWrapping);
+    MCNAPI explicit TextureWrappingDescription(::mce::TextureWrapping textureWrapping);
 #endif
     // NOLINTEND
 
@@ -43,7 +43,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::mce::TextureWrapping const textureWrapping);
+    MCNAPI void* $constructor(::mce::TextureWrapping textureWrapping);
 #endif
     // NOLINTEND
 };

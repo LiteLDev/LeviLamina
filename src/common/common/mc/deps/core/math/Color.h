@@ -48,7 +48,7 @@ public:
 
     MCNAPI ::mce::Color& operator+=(::mce::Color const& c);
 
-    MCNAPI ::mce::Color& operator-=(float const c);
+    MCNAPI ::mce::Color& operator-=(float c);
 
     MCNAPI bool operator<(::mce::Color const& c) const;
 #endif

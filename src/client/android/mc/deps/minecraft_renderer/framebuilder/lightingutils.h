@@ -9,25 +9,25 @@ namespace mce::framebuilder::bgfxbridge::lightingutils {
 
 // functions
 // NOLINTBEGIN
-MCNAPI bool isBVHRequiredForCracks(::dragon::rendering::LightingModels const lightingModel);
+MCNAPI bool isBVHRequiredForCracks(::dragon::rendering::LightingModels lightingModel);
 
-MCNAPI bool isBVHRequiredForMeshFallback(::dragon::rendering::LightingModels const lightingModel);
+MCNAPI bool isBVHRequiredForMeshFallback(::dragon::rendering::LightingModels lightingModel);
 
-MCNAPI bool isBVHRequiredForSunAndMoon(::dragon::rendering::LightingModels const lightingModel);
+MCNAPI bool isBVHRequiredForSunAndMoon(::dragon::rendering::LightingModels lightingModel);
 
-MCNAPI bool isDirectionalLightSupported(::dragon::rendering::LightingModels const lightingModel);
+MCNAPI bool isDirectionalLightSupported(::dragon::rendering::LightingModels lightingModel);
 
-MCNAPI bool isForceRasterizationNeededForLines(::dragon::rendering::LightingModels const lightingModel);
+MCNAPI bool isForceRasterizationNeededForLines(::dragon::rendering::LightingModels lightingModel);
 
-MCNAPI bool isForwardPBRNeededForMeshFallback(::dragon::rendering::LightingModels const lightingModel, bool isUI);
+MCNAPI bool isForwardPBRNeededForMeshFallback(::dragon::rendering::LightingModels lightingModel, bool isUI);
 
-MCNAPI bool isNormalAndTangentRequired(::dragon::rendering::LightingModels const lightingModel);
+MCNAPI bool isNormalAndTangentRequired(::dragon::rendering::LightingModels lightingModel);
 
-MCNAPI bool isPBRRequired(::dragon::rendering::LightingModels const lightingModel);
+MCNAPI bool isPBRRequired(::dragon::rendering::LightingModels lightingModel);
 
-MCNAPI bool isPointLightSupported(::dragon::rendering::LightingModels const lightingModel);
+MCNAPI bool isPointLightSupported(::dragon::rendering::LightingModels lightingModel);
 
-MCNAPI bool isPrepassRequired(::dragon::rendering::LightingModels const lightingModel, bool blendingEnabled);
+MCNAPI bool isPrepassRequired(::dragon::rendering::LightingModels lightingModel, bool blendingEnabled);
 // NOLINTEND
 
 } // namespace mce::framebuilder::bgfxbridge::lightingutils

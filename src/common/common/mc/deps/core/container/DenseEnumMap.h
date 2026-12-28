@@ -61,15 +61,7 @@ public:
 
     explicit DenseEnumMap(::VoxelShapes::RegistryHandle const&);
 
-#if !defined(LL_PLAT_A)
     explicit DenseEnumMap(::std::initializer_list<::std::pair<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle>>);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit DenseEnumMap(
-        ::std::initializer_list<::std::pair<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle>> const
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -120,13 +112,7 @@ public:
     // NOLINTBEGIN
     DenseEnumMap() = default;
 
-#if !defined(LL_PLAT_A)
     explicit DenseEnumMap(::std::initializer_list<::std::pair<::SharedTypes::Legacy::Difficulty, float>>);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit DenseEnumMap(::std::initializer_list<::std::pair<::SharedTypes::Legacy::Difficulty, float>> const);
-#endif
 
     explicit DenseEnumMap(float const&);
     // NOLINTEND
@@ -177,13 +163,7 @@ public:
     // NOLINTBEGIN
     DenseEnumMap() = default;
 
-#if !defined(LL_PLAT_A)
     explicit DenseEnumMap(::std::initializer_list<::std::pair<::VoxelShapes::Axis, ::VoxelShapes::Axis>>);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit DenseEnumMap(::std::initializer_list<::std::pair<::VoxelShapes::Axis, ::VoxelShapes::Axis>> const);
-#endif
 
     explicit DenseEnumMap(::VoxelShapes::Axis const&);
     // NOLINTEND

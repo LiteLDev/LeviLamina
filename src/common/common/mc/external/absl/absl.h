@@ -153,7 +153,7 @@ MCNAPI bool AbslParseFlag(::std::string_view text, ::absl::Duration* dst, ::std:
 
 MCNAPI ::std::string AbslUnparseFlag(::absl::Duration d);
 
-MCNAPI ::absl::Duration Ceil(::absl::Duration const d, ::absl::Duration const unit);
+MCNAPI ::absl::Duration Ceil(::absl::Duration d, ::absl::Duration unit);
 
 MCNAPI ::absl::Duration DurationFromTimespec(::timespec ts);
 
@@ -161,7 +161,7 @@ MCNAPI ::absl::Duration DurationFromTimeval(::timeval tv);
 
 MCNAPI double FDivDuration(::absl::Duration num, ::absl::Duration den);
 
-MCNAPI ::absl::Duration Floor(::absl::Duration const d, ::absl::Duration const unit);
+MCNAPI ::absl::Duration Floor(::absl::Duration d, ::absl::Duration unit);
 
 MCNAPI ::std::string FormatDuration(::absl::Duration d);
 

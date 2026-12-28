@@ -22,20 +22,18 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::string getStringFromType(::SharedTypes::persona::ArmSizeType armSizeType);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static ::std::string getStringFromType(::SharedTypes::persona::ArmSizeType const armSizeType);
+    MCNAPI static ::std::string_view getStringViewFromType(::SharedTypes::persona::ArmSizeType armSizeType);
 
-    MCNAPI static ::std::string_view getStringViewFromType(::SharedTypes::persona::ArmSizeType const armSizeType);
-
-    MCNAPI static ::std::string_view getTexturePathByType(::SharedTypes::persona::ArmSizeType const armSizeType);
+    MCNAPI static ::std::string_view getTexturePathByType(::SharedTypes::persona::ArmSizeType armSizeType);
 
     MCNAPI static ::SharedTypes::persona::ArmSizeType getTypeFromString(::std::string_view armSizeStr);
 
-    MCNAPI static bool isValidType(::SharedTypes::persona::ArmSizeType const armSizeType);
+    MCNAPI static bool isValidType(::SharedTypes::persona::ArmSizeType armSizeType);
 #endif
     // NOLINTEND
 

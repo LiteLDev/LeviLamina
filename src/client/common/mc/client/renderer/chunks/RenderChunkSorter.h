@@ -92,23 +92,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI static ::RangeIndices getRangeIndices(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    static ::RangeIndices getRangeIndices(
         ::buffer_span<::RangeIndices> renderLayerRange,
         ::TerrainLayer const&         terrainLayer,
         ::TerrainLayerLOD             terrainLayerLOD,
         bool                          mergeBlendInOpaqueLayer
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::RangeIndices getRangeIndices(
-        ::buffer_span<::RangeIndices> renderLayerRange,
-        ::TerrainLayer const&         terrainLayer,
-        ::TerrainLayerLOD const       terrainLayerLOD,
-        bool                          mergeBlendInOpaqueLayer
-    );
-#endif
     // NOLINTEND
 
 public:

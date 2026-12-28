@@ -40,7 +40,7 @@ public:
 
     MCNAPI void forEachDimension(::std::function<bool(::Dimension&)> callback);
 
-    MCNAPI ::WeakRef<::Dimension> getDimensionAtIndex(uint const index) const;
+    MCNAPI ::WeakRef<::Dimension> getDimensionAtIndex(uint index) const;
 
     MCNAPI uint64 getNumDimensions() const;
 

@@ -32,7 +32,6 @@ MCNAPI ::ContentView* availableContentView(
     bool                                                 isEditorModeEnabled
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI void finalizeMoveResource(
     ::std::vector<::std::shared_ptr<::PackContentItem const>> const& contentToMove,
     ::ContentView*                                                   selectedContentView,
@@ -40,19 +39,7 @@ MCNAPI void finalizeMoveResource(
     ::ContentTierInfo const&                                         contentTierInfo,
     ::PackListType                                                   toPackList
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI void finalizeMoveResource(
-    ::std::vector<::std::shared_ptr<::PackContentItem const>> const& contentToMove,
-    ::ContentView*                                                   selectedContentView,
-    ::IContentManager&                                               contentManager,
-    ::ContentTierInfo const&                                         contentTierInfo,
-    ::PackListType const                                             toPackList
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::MoveResourcePackResult moveResource(
     ::std::shared_ptr<::PackContentItem> const&          item,
     ::ContentView*                                       selectedContentView,
@@ -64,21 +51,6 @@ MCNAPI ::MoveResourcePackResult moveResource(
     bool                                                 isEditorModeEnabled,
     bool                                                 forceMove
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::MoveResourcePackResult moveResource(
-    ::std::shared_ptr<::PackContentItem> const&                item,
-    ::ContentView*                                             selectedContentView,
-    ::IContentManager&                                         contentManager,
-    ::PackListType const                                       fromPackList,
-    ::ContentTierInfo const                                    contentTierInfo,
-    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> const entitlementManager,
-    ::std::vector<::PackIdVersion> const&                      initialSelectedPacks,
-    bool const                                                 isEditorModeEnabled,
-    bool const                                                 forceMove
-);
-#endif
 
 MCNAPI ::ContentView* realmsContentView(
     ::IContentManagerContext&                            contentManagerContext,

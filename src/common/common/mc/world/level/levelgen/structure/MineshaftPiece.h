@@ -25,19 +25,7 @@ public:
     // NOLINTBEGIN
     virtual bool isInInvalidLocation(::BlockSource& region, ::BoundingBox const& chunkBB) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool canBeReplaced(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool canBeReplaced(
-        ::BlockSource&       region,
-        int const            x,
-        int const            y,
-        int const            z,
-        ::BoundingBox const& chunkBB
-    ) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -72,13 +60,6 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isInInvalidLocation(::BlockSource& region, ::BoundingBox const& chunkBB);
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool $canBeReplaced(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool
-    $canBeReplaced(::BlockSource& region, int const x, int const y, int const z, ::BoundingBox const& chunkBB);
-#endif
     // NOLINTEND
 };

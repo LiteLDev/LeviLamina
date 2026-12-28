@@ -25,7 +25,6 @@ namespace ContentViewManagementUtils {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI ::MoveResourcePackResult canMoveResource(
     ::std::shared_ptr<::PackContentItem const> const&          packItem,
     ::std::vector<::std::shared_ptr<::PackContentItem const>>& contentToMove,
@@ -36,28 +35,8 @@ MCNAPI ::MoveResourcePackResult canMoveResource(
     bool                                                       isEditorModeEnabled,
     bool                                                       forceMove
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::MoveResourcePackResult canMoveResource(
-    ::std::shared_ptr<::PackContentItem const> const&          packItem,
-    ::std::vector<::std::shared_ptr<::PackContentItem const>>& contentToMove,
-    ::PackListType const                                       toPackList,
-    ::ContentTierInfo const                                    contentTierInfo,
-    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager> const entitlementManager,
-    ::std::vector<::PackIdVersion> const&                      initialSelectedPacks,
-    bool const                                                 isEditorModeEnabled,
-    bool const                                                 forceMove
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string getContentTitle(::std::shared_ptr<::DlcValidationState> dlcState, bool insertColorCodes);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string getContentTitle(::std::shared_ptr<::DlcValidationState> const dlcState, bool insertColorCodes);
-#endif
 
 MCNAPI ::std::string
 getFileSizeDialogBody(::std::string const& locStringId, ::std::string const& title, bool insertColorCodes);

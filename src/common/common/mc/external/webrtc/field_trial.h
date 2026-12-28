@@ -17,7 +17,7 @@ MCNAPI void InitFieldTrialsFromString(char const* trials_string);
 
 MCNAPI void InsertOrReplaceFieldTrialStringsInMap(
     ::std::map<::std::string, ::std::string>* fieldtrial_map,
-    ::std::string_view const                  trials_string
+    ::std::string_view                        trials_string
 );
 
 MCNAPI ::std::string MergeFieldTrialsStrings(::std::string_view first, ::std::string_view second);

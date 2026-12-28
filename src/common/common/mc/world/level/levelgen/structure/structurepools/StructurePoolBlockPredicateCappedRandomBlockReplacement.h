@@ -60,16 +60,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     StructurePoolBlockPredicateCappedRandomBlockReplacement(::std::map<::HashedString, ::HashedString> const&, uint);
-#endif
-
-#if defined(LL_PLAT_A)
-    StructurePoolBlockPredicateCappedRandomBlockReplacement(
-        ::std::map<::HashedString, ::HashedString> const&,
-        uint const
-    );
-#endif
     // NOLINTEND
 
 public:

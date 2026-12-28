@@ -11,7 +11,7 @@ MCNAPI ::std::vector<uchar> convertSingleChannelTextureDataToRGBA(::gsl::span<uc
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::vector<uchar> convertSingleChannelTextureDataToRGBA(::gsl::span<uchar const> const textureData);
+MCNAPI ::std::vector<uchar> convertSingleChannelTextureDataToRGBA(::gsl::span<uchar const> textureData);
 #endif
 // NOLINTEND
 

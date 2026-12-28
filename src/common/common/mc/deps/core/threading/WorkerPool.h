@@ -87,7 +87,6 @@ public:
 
     WorkerPool(::std::string_view, ::Core::Profile::ThreadFrameType, ::WorkerPoolConfig const&);
 
-#if !defined(LL_PLAT_A)
     WorkerPool(
         ::std::string_view,
         ::Core::Profile::ThreadFrameType,
@@ -96,18 +95,6 @@ public:
         ::std::optional<uint64>,
         ::std::optional<int>
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    WorkerPool(
-        ::std::string_view,
-        ::Core::Profile::ThreadFrameType,
-        uint64,
-        ::Bedrock::Threading::OSThreadPriority const&,
-        ::std::optional<uint64> const,
-        ::std::optional<int> const
-    );
-#endif
     // NOLINTEND
 
 public:

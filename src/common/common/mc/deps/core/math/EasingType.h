@@ -10,10 +10,8 @@ enum class EasingType : LL_PLATVAL_CA(int, uint){
     OutBounce = 24,  InOutBounce = 25,  InBack = 26, OutBack = 27, InOutBack = 28,  InElastic = 29,
     OutElastic = 30, InOutElastic = 31, Count = 32,  Invalid = 33,
 };
-#if !defined(LL_PLAT_A)
 
 // clang-format off
 template <>
 MCAPI ::ll::type_id_ref Bedrock::typeid_storage_impl<class CommandRegistry, ::EasingType>();
 // clang-format on
-#endif

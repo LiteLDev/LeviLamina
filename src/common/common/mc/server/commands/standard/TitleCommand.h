@@ -75,7 +75,6 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static bool _sendEvent(
         ::Level&                              level,
         ::std::string const&                  sender,
@@ -84,18 +83,6 @@ public:
         ::std::optional<::std::string> const& filteredTitle,
         ::SetTitlePacketPayload::TitleType    titleType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static bool _sendEvent(
-        ::Level&                                 level,
-        ::std::string const&                     sender,
-        ::std::vector<::EntityContext> const&    targets,
-        ::std::string const&                     title,
-        ::std::optional<::std::string> const&    filteredTitle,
-        ::SetTitlePacketPayload::TitleType const titleType
-    );
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
     // NOLINTEND

@@ -324,7 +324,6 @@ public:
 
     MCNAPI explicit Font(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
-#if defined(LL_PLAT_C)
     MCNAPI bool _chopString(
         ::std::string&                                                                 currentLine,
         ::std::string&                                                                 activeFormatting,
@@ -337,22 +336,6 @@ public:
         ::std::function<bool(::std::string_view const&, ::std::string&, float, uint&)> currentLineCallback,
         int&                                                                           outRemainingCharacterCount
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool _chopString(
-        ::std::string&                                                                       currentLine,
-        ::std::string&                                                                       activeFormatting,
-        float&                                                                               totalHeight,
-        uint&                                                                                remainingLineCount,
-        float                                                                                maxWidth,
-        bool                                                                                 showColorSymbol,
-        bool                                                                                 centered,
-        float                                                                                fontSize,
-        ::std::function<bool(::std::string_view const&, ::std::string&, float, uint&)> const currentLineCallback,
-        int&                                                                                 outRemainingCharacterCount
-    );
-#endif
 
     MCNAPI int _drawWordWrap(
         ::ScreenContext&    screenContext,
@@ -379,7 +362,7 @@ public:
     _getStringChopAmount(::std::string_view currentLine, bool showColorSymbol, float maxWidth, bool reserveHyphenWidth);
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool _isSpace(int const codepoint) const;
+    MCNAPI bool _isSpace(int codepoint) const;
 #endif
 
     MCNAPI ::std::shared_ptr<::Font::TextObject> _makeTextObject(
@@ -399,7 +382,6 @@ public:
         bool                autoGenNormalsAndTangents
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI int _processHeightWrap(
         ::std::string_view                                                             str,
         float                                                                          startX,
@@ -411,21 +393,6 @@ public:
         float                                                                          fontSize,
         ::std::function<bool(::std::string_view const&, ::std::string&, float, uint&)> currentLineCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI int _processHeightWrap(
-        ::std::string_view                                                                   str,
-        float                                                                                startX,
-        float                                                                                startY,
-        float                                                                                maxWidth,
-        uint                                                                                 maxLine,
-        bool                                                                                 showColorSymbol,
-        bool                                                                                 centered,
-        float                                                                                fontSize,
-        ::std::function<bool(::std::string_view const&, ::std::string&, float, uint&)> const currentLineCallback
-    );
-#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void calculateTextWidths(::std::string_view text, ::std::vector<int>& widths);
 
@@ -473,7 +440,6 @@ public:
         float               linePadding
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void drawTransformed(
         ::ScreenContext&    screenContext,
         ::std::string_view  str,
@@ -486,22 +452,6 @@ public:
         float               maxWidth,
         bool                shadow
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void drawTransformed(
-        ::ScreenContext&    screenContext,
-        ::std::string_view  str,
-        float               x,
-        float               y,
-        ::mce::Color const& color,
-        float               angle,
-        float               s,
-        bool                centered,
-        float               maxWidth,
-        bool const          shadow
-    );
-#endif
 
     MCNAPI void drawWithColorResetOverride(
         ::ScreenContext&    screenContext,
@@ -570,7 +520,6 @@ public:
     MCNAPI bool hasGlyphLocation(::ResourceLocation const& location) const;
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI int processLinesInBox(
         ::std::string_view                                                             str,
         float                                                                          maxWidth,
@@ -578,17 +527,6 @@ public:
         bool                                                                           showColorSymbol,
         ::std::function<bool(::std::string_view const&, ::std::string&, float, uint&)> currentLineCallback
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI int processLinesInBox(
-        ::std::string_view                                                                   str,
-        float                                                                                maxWidth,
-        uint                                                                                 maxLines,
-        bool                                                                                 showColorSymbol,
-        ::std::function<bool(::std::string_view const&, ::std::string&, float, uint&)> const currentLineCallback
-    );
-#endif
 
     MCNAPI void resetFontData(bool uploadTextureImmediately);
 

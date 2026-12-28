@@ -51,7 +51,7 @@ public:
     MCNAPI void clear();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void enableField(::mce::VertexField const field);
+    MCNAPI void enableField(::mce::VertexField field);
 
     MCNAPI void expandAABBWith(::glm::vec3 const& vertex);
 
@@ -63,7 +63,7 @@ public:
     MCNAPI ::mce::MeshDataVertexFieldCounts getVertexFieldCount() const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool hasField(::mce::VertexField const field) const;
+    MCNAPI bool hasField(::mce::VertexField field) const;
 #endif
 
     MCNAPI ::mce::MeshData& operator=(::mce::MeshData&&);

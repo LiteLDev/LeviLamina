@@ -35,13 +35,13 @@ public:
     MCNAPI explicit ImageDescription(::mce::Image const& image);
 
     MCNAPI ImageDescription(
-        uint const                 width,
-        uint const                 height,
-        ::mce::TextureFormat const format,
-        ::cg::ColorSpace const     colorSpace,
-        ::cg::ImageType            imageType,
-        uint const                 arraySizeOrDepth,
-        ::mce::AlphaUsage          alphaUsage
+        uint                 width,
+        uint                 height,
+        ::mce::TextureFormat format,
+        ::cg::ColorSpace     colorSpace,
+        ::cg::ImageType      imageType,
+        uint                 arraySizeOrDepth,
+        ::mce::AlphaUsage    alphaUsage
     );
 
     MCNAPI uint getArraySize() const;
@@ -60,9 +60,9 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::cg::ImageDescription const& rhs) const;
 
-    MCNAPI void setArraySize(uint const size);
+    MCNAPI void setArraySize(uint size);
 
-    MCNAPI void setDepth(uint const depth);
+    MCNAPI void setDepth(uint depth);
 #endif
     // NOLINTEND
 
@@ -93,12 +93,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI static uint getStrideFromFormat(::mce::TextureFormat textureFormat);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static uint getStrideFromFormat(::mce::TextureFormat const textureFormat);
+#if !defined(LL_PLAT_S)
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static uint getStrideFromFormat(::mce::TextureFormat textureFormat);
 #endif
     // NOLINTEND
 
@@ -109,13 +105,13 @@ public:
     MCNAPI void* $constructor(::mce::Image const& image);
 
     MCNAPI void* $constructor(
-        uint const                 width,
-        uint const                 height,
-        ::mce::TextureFormat const format,
-        ::cg::ColorSpace const     colorSpace,
-        ::cg::ImageType            imageType,
-        uint const                 arraySizeOrDepth,
-        ::mce::AlphaUsage          alphaUsage
+        uint                 width,
+        uint                 height,
+        ::mce::TextureFormat format,
+        ::cg::ColorSpace     colorSpace,
+        ::cg::ImageType      imageType,
+        uint                 arraySizeOrDepth,
+        ::mce::AlphaUsage    alphaUsage
     );
 #endif
     // NOLINTEND

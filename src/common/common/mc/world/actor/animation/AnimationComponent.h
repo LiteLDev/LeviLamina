@@ -157,7 +157,7 @@ public:
         ::std::set<::HashedString, ::Util::HashStringHashGreater>& animationControllerNameStack
     );
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::ActorAnimationControllerStatePlayer> editGlobalAnimationData(
         ::HashedString const& friendlyName,
         float                 blendOutTime,
@@ -166,20 +166,7 @@ public:
         ::std::string const&  nextStateName,
         ::std::string const&  runtimeController
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::shared_ptr<::ActorAnimationControllerStatePlayer> editGlobalAnimationData(
-        ::HashedString const& friendlyName,
-        float                 blendOutTime,
-        ::std::string const&  stopExpression,
-        ::MolangVersion const stopExpressionVersion,
-        ::std::string const&  nextStateName,
-        ::std::string const&  runtimeController
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::ActorAnimationPlayer> findAnimation(
         ::HashedString const& rawAnimationName
     );
@@ -269,9 +256,8 @@ public:
     MCNAPI void serverUpdate(::Actor& actor);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setCurrentAnimationControllerStatePlayer(
-        ::std::shared_ptr<::ActorAnimationControllerStatePlayer> const statePlayer
-    );
+    MCNAPI void
+    setCurrentAnimationControllerStatePlayer(::std::shared_ptr<::ActorAnimationControllerStatePlayer> statePlayer);
 
     MCNAPI void setInitializedScriptsRun(bool);
 

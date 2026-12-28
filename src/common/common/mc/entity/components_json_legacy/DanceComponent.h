@@ -30,7 +30,7 @@ public:
 
     MCNAPI void initFromDefinition(::Actor& actor);
 
-    MCNAPI void initFromDefinition(::Actor& actor, float const distance);
+    MCNAPI void initFromDefinition(::Actor& actor, float distance);
 #endif
     // NOLINTEND
 

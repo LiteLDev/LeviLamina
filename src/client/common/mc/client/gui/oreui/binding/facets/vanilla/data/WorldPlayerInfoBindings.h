@@ -43,7 +43,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI WorldPlayerInfoBindings(
         ::mce::UUID                              uuid,
         ::LocalPlayer const*                     localPlayer,
@@ -52,34 +51,12 @@ public:
         bool                                     isHost,
         ::BuildPlatform                          platform
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI WorldPlayerInfoBindings(
-        ::mce::UUID const                        uuid,
-        ::LocalPlayer const*                     localPlayer,
-        ::std::shared_ptr<::Social::User>        user,
-        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel,
-        bool                                     isHost,
-        ::BuildPlatform                          platform
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI WorldPlayerInfoBindings(
         ::mce::UUID                              uuid,
         ::PlayerListEntry const*                 playerDetails,
         ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI WorldPlayerInfoBindings(
-        ::mce::UUID const                        uuid,
-        ::PlayerListEntry const*                 playerDetails,
-        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
-    );
-#endif
 
     MCNAPI WorldPlayerInfoBindings(::OreUI::WorldPlayerInfoBindings const& data);
 
@@ -104,7 +81,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::mce::UUID                              uuid,
         ::LocalPlayer const*                     localPlayer,
@@ -113,34 +89,12 @@ public:
         bool                                     isHost,
         ::BuildPlatform                          platform
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::mce::UUID const                        uuid,
-        ::LocalPlayer const*                     localPlayer,
-        ::std::shared_ptr<::Social::User>        user,
-        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel,
-        bool                                     isHost,
-        ::BuildPlatform                          platform
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::mce::UUID                              uuid,
         ::PlayerListEntry const*                 playerDetails,
         ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::mce::UUID const                        uuid,
-        ::PlayerListEntry const*                 playerDetails,
-        ::std::optional<::PlayerPermissionLevel> playerPermissionLevel
-    );
-#endif
 
     MCNAPI void* $constructor(::OreUI::WorldPlayerInfoBindings const& data);
     // NOLINTEND

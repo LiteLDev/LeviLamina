@@ -106,28 +106,17 @@ public:
     MCNAPI void applyDefaultTransform();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI void begin(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void begin(
         ::Tessellator::DebugContextCallback debugContextCallback,
         ::mce::PrimitiveMode                mode,
         int                                 reservedVertices,
         bool                                buildFaceData
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void begin(
-        ::Tessellator::DebugContextCallback debugContextCallback,
-        ::mce::PrimitiveMode const          mode,
-        int const                           reservedVertices,
-        bool const                          buildFaceData
-    );
-
-    MCNAPI void begin(
-        ::Tessellator::DebugContextCallback debugContextCallback,
-        int const                           reservedVertices,
-        bool const                          buildFaceData
-    );
+    MCNAPI void
+    begin(::Tessellator::DebugContextCallback debugContextCallback, int reservedVertices, bool buildFaceData);
 
     MCNAPI void beginIndices(uint64 estimateCount);
 #endif
@@ -135,7 +124,7 @@ public:
     MCNAPI void beginOverride(::Tessellator::DebugContextCallback debugContextCallback);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void bone0(ushort const index);
+    MCNAPI void bone0(ushort index);
 
     MCNAPI void cancel();
 #endif
@@ -154,27 +143,18 @@ public:
     MCNAPI void colorABGR(int c);
 
     MCNAPI ::mce::Mesh
-    end(::std::string_view const                     debugName,
-        ::SupplementaryFieldAutoGenerationMode const supplementaryFieldGenerationMode);
+    end(::std::string_view debugName, ::SupplementaryFieldAutoGenerationMode supplementaryFieldGenerationMode);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI ::mce::Mesh
-    end(::Tessellator::UploadMode              uploadMode,
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::mce::Mesh end(
+        ::Tessellator::UploadMode              uploadMode,
         ::std::string_view                     debugName,
-        ::SupplementaryFieldAutoGenerationMode supplementaryFieldGenerationMode);
-#endif
+        ::SupplementaryFieldAutoGenerationMode supplementaryFieldGenerationMode
+    );
 
 #if defined(LL_PLAT_A)
     MCNAPI ::mce::Mesh
-    end(::Tessellator::UploadMode const              uploadMode,
-        ::std::string_view const                     debugName,
-        ::SupplementaryFieldAutoGenerationMode const supplementaryFieldGenerationMode);
-
-    MCNAPI ::mce::Mesh endOverride(
-        ::std::string_view const                     debugName,
-        ::SupplementaryFieldAutoGenerationMode const supplementaryFieldGenerationMode
-    );
+    endOverride(::std::string_view debugName, ::SupplementaryFieldAutoGenerationMode supplementaryFieldGenerationMode);
 
     MCNAPI bool forceTessellateIntercept() const;
 
@@ -194,7 +174,7 @@ public:
 
     MCNAPI void noColor();
 
-    MCNAPI void normal(::Vec3 const& n, float const w);
+    MCNAPI void normal(::Vec3 const& n, float w);
 
     MCNAPI void normal(float x, float y, float z, float w);
 
@@ -215,16 +195,11 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void resetTransform(bool setToIdentity);
 
-#if defined(LL_PLAT_C)
     MCNAPI void
     rotateAroundPivot(::Vec3 const& pivotOffset, float angle, ::Vec3 const& rotationAxis, bool preTransform);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void
-    rotateAroundPivot(::Vec3 const& pivotOffset, float const angle, ::Vec3 const& rotationAxis, bool preTransform);
-
-    MCNAPI void setHasNormals(bool const hasNormal);
+    MCNAPI void setHasNormals(bool hasNormal);
 
     MCNAPI void setPostTransformOffset(::Vec3 const& v);
 

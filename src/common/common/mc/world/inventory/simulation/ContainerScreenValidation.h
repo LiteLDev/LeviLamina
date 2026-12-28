@@ -47,25 +47,11 @@ public:
     // NOLINTBEGIN
     virtual ~ContainerScreenValidation();
 
-#if !defined(LL_PLAT_A)
     virtual ::ContainerValidationResult
     tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual ::ContainerValidationResult
-    tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
-#endif
-
-#if !defined(LL_PLAT_A)
     virtual ::ContainerValidationCraftResult
     getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::ContainerValidationCraftResult
-    getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
-#endif
 
     virtual ::ContainerValidationResult tryActivate();
     // NOLINTEND
@@ -105,21 +91,11 @@ public:
         bool                           isInternalTransfer
     );
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::ContainerValidationResult _tryTransferSpecial(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ContainerValidationResult _tryTransferSpecial(
         ::ContainerValidationSlotData const& srcSlotData,
         int                                  transferAmount,
         ::ContainerScreenRequestActionType   actionType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ContainerValidationResult _tryTransferSpecial(
-        ::ContainerValidationSlotData const&     srcSlotData,
-        int const                                transferAmount,
-        ::ContainerScreenRequestActionType const actionType
-    );
-#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::std::optional<::ContainerIterationRange>
@@ -140,50 +116,26 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool tryCommitActionResults();
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::ContainerValidationResult tryConsume(::ContainerValidationSlotData const& srcSlotData, int transferAmount);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::ContainerValidationResult
-    tryConsume(::ContainerValidationSlotData const& srcSlotData, int const transferAmount);
-
-    MCNAPI ::ContainerValidationResult
-    tryDestroy(::ContainerValidationSlotData const& srcSlotData, int const transferAmount);
+    MCNAPI ::ContainerValidationResult tryDestroy(::ContainerValidationSlotData const& srcSlotData, int transferAmount);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::ContainerValidationResult
     tryDrop(::ContainerValidationSlotData const& srcSlotData, int transferAmount, bool dropRandomly);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ContainerValidationResult
-    tryDrop(::ContainerValidationSlotData const& srcSlotData, int const transferAmount, bool const dropRandomly);
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::ContainerValidationResult trySwap(
         ::ContainerValidationSlotData const& srcSlotData,
         ::ContainerValidationSlotData const& dstSlotData
     );
 
-#if !defined(LL_PLAT_A)
-    MCAPI ::ContainerValidationResult tryTransfer(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ContainerValidationResult tryTransfer(
         ::ContainerValidationSlotData const& srcSlotData,
         ::ContainerValidationSlotData const& dstSlotData,
         int                                  transferAmount,
         bool                                 isAllowingPartialTransfer
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ContainerValidationResult tryTransfer(
-        ::ContainerValidationSlotData const& srcSlotData,
-        ::ContainerValidationSlotData const& dstSlotData,
-        int const                            transferAmount,
-        bool                                 isAllowingPartialTransfer
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -221,25 +173,11 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ::ContainerValidationResult
     $tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::ContainerValidationResult
-    $tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI ::ContainerValidationCraftResult
     $getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::ContainerValidationCraftResult
-    $getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
-#endif
 
     MCNAPI ::ContainerValidationResult $tryActivate();
     // NOLINTEND

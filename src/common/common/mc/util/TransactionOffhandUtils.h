@@ -23,31 +23,19 @@ namespace TransactionOffhandUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void setOrClearItem(::HandSlot handSlot, ::ItemStack const& item, ::Player& player);
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void setOrClearItem(::HandSlot const handSlot, ::ItemStack const& item, ::Player& player);
-
-MCNAPI ::InventoryAction createInventoryAction(
-    ::HandSlot const   handSlot,
-    int const          inventorySlot,
-    ::ItemStack const& oldItem,
-    ::ItemStack const& newItem
-);
+MCNAPI ::InventoryAction
+createInventoryAction(::HandSlot handSlot, int inventorySlot, ::ItemStack const& oldItem, ::ItemStack const& newItem);
 
 MCNAPI void
-setTransactionSlot(::HandSlot const handSlot, ::Player const& player, ::ItemReleaseInventoryTransaction& transaction);
+setTransactionSlot(::HandSlot handSlot, ::Player const& player, ::ItemReleaseInventoryTransaction& transaction);
+
+MCNAPI void setTransactionSlot(::HandSlot handSlot, ::Player const& player, ::ItemUseInventoryTransaction& transaction);
 
 MCNAPI void
-setTransactionSlot(::HandSlot const handSlot, ::Player const& player, ::ItemUseInventoryTransaction& transaction);
-
-MCNAPI void setTransactionSlot(
-    ::HandSlot const                      handSlot,
-    ::Player const&                       player,
-    ::ItemUseOnActorInventoryTransaction& transaction
-);
+setTransactionSlot(::HandSlot handSlot, ::Player const& player, ::ItemUseOnActorInventoryTransaction& transaction);
 #endif
 // NOLINTEND
 

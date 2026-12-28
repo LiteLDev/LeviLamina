@@ -95,18 +95,12 @@ public:
 
     MCNAPI bool hasBook() const;
 
-    MCNAPI bool isPageInBounds(int const page) const;
+    MCNAPI bool isPageInBounds(int page) const;
 #endif
 
     MCNAPI void setItemFromBlock(int slot, ::ItemStack const& item);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void setPageOnServer(int page, ::BlockSource& region);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setPageOnServer(int const page, ::BlockSource& region);
-#endif
     // NOLINTEND
 
 public:

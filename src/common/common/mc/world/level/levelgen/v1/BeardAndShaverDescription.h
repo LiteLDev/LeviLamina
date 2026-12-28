@@ -28,10 +28,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI BeardAndShaverDescription(
-        ::BeardingDescriptionCache const cache,
-        ::BeardKernel const&             beardKernel,
-        float                            minBeardWidth,
-        float                            maxBeardWidth
+        ::BeardingDescriptionCache cache,
+        ::BeardKernel const&       beardKernel,
+        float                      minBeardWidth,
+        float                      maxBeardWidth
     );
 
     MCNAPI float calculateContribution(::BlockPos const& pos) const;
@@ -63,10 +63,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        ::BeardingDescriptionCache const cache,
-        ::BeardKernel const&             beardKernel,
-        float                            minBeardWidth,
-        float                            maxBeardWidth
+        ::BeardingDescriptionCache cache,
+        ::BeardKernel const&       beardKernel,
+        float                      minBeardWidth,
+        float                      maxBeardWidth
     );
 #endif
     // NOLINTEND

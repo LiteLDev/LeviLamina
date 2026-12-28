@@ -14,12 +14,6 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::unique_ptr<::std::array<float, 13824> const> createBeardKernel();
 
-#if !defined(LL_PLAT_A)
     MCNAPI static float getContribution(int dx, int dy, int dz);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static float getContribution(int const dx, int const dy, int const dz);
-#endif
     // NOLINTEND
 };

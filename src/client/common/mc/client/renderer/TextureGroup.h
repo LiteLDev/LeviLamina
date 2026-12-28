@@ -83,23 +83,12 @@ public:
     // NOLINTBEGIN
     virtual ~TextureGroup() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual ::mce::TexturePtr getTexture(
         ::ResourceLocation const& resourceLocation,
         bool                      forceReload,
         ::std::optional<uint>     optLoadOrder,
         ::cg::TextureSetLayerType textureType
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual ::mce::TexturePtr getTexture(
-        ::ResourceLocation const&       resourceLocation,
-        bool const                      forceReload,
-        ::std::optional<uint>           optLoadOrder,
-        ::cg::TextureSetLayerType const textureType
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -118,32 +107,21 @@ public:
         ::std::shared_ptr<::mce::ImageResourceLoader>             imageResourceLoader
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void _loadTextureAsyncUrgentlyIfTouched(
         ::std::pair<::ResourceLocation, ::TextureLoadMode> const& textureLoadKey,
         ::std::optional<::ResourceLoadType>                       optionalLoadType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _loadTextureAsyncUrgentlyIfTouched(
-        ::std::pair<::ResourceLocation, ::TextureLoadMode> const& textureLoadKey,
-        ::std::optional<::ResourceLoadType> const                 optionalLoadType
-    );
-#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _loadTexturesAsync(
         ::gsl::span<::ResourceLocationPair> locationPairs,
         ::std::optional<::ResourceLoadType> resourceLoadType
     );
-
-    MCNAPI void addEmptyTexture(::ResourceLocation const& resourceLocation, int width, int height);
 #endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void addEmptyTexture(::ResourceLocation const& resourceLocation, int const width, int const height);
+    MCNAPI void addEmptyTexture(::ResourceLocation const& resourceLocation, int width, int height);
 
+#if defined(LL_PLAT_A)
     MCNAPI void clearCPUStorage();
 #endif
 
@@ -159,14 +137,12 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)::cg::ImageBuffer* getCachedImageOrLoadAsync(::ResourceLocation const& imageToLoad);
 
-#if defined(LL_PLAT_C)
-    MCAPI ::cg::ImageBuffer* getCachedImageOrLoadSync(::ResourceLocation const& resourceLocation, bool forceReload);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::cg::ImageBuffer* getCachedImageOrLoadSync(
+        ::ResourceLocation const& resourceLocation,
+        bool                      forceReload
+    );
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::cg::ImageBuffer*
-    getCachedImageOrLoadSync(::ResourceLocation const& resourceLocation, bool const forceReload);
-
     MCNAPI ::ImageBufferResourceManager getImageBufferResourceManagerCopy() const;
 
     MCNAPI ::cg::ImageBuffer const& getMissingImageBuffer() const;
@@ -175,21 +151,14 @@ public:
     insertImageIntoCache(::ResourceLocation const& resourceLocation, ::cg::ImageBuffer&& imageBuffer);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCAPI bool isLoaded(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool isLoaded(
         ::ResourceLocation const& resourceLocation,
         bool                      ignoreCreation,
         ::cg::TextureSetLayerType textureType
     ) const;
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool isLoaded(
-        ::ResourceLocation const&       resourceLocation,
-        bool                            ignoreCreation,
-        ::cg::TextureSetLayerType const textureType
-    ) const;
-
     MCNAPI ::IsMissingTexture isMissingTexture(::ResourceLocation const& resourceLocation) const;
 
     MCNAPI bool isReloading() const;
@@ -198,23 +167,12 @@ public:
     MCNAPI ::nonstd::expected<void, ::std::error_condition>
     loadImageSyncAndInsertIntoCache(::ResourceLocation const& resourceLocation, bool splitAsArray);
 
-#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::Threading::Async<void> loadTextureAsync(
         ::ResourceLocation const&           resourceLocation,
         ::TextureLoadMode                   textureLoadMode,
         ::std::optional<::ResourceLoadType> resourceLoadType,
         ::std::optional<uint>               optLoadOrder
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::Bedrock::Threading::Async<void> loadTextureAsync(
-        ::ResourceLocation const&                 resourceLocation,
-        ::TextureLoadMode const                   textureLoadMode,
-        ::std::optional<::ResourceLoadType> const resourceLoadType,
-        ::std::optional<uint> const               optLoadOrder
-    );
-#endif
 
 #if defined(LL_PLAT_C)
     MCAPI void
@@ -239,19 +197,12 @@ public:
     );
 #endif
 
-#if defined(LL_PLAT_C)
     MCNAPI void setTextureMetadata(
         ::ResourceLocation const&                                      resourceLocation,
         ::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> textureSetDefinition
     );
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setTextureMetadata(
-        ::ResourceLocation const&                                            resourceLocation,
-        ::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> const textureSetDefinition
-    );
-
     MCNAPI void
     setTextureMetadata(::ResourceLocation const& resourceLocation, ::mce::TextureDescription const& textureDescription);
 
@@ -264,13 +215,7 @@ public:
 
     MCNAPI void unloadAllTextures();
 
-#if defined(LL_PLAT_C)
-    MCAPI bool unloadTexture(::ResourceLocation const& resourceLocation, bool assertOnFailure);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool unloadTexture(::ResourceLocation const& resourceLocation, bool const assertOnFailure);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool unloadTexture(::ResourceLocation const& resourceLocation, bool assertOnFailure);
 
 #if defined(LL_PLAT_C)
     MCAPI bool updateTextureInPlace(::ResourceLocation const& resourceLocation, ::cg::ImageBuffer imageBuffer);
@@ -294,20 +239,18 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void _loadTexturesAsync(
-        ::gsl::span<::ResourceLocationPair> const locationPairs,
-        ::std::optional<::ResourceLoadType> const resourceLoadType
+        ::gsl::span<::ResourceLocationPair> locationPairs,
+        ::std::optional<::ResourceLoadType> resourceLoadType
     );
 
-    MCNAPI void loadTexturesAsync(
-        ::gsl::span<::ResourceLocation> const     locations,
-        ::std::optional<::ResourceLoadType> const resourceLoadType
-    );
+    MCNAPI void
+    loadTexturesAsync(::gsl::span<::ResourceLocation> locations, ::std::optional<::ResourceLoadType> resourceLoadType);
 
     MCNAPI void reloadImages(
-        ::gsl::span<::ResourceLocationPair> const imagesToLoadAsync,
-        ::gsl::span<::ResourceLocation> const     imagesToImmediatelyLoad,
-        ::std::vector<::ResourceLocation>         texturesToKeep,
-        ::ImageCacheMode const
+        ::gsl::span<::ResourceLocationPair> imagesToLoadAsync,
+        ::gsl::span<::ResourceLocation>     imagesToImmediatelyLoad,
+        ::std::vector<::ResourceLocation>   texturesToKeep,
+        ::ImageCacheMode
     );
 #endif
     // NOLINTEND
@@ -346,23 +289,12 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ::mce::TexturePtr $getTexture(
         ::ResourceLocation const& resourceLocation,
         bool                      forceReload,
         ::std::optional<uint>     optLoadOrder,
         ::cg::TextureSetLayerType textureType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::mce::TexturePtr $getTexture(
-        ::ResourceLocation const&       resourceLocation,
-        bool const                      forceReload,
-        ::std::optional<uint>           optLoadOrder,
-        ::cg::TextureSetLayerType const textureType
-    );
-#endif
     // NOLINTEND
 
 public:

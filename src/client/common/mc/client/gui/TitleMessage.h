@@ -58,21 +58,11 @@ public:
 
     MCNAPI void setActionBarMessage(::std::string const& message, ::std::optional<::std::string> filteredMessage);
 
-#if defined(LL_PLAT_C)
     MCNAPI void setSubtitle(::std::string const& subtitle, ::std::optional<::std::string> filteredSubtitle);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void setSubtitle(::std::string const& subtitle, ::std::optional<::std::string> const filteredSubtitle);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI void setTitle(::std::string const& title, ::std::optional<::std::string> filteredTitle);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setTitle(::std::string const& title, ::std::optional<::std::string> const filteredTitle);
-
     MCNAPI void setTitleAnimationTimes(int fadeInTime, int stayTime, int fadeOutTime);
 #endif
     // NOLINTEND

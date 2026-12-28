@@ -3,18 +3,30 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
 #include "mc/deps/core/threading/TaskGroup.h"
+#endif
 #include "mc/deps/nether_net/NetworkID.h"
+#if !defined(LL_PLAT_A)
 #include "mc/deps/nether_net/p2p/NetworkID.h"
 #include "mc/deps/nether_net/realms/NetworkID.h"
+#endif
 #include "mc/network/services/signaling/IJsonRpcComponent.h"
+#if !defined(LL_PLAT_A)
 #include "mc/network/services/signaling/player_messaging/NetworkID.h"
 #include "mc/platform/UUID.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ISignalingJsonRpcInterop;
+#if defined(LL_PLAT_A)
+class TaskGroup;
+#endif
 namespace JsonRpc { class JsonRpcProvider; }
+#if defined(LL_PLAT_A)
+namespace PlayerMessaging { struct NetworkID; }
+#endif
 // clang-format on
 
 namespace JsonRpc {
@@ -36,7 +48,13 @@ public:
     // NOLINTBEGIN
     virtual void initialize(::std::shared_ptr<::JsonRpc::JsonRpcProvider> provider) /*override*/;
 
+#if !defined(LL_PLAT_A)
     virtual ~WebRtcComponent() /*override*/ = default;
+#endif
+
+#if defined(LL_PLAT_A)
+    virtual ~WebRtcComponent() /*override*/;
+#endif
     // NOLINTEND
 
 public:

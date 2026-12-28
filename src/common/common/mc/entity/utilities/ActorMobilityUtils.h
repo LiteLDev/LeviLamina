@@ -188,7 +188,7 @@ MCNAPI float getSpeed(
 MCNAPI bool hasJumpActionOverrideForVehicle(
     ::ActorDataFlagComponent const&      vehicleActorFlag,
     ::MovementAttributesComponent const& vehicleAttributes,
-    bool const                           isMob
+    bool                                 isMob
 );
 
 MCNAPI bool isGliding(::ActorDataFlagComponent const& actorData);

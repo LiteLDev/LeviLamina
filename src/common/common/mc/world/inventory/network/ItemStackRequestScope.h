@@ -43,8 +43,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI int
-    addRequestToFilterString(::std::string const& stringToFilter, ::TextProcessingEventOrigin const origin) const;
+    MCNAPI int addRequestToFilterString(::std::string const& stringToFilter, ::TextProcessingEventOrigin origin) const;
 
     MCNAPI ::ItemStackRequestId getCurrentRequestId() const;
 #endif

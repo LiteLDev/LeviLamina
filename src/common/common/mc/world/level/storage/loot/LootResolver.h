@@ -44,14 +44,7 @@ public:
         ::CommandOutput*     commandOutput
     );
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::optional<::std::vector<::ItemStack>>
     getItemsFromMining(::BlockSource const& region, ::BlockPos positionToMine, ::ItemStack const& tool);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::optional<::std::vector<::ItemStack>>
-    getItemsFromMining(::BlockSource const& region, ::BlockPos const positionToMine, ::ItemStack const& tool);
-#endif
     // NOLINTEND
 };

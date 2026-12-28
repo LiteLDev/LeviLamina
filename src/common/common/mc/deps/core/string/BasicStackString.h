@@ -59,13 +59,7 @@ public:
 
     BasicStackString(::Core::BasicStackString<char, 1024>&&);
 
-#if !defined(LL_PLAT_A)
     explicit BasicStackString(::std::string_view);
-#endif
-
-#if defined(LL_PLAT_A)
-    explicit BasicStackString(::std::string_view const);
-#endif
     // NOLINTEND
 };
 

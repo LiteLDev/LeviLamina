@@ -165,22 +165,9 @@ public:
     MCNAPI ::std::optional<::Vec3>
     _getPositionToSpawnItemSpawner(::BlockSource& region, ::std::vector<::ActorUniqueID> const& eligibleActorIds) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI bool _hasLineOfSight(::BlockSource const& region, ::Vec3 from, ::Vec3 to, float maxRange) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool
-    _hasLineOfSight(::BlockSource const& region, ::Vec3 const from, ::Vec3 const to, float const maxRange) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI void _sendSmallFlame(::BlockSource& region, ::Vec3 center);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _sendSmallFlame(::BlockSource& region, ::Vec3 const center);
-#endif
 
     MCNAPI void _setUpdated(::BlockSource& region);
 
@@ -265,20 +252,10 @@ public:
 
     MCNAPI static void _spawnItemSpawner(::BlockSource& region, ::Vec3 pos, ::ItemStack const& itemToSpawn);
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_S)
     MCNAPI static void addSpawnParticles(::Level& level, ::Vec3 pos, bool isOminous);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI static void addSpawnParticles(::Level& level, ::Vec3 const pos, bool isOminous);
-#endif
-
-#if defined(LL_PLAT_C)
     MCNAPI static void sendEjectItemParticles(::Level& level, ::BlockPos pos, bool isOminous);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void sendEjectItemParticles(::Level& level, ::BlockPos const pos, bool isOminous);
 #endif
     // NOLINTEND
 

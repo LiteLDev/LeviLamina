@@ -80,21 +80,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI Material(
-        ::dragon::materials::CompiledMaterialDefinition const&    materialDefinition,
-        ::std::unordered_map<::std::string, ::std::string> const& globalFlags,
-        ::std::optional<::dragon::platform::GraphicsPlatform>     platform
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI Material(
-        ::dragon::materials::CompiledMaterialDefinition const&      materialDefinition,
-        ::std::unordered_map<::std::string, ::std::string> const&   globalFlags,
-        ::std::optional<::dragon::platform::GraphicsPlatform> const platform
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) Material(::dragon::materials::CompiledMaterialDefinition const& materialDefinition, ::std::unordered_map<::std::string, ::std::string> const& globalFlags, ::std::optional<::dragon::platform::GraphicsPlatform> platform);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) ~Material();
 
@@ -109,37 +95,17 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     Material(
         ::std::istream&,
         ::std::unordered_map<::std::string, ::std::string> const&,
         ::std::optional<::dragon::platform::GraphicsPlatform>
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    Material(
-        ::std::istream&,
-        ::std::unordered_map<::std::string, ::std::string> const&,
-        ::std::optional<::dragon::platform::GraphicsPlatform> const
-    );
-#endif
-
-#if defined(LL_PLAT_C)
     Material(
         ::std::shared_ptr<::dragon::materials::CompiledMaterialDefinition const>,
         ::std::unordered_map<::std::string, ::std::string> const&,
         ::std::optional<::dragon::platform::GraphicsPlatform>
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    Material(
-        ::std::shared_ptr<::dragon::materials::CompiledMaterialDefinition const> const,
-        ::std::unordered_map<::std::string, ::std::string> const&,
-        ::std::optional<::dragon::platform::GraphicsPlatform> const
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -157,21 +123,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::dragon::materials::CompiledMaterialDefinition const&    materialDefinition,
         ::std::unordered_map<::std::string, ::std::string> const& globalFlags,
         ::std::optional<::dragon::platform::GraphicsPlatform>     platform
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::dragon::materials::CompiledMaterialDefinition const&      materialDefinition,
-        ::std::unordered_map<::std::string, ::std::string> const&   globalFlags,
-        ::std::optional<::dragon::platform::GraphicsPlatform> const platform
-    );
-#endif
     // NOLINTEND
 
 public:

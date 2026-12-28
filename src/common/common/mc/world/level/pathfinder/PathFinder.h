@@ -125,21 +125,9 @@ public:
 
     MCNAPI ::AABB _getAABBForHeightComputation(::BlockPos const& pos, ::Block const& block) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI float _getHeightAboveBlock(::BlockPos const& blockPos, float mobHeight) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI float _getHeightAboveBlock(::BlockPos const& blockPos, float const mobHeight) const;
-#endif
-
-#if !defined(LL_PLAT_A)
     MCNAPI float _getHeightBelowBlock(::BlockPos const& blockPos, float mobHeight) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI float _getHeightBelowBlock(::BlockPos const& blockPos, float const mobHeight) const;
-#endif
 
     MCNAPI ::PathfinderNode* _getNode(::BlockPos const& pos, ::NodeType nodeType);
 

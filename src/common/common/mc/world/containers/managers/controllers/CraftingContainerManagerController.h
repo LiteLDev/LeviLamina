@@ -259,13 +259,7 @@ public:
     virtual bool
     handleAddToStack(::SlotData const& dstSlot, ::SlotData const& srcSlot, ::ItemTakeType type) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual bool handleDrop(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual bool handleDrop(::SlotData const& srcSlot, ::ItemTransferAmount const transferAmount) /*override*/;
-#endif
 
     virtual void closeContainers() /*override*/;
 
@@ -281,27 +275,14 @@ public:
     );
 
     MCNAPI void _filterRecipes();
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::vector<::RecipeSearchResult> _getRecipesForItem(
         ::ItemInstance const&               recipeItem,
         ::std::vector<::std::string> const& tags,
         ::ItemRegistryRef                   itemRegistry,
         bool
     );
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::vector<::RecipeSearchResult> _getRecipesForItem(
-        ::ItemInstance const&               recipeItem,
-        ::std::vector<::std::string> const& tags,
-        ::ItemRegistryRef const             itemRegistry,
-        bool
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void _handleItemCraftedEvents(
         ::ItemInstance const&               resultItem,
         ::std::vector<short> const&         ingredientIds,
@@ -352,29 +333,13 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& getExpandoItemGroupName(::std::string const& collectionName, int collectionIndex);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ItemInstance const& getGhostItem(::std::string const& collectionName, int collectionIndex) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::ItemInstance const& getGhostItem(::std::string const& collectionName, int const collectionIndex) const;
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI int getIndexForCreativeItem(::std::string const& collectionName, ::ItemStackBase const& item) const;
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI ::ItemInstance const& getRecipeItem(::std::string const& collectionName, int collectionIndex) const;
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ::ItemInstance const& getRecipeItem(::std::string const& collectionName, int const collectionIndex) const;
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::std::string const& getSearchString() const;
 
     MCNAPI void handleRecipeSelect(
@@ -493,17 +458,9 @@ public:
     );
 
     MCNAPI bool $handleAddToStack(::SlotData const& dstSlot, ::SlotData const& srcSlot, ::ItemTakeType type);
-#endif
 
-#if defined(LL_PLAT_C)
     MCNAPI bool $handleDrop(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI bool $handleDrop(::SlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI void $closeContainers();
 
     MCNAPI ::ItemStackBase const& $getTakeableItemStackBase(::SlotData const& slot) const;

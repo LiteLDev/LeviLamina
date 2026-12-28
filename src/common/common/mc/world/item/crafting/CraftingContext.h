@@ -86,13 +86,13 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~CraftingContext();
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid);
+    MCNAPI bool copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid);
 
     MCNAPI ::BaseGameVersion getBaseGameVersion() const;
 
     MCNAPI ::MapItemSavedData* getMapSavedData(::CompoundTag const* instance) const;
 
-    MCNAPI ::MapItemSavedData* getMapSavedData(::ActorUniqueID const uuid) const;
+    MCNAPI ::MapItemSavedData* getMapSavedData(::ActorUniqueID uuid) const;
 
     MCNAPI ::std::weak_ptr<::TrimMaterialRegistry const> const getTrimMaterialRegistry() const;
 

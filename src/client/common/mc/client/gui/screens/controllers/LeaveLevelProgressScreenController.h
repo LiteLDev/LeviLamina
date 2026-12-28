@@ -62,7 +62,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI LeaveLevelProgressScreenController(
         ::std::shared_ptr<::MinecraftScreenModel>          model,
         ::std::string const&                               calledFrom,
@@ -70,17 +69,6 @@ public:
         bool                                               loadAssets,
         bool                                               forceRenderBelow
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI LeaveLevelProgressScreenController(
-        ::std::shared_ptr<::MinecraftScreenModel>          model,
-        ::std::string const&                               calledFrom,
-        ::std::deque<::std::unique_ptr<::ProgressHandler>> progressInterfaces,
-        bool const                                         loadAssets,
-        bool                                               forceRenderBelow
-    );
-#endif
 
     MCNAPI void _closeEduCloudConflictPopup();
 
@@ -102,7 +90,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MinecraftScreenModel>          model,
         ::std::string const&                               calledFrom,
@@ -110,17 +97,6 @@ public:
         bool                                               loadAssets,
         bool                                               forceRenderBelow
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::shared_ptr<::MinecraftScreenModel>          model,
-        ::std::string const&                               calledFrom,
-        ::std::deque<::std::unique_ptr<::ProgressHandler>> progressInterfaces,
-        bool const                                         loadAssets,
-        bool                                               forceRenderBelow
-    );
-#endif
     // NOLINTEND
 
 public:

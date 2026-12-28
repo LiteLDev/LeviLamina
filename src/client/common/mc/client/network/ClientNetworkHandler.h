@@ -516,17 +516,9 @@ public:
         ::SubClientId recipientSubId
     ) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void
     onStoreOfferReceive(::ShowStoreOfferRedirectType redirectType, ::std::string const& offerID) /*override*/;
-#endif
 
-#if defined(LL_PLAT_A)
-    virtual void
-    onStoreOfferReceive(::ShowStoreOfferRedirectType const redirectType, ::std::string const& offerID) /*override*/;
-#endif
-
-#if defined(LL_PLAT_C)
     virtual void onDisconnect(
         ::NetworkIdentifier const&         source,
         ::Connection::DisconnectFailReason discoReason,
@@ -536,19 +528,6 @@ public:
         bool                               skipMessage,
         ::std::string const&               telemetryOverride
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void onDisconnect(
-        ::NetworkIdentifier const&               source,
-        ::Connection::DisconnectFailReason const discoReason,
-        ::Connection::DisconnectionStage const   disconnectStage,
-        ::std::string const&                     messageFromServer,
-        ::std::string const&                     messageBodyOverride,
-        bool                                     skipMessage,
-        ::std::string const&                     telemetryOverride
-    ) /*override*/;
-#endif
 
     virtual ::IncomingPacketFilterResult allowIncomingPacketId(
         ::NetworkIdentifierWithSubId const& id,
@@ -559,7 +538,6 @@ public:
     virtual ::OutgoingPacketFilterResult
     allowOutgoingPacket(::std::vector<::NetworkIdentifierWithSubId> const& ids, ::Packet const& packet) /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void handlePacketViolation(
         ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
         ::std::error_code const&                              errorCode,
@@ -571,21 +549,6 @@ public:
         ::SubClientId                                         senderSubId,
         uint                                                  packetSize
     ) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void handlePacketViolation(
-        ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
-        ::std::error_code const&                              errorCode,
-        ::PacketViolationResponse const                       response,
-        ::MinecraftPacketIds const                            packetId,
-        ::std::string&&                                       context,
-        ::NetworkIdentifier const&                            netId,
-        ::SubClientId const                                   clientSubId,
-        ::SubClientId const                                   senderSubId,
-        uint const                                            packetSize
-    ) /*override*/;
-#endif
 
     virtual void sendPacketViolationWarningPacket(
         ::std::error_code const&   errorCode,
@@ -930,16 +893,10 @@ public:
         ::SubClientId recipientSubId
     );
 
-#if defined(LL_PLAT_C)
     MCNAPI void $onStoreOfferReceive(::ShowStoreOfferRedirectType redirectType, ::std::string const& offerID);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void $onStoreOfferReceive(::ShowStoreOfferRedirectType const redirectType, ::std::string const& offerID);
-#endif
-
-#if defined(LL_PLAT_C)
-    MCAPI void $onDisconnect(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $onDisconnect(
         ::NetworkIdentifier const&         source,
         ::Connection::DisconnectFailReason discoReason,
         ::Connection::DisconnectionStage   disconnectStage,
@@ -948,19 +905,6 @@ public:
         bool                               skipMessage,
         ::std::string const&               telemetryOverride
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $onDisconnect(
-        ::NetworkIdentifier const&               source,
-        ::Connection::DisconnectFailReason const discoReason,
-        ::Connection::DisconnectionStage const   disconnectStage,
-        ::std::string const&                     messageFromServer,
-        ::std::string const&                     messageBodyOverride,
-        bool                                     skipMessage,
-        ::std::string const&                     telemetryOverride
-    );
-#endif
 
     MCNAPI ::IncomingPacketFilterResult
     $allowIncomingPacketId(::NetworkIdentifierWithSubId const& id, ::MinecraftPacketIds packetId, uint64 packetSize);
@@ -968,8 +912,8 @@ public:
     MCNAPI ::OutgoingPacketFilterResult
     $allowOutgoingPacket(::std::vector<::NetworkIdentifierWithSubId> const& ids, ::Packet const& packet);
 
-#if defined(LL_PLAT_C)
-    MCAPI void $handlePacketViolation(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $handlePacketViolation(
         ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
         ::std::error_code const&                              errorCode,
         ::PacketViolationResponse                             response,
@@ -980,21 +924,6 @@ public:
         ::SubClientId                                         senderSubId,
         uint                                                  packetSize
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $handlePacketViolation(
-        ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
-        ::std::error_code const&                              errorCode,
-        ::PacketViolationResponse const                       response,
-        ::MinecraftPacketIds const                            packetId,
-        ::std::string&&                                       context,
-        ::NetworkIdentifier const&                            netId,
-        ::SubClientId const                                   clientSubId,
-        ::SubClientId const                                   senderSubId,
-        uint const                                            packetSize
-    );
-#endif
 
     MCNAPI void $sendPacketViolationWarningPacket(
         ::std::error_code const&   errorCode,

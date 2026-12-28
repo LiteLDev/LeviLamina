@@ -32,13 +32,7 @@ public:
     // NOLINTBEGIN
     virtual void initialize() /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void updateDeviceId(bool isAnonymous) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void updateDeviceId(bool const isAnonymous) /*override*/;
-#endif
 
     virtual ::std::string const& getDeviceId() const /*override*/;
 
@@ -86,13 +80,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $initialize();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void $updateDeviceId(bool isAnonymous);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $updateDeviceId(bool const isAnonymous);
-#endif
 
     MCNAPI ::std::string const& $getDeviceId() const;
 

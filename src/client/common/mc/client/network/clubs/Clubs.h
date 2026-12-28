@@ -34,7 +34,7 @@ MCNAPI ::Clubs::ReportedItem parseReportedItem(::Json::Value const& reportedItem
 #if defined(LL_PLAT_A)
 MCNAPI ::Clubs::GenericStatus getGenericStatus(::Bedrock::Http::Response const& response);
 
-MCNAPI bool isSuccess(::Clubs::GenericStatus const status);
+MCNAPI bool isSuccess(::Clubs::GenericStatus status);
 #endif
 // NOLINTEND
 

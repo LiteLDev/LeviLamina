@@ -63,19 +63,10 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         LayerInfoVar(
             ::cg::TextureSetLayerType const&,
             ::std::variant<::cg::ImageDescription, ::ColorChannel, ::mce::Color>
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        LayerInfoVar(
-            ::cg::TextureSetLayerType const&,
-            ::std::variant<::cg::ImageDescription, ::ColorChannel, ::mce::Color> const
-        );
-#endif
 
 #if !defined(LL_PLAT_A)
         ::cg::TextureSetImageDescription::LayerInfoVar&
@@ -103,15 +94,9 @@ public:
     MCNAPI TextureSetImageDescription();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI explicit TextureSetImageDescription(::gsl::not_null<::cg::TextureSetDefinition const*> textureSet);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI explicit TextureSetImageDescription(::gsl::not_null<::cg::TextureSetDefinition const*> const textureSet);
-#endif
-
 #if !defined(LL_PLAT_S)
+    MCNAPI explicit TextureSetImageDescription(::gsl::not_null<::cg::TextureSetDefinition const*> textureSet);
+
     MCNAPI explicit TextureSetImageDescription(::cg::ImageDescription const& imageDesc);
 #endif
 
@@ -152,15 +137,9 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI void* $constructor(::gsl::not_null<::cg::TextureSetDefinition const*> textureSet);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::gsl::not_null<::cg::TextureSetDefinition const*> const textureSet);
-#endif
-
 #if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::gsl::not_null<::cg::TextureSetDefinition const*> textureSet);
+
     MCNAPI void* $constructor(::cg::ImageDescription const& imageDesc);
 #endif
     // NOLINTEND

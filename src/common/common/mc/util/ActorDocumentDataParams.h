@@ -29,7 +29,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI ActorDocumentDataParams(
         ::ComponentStorageLoadDataRefVariant<
             ::SharedTypes::v1_26_60::ActorDefinitions,
@@ -38,18 +37,6 @@ public:
         ::MinEngineVersion const&                  minEngineVersion,
         bool                                       isBaseGamePack
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ActorDocumentDataParams(
-        ::ComponentStorageLoadDataRefVariant<
-            ::SharedTypes::v1_26_60::ActorDefinitions,
-            ::SharedTypes::Beta::ActorDefinitions> value,
-        ::SemVersion const&                        formatVersion,
-        ::MinEngineVersion const&                  minEngineVersion,
-        bool const                                 isBaseGamePack
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI ActorDocumentDataParams(::ActorDocumentDataParams const&);
@@ -74,7 +61,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::ComponentStorageLoadDataRefVariant<
             ::SharedTypes::v1_26_60::ActorDefinitions,
@@ -83,18 +69,6 @@ public:
         ::MinEngineVersion const&                  minEngineVersion,
         bool                                       isBaseGamePack
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::ComponentStorageLoadDataRefVariant<
-            ::SharedTypes::v1_26_60::ActorDefinitions,
-            ::SharedTypes::Beta::ActorDefinitions> value,
-        ::SemVersion const&                        formatVersion,
-        ::MinEngineVersion const&                  minEngineVersion,
-        bool const                                 isBaseGamePack
-    );
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ActorDocumentDataParams const&);

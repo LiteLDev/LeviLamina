@@ -78,14 +78,7 @@ public:
     // NOLINTBEGIN
     virtual ~PartySystemSubController() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void handleToastEvent(::IToastEventListener::ToastEventType eventType, ::ToastMessage msg) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void
-    handleToastEvent(::IToastEventListener::ToastEventType const eventType, ::ToastMessage const msg) /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -101,13 +94,7 @@ public:
 
     MCNAPI void _showDestinationCookieToast(::PartySystemSubController::DestinationCookieToastRequest const& request);
 
-#if defined(LL_PLAT_C)
     MCNAPI void _showSnackbar(::std::string locStringKey, ::std::string localizationString);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _showSnackbar(::std::string const locStringKey, ::std::string const localizationString);
-#endif
 
     MCNAPI void _showTravelToast(
         ::ToastMessageType   toastType,
@@ -146,13 +133,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $handleToastEvent(::IToastEventListener::ToastEventType eventType, ::ToastMessage msg);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $handleToastEvent(::IToastEventListener::ToastEventType const eventType, ::ToastMessage const msg);
-#endif
     // NOLINTEND
 
 public:

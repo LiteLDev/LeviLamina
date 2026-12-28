@@ -113,7 +113,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::Option* get(::FeatureOptionID featureID);
 
-    MCNAPI ::FeatureOptionID getFeatureIDFromSaveTag(::std::string_view const featureSaveTag) const;
+    MCNAPI ::FeatureOptionID getFeatureIDFromSaveTag(::std::string_view featureSaveTag) const;
 #endif
 
     MCNAPI bool isEnabled(::FeatureOptionID featureID) const;

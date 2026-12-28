@@ -62,9 +62,9 @@ public:
     MCNAPI ::TradeTable* _getTradeTable();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void _setMaxTradeTier(int const tradeTier);
+    MCNAPI void _setMaxTradeTier(int tradeTier);
 
-    MCNAPI void _setTradeTier(int const tradeTier);
+    MCNAPI void _setTradeTier(int tradeTier);
 #endif
 
     MCNAPI void addAdditionalSaveData(::CompoundTag& tag) const;
@@ -124,7 +124,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void resupplyTrades();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void setCurrentTradeExp(int const currentTradeExp);
+    MCNAPI void setCurrentTradeExp(int currentTradeExp);
 #endif
 
 #if !defined(LL_PLAT_S)

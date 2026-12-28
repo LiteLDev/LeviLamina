@@ -28,7 +28,7 @@ public:
 
         HiRep(::absl::Duration::HiRep const&) = default;
 
-        explicit HiRep(int64 const);
+        explicit HiRep(int64);
 
         ::absl::Duration::HiRep& operator=(::absl::Duration::HiRep const&) = default;
 #endif

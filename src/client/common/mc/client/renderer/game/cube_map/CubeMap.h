@@ -22,6 +22,7 @@ namespace CubeMap {
 // NOLINTBEGIN
 #if defined(LL_PLAT_C)
 MCNAPI ::Matrix createCubeMapRotation(float value, bool isVanillaCubemap);
+#endif
 
 MCNAPI void renderCubeMap(
     ::ScreenContext&                                                screenContext,
@@ -32,19 +33,8 @@ MCNAPI void renderCubeMap(
     float                                                           renderDistance,
     ::std::variant<::CubeMap::InGame, ::CubeMap::InMainMenu> const& renderScenario
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI void renderCubeMap(
-    ::ScreenContext&                                                screenContext,
-    ::gsl::span<::mce::TexturePtr const, 6> const                   textures,
-    ::mce::ServerTexture const&                                     cubemapTexture,
-    ::Matrix const&                                                 cubemapWorldMatrix,
-    ::mce::MaterialPtr const&                                       material,
-    float                                                           renderDistance,
-    ::std::variant<::CubeMap::InGame, ::CubeMap::InMainMenu> const& renderScenario
-);
-
 MCNAPI void renderCubeMap(
     ::ScreenContext&                        screenContext,
     ::gsl::span<::mce::TexturePtr const, 6> textures,

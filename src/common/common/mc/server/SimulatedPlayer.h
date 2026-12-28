@@ -94,7 +94,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI SimulatedPlayer(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
@@ -112,27 +111,6 @@ public:
         bool                                               enableItemStackNetManager,
         ::EntityContext&                                   entityContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI SimulatedPlayer(
-        ::Level&                                           level,
-        ::PacketSender&                                    packetSender,
-        ::ServerNetworkSystem&                             network,
-        ::ClientBlobCache::Server::ActiveTransfersManager& clientCacheMirror,
-        ::GameType                                         playerGameType,
-        ::NetworkIdentifier const&                         owner,
-        ::SubClientId const                                subid,
-        ::std::function<void(::ServerPlayer&)>             playerLoadedCallback,
-        ::mce::UUID                                        uuid,
-        ::std::string const&                               deviceId,
-        ::PlayerAuthenticationType                         authType,
-        ::PlayerAuthenticationInfo const&                  authInfo,
-        int                                                maxChunkRadius,
-        bool                                               enableItemStackNetManager,
-        ::EntityContext&                                   entityContext
-    );
-#endif
 
     MCNAPI void _addMoveComponent();
 
@@ -274,8 +252,10 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI static ::ScriptModuleGameTest::ScriptNavigationResult
     _createNavigationResult(::NavigationComponent* navigation);
+#endif
 
-    MCAPI static ::SimulatedPlayer* create(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::SimulatedPlayer* create(
         ::std::string const&                                  name,
         ::Vec3 const&                                         spawnPos,
         ::Vec3 const&                                         spawnPosDelta,
@@ -286,21 +266,6 @@ public:
         ::std::string const&                                  xuid,
         ::std::optional<::ActorUniqueID>                      idOverride
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::SimulatedPlayer* create(
-        ::std::string const&                                  name,
-        ::Vec3 const&                                         spawnPos,
-        ::Vec3 const&                                         spawnPosDelta,
-        ::Vec2 const&                                         spawnRotation,
-        bool const                                            spawnLoadedFromSave,
-        ::DimensionType                                       dimensionId,
-        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> serverNetworkHandler,
-        ::std::string const&                                  xuid,
-        ::std::optional<::ActorUniqueID>                      idOverride
-    );
-#endif
 
     MCNAPI static ::SimulatedPlayer* create(
         ::std::string const&                                  name,
@@ -311,19 +276,13 @@ public:
         ::std::optional<::ActorUniqueID>                      idOverride
     );
 
-#if !defined(LL_PLAT_A)
-    MCAPI static ::SimulatedPlayer* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::SimulatedPlayer* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::SimulatedPlayer* tryGetFromEntity(::EntityContext& entity, bool includeRemoved);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::Level&                                           level,
         ::PacketSender&                                    packetSender,
@@ -341,27 +300,6 @@ public:
         bool                                               enableItemStackNetManager,
         ::EntityContext&                                   entityContext
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Level&                                           level,
-        ::PacketSender&                                    packetSender,
-        ::ServerNetworkSystem&                             network,
-        ::ClientBlobCache::Server::ActiveTransfersManager& clientCacheMirror,
-        ::GameType                                         playerGameType,
-        ::NetworkIdentifier const&                         owner,
-        ::SubClientId const                                subid,
-        ::std::function<void(::ServerPlayer&)>             playerLoadedCallback,
-        ::mce::UUID                                        uuid,
-        ::std::string const&                               deviceId,
-        ::PlayerAuthenticationType                         authType,
-        ::PlayerAuthenticationInfo const&                  authInfo,
-        int                                                maxChunkRadius,
-        bool                                               enableItemStackNetManager,
-        ::EntityContext&                                   entityContext
-    );
-#endif
     // NOLINTEND
 
 public:

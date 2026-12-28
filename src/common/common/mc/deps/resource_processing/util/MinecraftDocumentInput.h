@@ -81,7 +81,6 @@ public:
     MCNAPI
     MinecraftDocumentInput(::std::string_view payloadKey, ::SemVersion const& minModernVersion, ::std::string data);
 
-#if !defined(LL_PLAT_A)
     MCNAPI MinecraftDocumentInput(
         ::std::string_view payloadKey,
         ::SemVersion       minModernVersion,
@@ -91,19 +90,6 @@ public:
             ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
             ::rapidjson::CrtAllocator> payload
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI MinecraftDocumentInput(
-        ::std::string_view const payloadKey,
-        ::SemVersion             minModernVersion,
-        ::SemVersion             formatVersion,
-        ::rapidjson::GenericDocument<
-            ::rapidjson::UTF8<char>,
-            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
-            ::rapidjson::CrtAllocator> payload
-    );
-#endif
 
     MCNAPI MinecraftDocumentInput(
         ::Bedrock::Resources::MinecraftDocumentInput::NoPayloadCheck,
@@ -135,7 +121,6 @@ public:
 
     MCNAPI void* $constructor(::std::string_view payloadKey, ::SemVersion const& minModernVersion, ::std::string data);
 
-#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::string_view payloadKey,
         ::SemVersion       minModernVersion,
@@ -145,19 +130,6 @@ public:
             ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
             ::rapidjson::CrtAllocator> payload
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::std::string_view const payloadKey,
-        ::SemVersion             minModernVersion,
-        ::SemVersion             formatVersion,
-        ::rapidjson::GenericDocument<
-            ::rapidjson::UTF8<char>,
-            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
-            ::rapidjson::CrtAllocator> payload
-    );
-#endif
 
     MCNAPI void* $constructor(
         ::Bedrock::Resources::MinecraftDocumentInput::NoPayloadCheck,

@@ -15,7 +15,6 @@ namespace ColumnUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::optional<::ColumnUtils::ColumnRange> scanColumn(
     ::BlockPos const&                               pos,
     int                                             searchRange,
@@ -23,22 +22,13 @@ MCNAPI ::std::optional<::ColumnUtils::ColumnRange> scanColumn(
     ::std::function<bool(::BlockPos const&)> const& insideColumnPredicate,
     ::std::function<bool(::BlockPos const&)> const& validEdgePredicate
 );
-#endif
 
 #if defined(LL_PLAT_A)
-MCNAPI ::std::optional<::ColumnUtils::ColumnRange> scanColumn(
-    ::BlockPos const&                               pos,
-    int                                             searchRange,
-    uchar const                                     forwardColumnDirection,
-    ::std::function<bool(::BlockPos const&)> const& insideColumnPredicate,
-    ::std::function<bool(::BlockPos const&)> const& validEdgePredicate
-);
-
 MCNAPI ::std::optional<::ColumnUtils::ColumnRange> scanColumnWithinPosBiome(
     ::IBlockWorldGenAPI&                            target,
     ::BlockPos const&                               pos,
     int                                             searchRange,
-    uchar const                                     forwardColumnDirection,
+    uchar                                           forwardColumnDirection,
     ::std::function<bool(::BlockPos const&)> const& insideColumnPredicate,
     ::std::function<bool(::BlockPos const&)> const& validEdgePredicate
 );

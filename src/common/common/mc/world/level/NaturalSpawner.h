@@ -111,13 +111,7 @@ public:
 
     virtual void postProcessSpawnMobs(::BlockSource&, int, int, ::Random&) /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void tick(::BlockSource&, ::LevelChunkVolumeData const&, ::ChunkPos) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void tick(::BlockSource&, ::LevelChunkVolumeData const&, ::ChunkPos const) /*override*/;
-#endif
 
     virtual void tickMobCount() /*override*/;
 

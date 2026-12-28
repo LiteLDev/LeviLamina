@@ -18,7 +18,6 @@ namespace MobMovementFriction {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI void applyFrictionAndDrag(
     ::ActorDataFlagComponent const&            actorDataFlagComponent,
     ::MovementAttributesComponent const&       movementAttributesComponent,
@@ -30,21 +29,6 @@ MCNAPI void applyFrictionAndDrag(
     bool                                       doesVerticalFriction,
     ::StateVectorComponent&                    stateVectorComponent
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI void applyFrictionAndDrag(
-    ::ActorDataFlagComponent const&            actorDataFlagComponent,
-    ::MovementAttributesComponent const&       movementAttributesComponent,
-    ::FrictionModifierOverrideComponent const* frictionModifierOverrideComponent,
-    float const                                friction,
-    float const                                drag,
-    ::MobMovementFriction::ModifierType const  modifierToUseForFriction,
-    bool const                                 isVex,
-    bool const                                 doesVerticalFriction,
-    ::StateVectorComponent&                    stateVectorComponent
-);
-#endif
 
 MCNAPI void forSystems(::std::function<void(::TickingSystemWithInfo&&)> const& func);
 // NOLINTEND

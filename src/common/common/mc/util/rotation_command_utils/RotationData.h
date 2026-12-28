@@ -21,7 +21,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI RotationData(
+    MCAPI RotationData(
         ::RelativeFloat const&         rotX,
         ::RelativeFloat const&         rotY,
         ::std::optional<::Vec2> const& commandOriginRotation
@@ -51,7 +51,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
+    MCAPI void* $constructor(
         ::RelativeFloat const&         rotX,
         ::RelativeFloat const&         rotY,
         ::std::optional<::Vec2> const& commandOriginRotation

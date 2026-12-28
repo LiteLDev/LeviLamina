@@ -73,15 +73,12 @@ public:
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     explicit RenderMaterial(::std::vector<::mce::TextureFormat> const& defaultRenderTargetFormats);
 
-#if defined(LL_PLAT_C)
-    MCAPI ::mce::ActorMaterialVariation
-    getActorVariation(::mce::MaterialRenderType renderType, bool pointLightShadingEnabled);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::mce::ActorMaterialVariation getActorVariation(
+        ::mce::MaterialRenderType renderType,
+        bool                      pointLightShadingEnabled
+    );
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::mce::ActorMaterialVariation
-    getActorVariation(::mce::MaterialRenderType const renderType, bool const pointLightShadingEnabled);
-
     MCNAPI ::mce::framebuilder::bgfxbridge::DefineFlags const getDefinesFlags();
 #endif
 

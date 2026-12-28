@@ -25,11 +25,11 @@ namespace SynchedActorDataAccess {
 
 // functions
 // NOLINTBEGIN
-LL_PLATVAL_CA(MCAPI, MCNAPI) bool getActorFlag(::EntityContext const& entity, ::ActorFlags flag);
+MCAPI bool getActorFlag(::EntityContext const& entity, ::ActorFlags flag);
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec2 getBoundingBoxSize(::EntityContext const& entity);
 
-LL_PLATVAL_CA(MCAPI, MCNAPI) void setActorFlag(::EntityContext& entity, ::ActorFlags flag, bool value);
+MCAPI void setActorFlag(::EntityContext& entity, ::ActorFlags flag, bool value);
 
 LL_PLATVAL_CA(MCAPI, MCNAPI) void setBoundingBoxScale(::EntityContext& entity, float scale);
 

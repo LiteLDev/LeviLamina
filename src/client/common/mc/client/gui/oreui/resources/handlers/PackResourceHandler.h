@@ -51,9 +51,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI PackResourceHandler(
-        ::ResourcePackManager const&                                   packManager,
-        ::Gameface::TemporaryTextureHolder&                            temporaryTextureHolder,
-        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> const dataDrivenUIRepository
+        ::ResourcePackManager const&                             packManager,
+        ::Gameface::TemporaryTextureHolder&                      temporaryTextureHolder,
+        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> dataDrivenUIRepository
     );
 #endif
 
@@ -88,9 +88,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        ::ResourcePackManager const&                                   packManager,
-        ::Gameface::TemporaryTextureHolder&                            temporaryTextureHolder,
-        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> const dataDrivenUIRepository
+        ::ResourcePackManager const&                             packManager,
+        ::Gameface::TemporaryTextureHolder&                      temporaryTextureHolder,
+        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> dataDrivenUIRepository
     );
 #endif
     // NOLINTEND

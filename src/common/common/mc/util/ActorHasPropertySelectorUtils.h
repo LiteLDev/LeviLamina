@@ -23,87 +23,36 @@ namespace ActorHasPropertySelectorUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
 MCNAPI bool checkBoolProperty(
     ::PropertyComponent const&                                         property,
     ::HashedString const&                                              propertyName,
     ::std::variant<::CommandRationalRange, bool, ::std::string> const& value,
     bool                                                               inverted
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool checkBoolProperty(
-    ::PropertyComponent const&                                         property,
-    ::HashedString const&                                              propertyName,
-    ::std::variant<::CommandRationalRange, bool, ::std::string> const& value,
-    bool const                                                         inverted
-);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI bool checkIntProperty(
     ::PropertyComponent const& property,
     ::HashedString const&      propertyName,
     ::CommandRationalRange&    rationalRange,
     bool                       inverted
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool checkIntProperty(
-    ::PropertyComponent const& property,
-    ::HashedString const&      propertyName,
-    ::CommandRationalRange&    rationalRange,
-    bool const                 inverted
-);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI bool checkIntToBoolConversionNoInversion(bool boolValue, ::CommandRationalRange& rationalRange);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool checkIntToBoolConversionNoInversion(bool const boolValue, ::CommandRationalRange& rationalRange);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI bool checkRationalCommandRange(
     ::PropertyComponent const&                                         property,
     ::HashedString const&                                              propertyName,
     ::std::variant<::CommandRationalRange, bool, ::std::string> const& value,
     bool                                                               inverted
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool checkRationalCommandRange(
-    ::PropertyComponent const&                                         property,
-    ::HashedString const&                                              propertyName,
-    ::std::variant<::CommandRationalRange, bool, ::std::string> const& value,
-    bool const                                                         inverted
-);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI bool checkStringProperty(
     ::PropertyComponent const&                                         property,
     ::HashedString const&                                              propertyName,
     ::std::variant<::CommandRationalRange, bool, ::std::string> const& value,
     bool                                                               inverted
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI bool checkStringProperty(
-    ::PropertyComponent const&                                         property,
-    ::HashedString const&                                              propertyName,
-    ::std::variant<::CommandRationalRange, bool, ::std::string> const& value,
-    bool const                                                         inverted
-);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::variant<::CommandRationalRange, bool, ::std::string> parseComparison(
     ::std::variant<
         ::ScriptModuleMinecraft::LessThanComparison,
@@ -115,21 +64,6 @@ MCNAPI ::std::variant<::CommandRationalRange, bool, ::std::string> parseComparis
         ::ScriptModuleMinecraft::RangeComparison> const& comparison,
     bool                                                 isExclude
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::variant<::CommandRationalRange, bool, ::std::string> parseComparison(
-    ::std::variant<
-        ::ScriptModuleMinecraft::LessThanComparison,
-        ::ScriptModuleMinecraft::LessThanOrEqualsComparison,
-        ::ScriptModuleMinecraft::GreaterThanComparison,
-        ::ScriptModuleMinecraft::GreaterThanOrEqualsComparison,
-        ::ScriptModuleMinecraft::EqualsComparison,
-        ::ScriptModuleMinecraft::NotEqualsComparison,
-        ::ScriptModuleMinecraft::RangeComparison> const& comparison,
-    bool const                                           isExclude
-);
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::variant<::CommandRationalRange, bool, ::std::string>

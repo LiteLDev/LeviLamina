@@ -59,13 +59,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI GamePadRemappingLayout(bool swapAB, bool swapXY);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI GamePadRemappingLayout(bool const swapAB, bool const swapXY);
-#endif
 
     MCNAPI ::std::string _getKeySpriteLocationInternal(
         int        key,
@@ -74,13 +68,7 @@ public:
         ::IconSize iconSize
     ) const;
 
-#if defined(LL_PLAT_C)
     MCNAPI ::std::string const _getMappedKeyNameInternal(int key, bool checkUserConfiguredButtonSwapping) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::string const _getMappedKeyNameInternal(int key, bool const checkUserConfiguredButtonSwapping) const;
-#endif
 
     MCNAPI void _swapGamepadKeyBindings(int key1, int key2);
 
@@ -102,9 +90,9 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::ButtonIndiciesEnum getMappedButtonIndicie(int key) const;
 
-    MCNAPI void setGamepadButtonsABAreSwapped(bool const swapAB);
+    MCNAPI void setGamepadButtonsABAreSwapped(bool swapAB);
 
-    MCNAPI void setGamepadButtonsXYAreSwapped(bool const swapXY);
+    MCNAPI void setGamepadButtonsXYAreSwapped(bool swapXY);
 
     MCNAPI void swapGamepadButtonKeyBindings(::ButtonIndiciesEnum button1, ::ButtonIndiciesEnum button2);
 #endif
@@ -119,13 +107,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(bool swapAB, bool swapXY);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(bool const swapAB, bool const swapXY);
-#endif
     // NOLINTEND
 
 public:

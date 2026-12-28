@@ -92,13 +92,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::std::string> _mDataGetter(::CommandOutput const& payload);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static void _mDataSetter(::CommandOutput& payload, ::std::optional<::std::string> jsonString);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void _mDataSetter(::CommandOutput& payload, ::std::optional<::std::string> const jsonString);
-#endif
     // NOLINTEND
 
 public:

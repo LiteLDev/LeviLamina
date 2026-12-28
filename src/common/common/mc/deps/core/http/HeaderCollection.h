@@ -16,13 +16,7 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~HeaderCollection();
 
-#if !defined(LL_PLAT_A)
     MCNAPI void _addHeader(::std::string const& headerName, ::std::string const& headerValue, bool setValue);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void _addHeader(::std::string const& headerName, ::std::string const& headerValue, bool const setValue);
-#endif
 
     MCNAPI void add(::std::string const& headerName, ::std::string const& headerValue);
 

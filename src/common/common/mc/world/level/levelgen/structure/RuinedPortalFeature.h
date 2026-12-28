@@ -65,7 +65,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI RuinedPortalFeature(uint const seed, bool const nether);
+    MCNAPI RuinedPortalFeature(uint seed, bool nether);
 #endif
     // NOLINTEND
 
@@ -87,7 +87,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uint const seed, bool const nether);
+    MCNAPI void* $constructor(uint seed, bool nether);
 #endif
     // NOLINTEND
 

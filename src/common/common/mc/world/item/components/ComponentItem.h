@@ -142,23 +142,12 @@ public:
 
     virtual bool requiresInteract() const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool                                 showCategory
     ) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void appendFormattedHovertext(
-        ::ItemStackBase const&               stack,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const                           showCategory
-    ) const;
-#endif
 
     virtual bool
     isValidRepairItem(::ItemStackBase const&, ::ItemStackBase const& repairItem, ::BaseGameVersion const&) const
@@ -349,13 +338,13 @@ public:
 
     MCNAPI void setBlockTypeForRendering(::BlockType const* block);
 
-    MCNAPI void setCanDestroyInCreative(bool const canDestroyInCreative);
+    MCNAPI void setCanDestroyInCreative(bool canDestroyInCreative);
 
     MCNAPI void setIsAttachable(bool value);
 
-    MCNAPI void setIsLiquidClipped(bool const isLiquidClipped);
+    MCNAPI void setIsLiquidClipped(bool isLiquidClipped);
 
-    MCNAPI void setRequiresInteract(bool const requiresInteract);
+    MCNAPI void setRequiresInteract(bool requiresInteract);
 #endif
     // NOLINTEND
 
@@ -382,7 +371,6 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) static void registerItemComponentTypes(::cereal::ReflectionCtx& ctx);
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::tuple<
         ::SemVersion,
         ::rapidjson::GenericDocument<
@@ -396,23 +384,6 @@ public:
         bool                           betaApis,
         ::std::optional<::SemVersion>  minVersion
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::tuple<
-        ::SemVersion,
-        ::rapidjson::GenericDocument<
-            ::rapidjson::UTF8<char>,
-            ::rapidjson::MemoryPoolAllocator<::rapidjson::CrtAllocator>,
-            ::rapidjson::CrtAllocator>,
-        bool>
-    upgradeJson(
-        ::cereal::ReflectionCtx const& ctx,
-        ::std::string_view const       document,
-        bool const                     betaApis,
-        ::std::optional<::SemVersion>  minVersion
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -493,23 +464,13 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $requiresInteract() const;
 
-#if !defined(LL_PLAT_A)
-    MCAPI void $appendFormattedHovertext(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool                                 showCategory
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $appendFormattedHovertext(
-        ::ItemStackBase const&               stack,
-        ::Level&                             level,
-        ::Bedrock::Safety::RedactableString& hovertext,
-        bool const                           showCategory
-    ) const;
-#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     bool $isValidRepairItem(::ItemStackBase const&, ::ItemStackBase const& repairItem, ::BaseGameVersion const&) const;

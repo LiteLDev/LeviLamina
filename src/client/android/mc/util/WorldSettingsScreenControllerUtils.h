@@ -7,11 +7,11 @@ namespace WorldSettingsScreenControllerUtils {
 // functions
 // NOLINTBEGIN
 MCNAPI bool canChangeWorldOption(
-    bool const isPreGame,
-    bool const isMultiPlayerClient,
-    bool const hasOperatorCommandsAbility,
-    bool const isWorldTemplateOptionLocked,
-    bool const isTrial
+    bool isPreGame,
+    bool isMultiPlayerClient,
+    bool hasOperatorCommandsAbility,
+    bool isWorldTemplateOptionLocked,
+    bool isTrial
 );
 // NOLINTEND
 

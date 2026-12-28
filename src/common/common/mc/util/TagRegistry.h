@@ -34,15 +34,8 @@ public:
 
     MCNAPI ::IDType<::BiomeTagIDType> acquireTag(::std::string const& tag);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::IDType<::BiomeTagSetIDType>
     addTagToSet(::IDType<::BiomeTagIDType> tagID, ::IDType<::BiomeTagSetIDType>& tagSetID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::IDType<::BiomeTagSetIDType>
-    addTagToSet(::IDType<::BiomeTagIDType> const tagID, ::IDType<::BiomeTagSetIDType>& tagSetID);
-#endif
 
     MCNAPI ::IDType<::BiomeTagSetIDType> getTagSetID(::std::vector<::IDType<::BiomeTagIDType>> const& tagCollection);
 
@@ -91,29 +84,15 @@ public:
 
     MCNAPI ::IDType<::LevelTagIDType> acquireTag(::std::string const& tag);
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::IDType<::LevelTagSetIDType>
     addTagToSet(::IDType<::LevelTagIDType> tagID, ::IDType<::LevelTagSetIDType>& tagSetID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::IDType<::LevelTagSetIDType>
-    addTagToSet(::IDType<::LevelTagIDType> const tagID, ::IDType<::LevelTagSetIDType>& tagSetID);
-#endif
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::vector<::std::string> const getTagsInSet(
         ::IDType<::LevelTagSetIDType> tagSetID
     ) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::IDType<::LevelTagSetIDType>
     removeTagFromSet(::IDType<::LevelTagIDType> tagID, ::IDType<::LevelTagSetIDType>& tagSetID);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::IDType<::LevelTagSetIDType>
-    removeTagFromSet(::IDType<::LevelTagIDType> const tagID, ::IDType<::LevelTagSetIDType>& tagSetID);
-#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::IDType<::LevelTagIDType> tryGetTagID(::std::string const& tag) const;

@@ -26,7 +26,7 @@ public:
     MCNAPI int getItemCooldownLeft(::HashedString const& category) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI int getItemCooldownLeft(uint64 const categoryHash) const;
+    MCNAPI int getItemCooldownLeft(uint64 categoryHash) const;
 #endif
 
 #if !defined(LL_PLAT_S)

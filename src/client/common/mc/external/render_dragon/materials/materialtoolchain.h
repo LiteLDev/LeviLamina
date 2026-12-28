@@ -17,7 +17,6 @@ namespace materialtoolchain {
 
 // functions
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
 MCNAPI bool ReadCompiledMaterialFromDisk(
     ::dragon::materials::CompiledMaterialDefinition& material,
     ::std::istream&                                  inStream,
@@ -28,20 +27,6 @@ MCNAPI bool ReadCompiledMaterialFromDisk(
     bool                                                                     logErrors,
     ::dragon::materials::ShaderCodePlatform                                  loadShaderPlatform
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool ReadCompiledMaterialFromDisk(
-    ::dragon::materials::CompiledMaterialDefinition& material,
-    ::std::istream&                                  inStream,
-    ::std::variant<
-        ::dragon::materials::definition::EncryptionVariants::None,
-        ::dragon::materials::definition::EncryptionVariants::SimplePassphrase,
-        ::dragon::materials::definition::EncryptionVariants::KeyPair> const& encryptionMode,
-    bool                                                                     logErrors,
-    ::dragon::materials::ShaderCodePlatform const                            loadShaderPlatform
-);
-#endif
 // NOLINTEND
 
 } // namespace materialtoolchain

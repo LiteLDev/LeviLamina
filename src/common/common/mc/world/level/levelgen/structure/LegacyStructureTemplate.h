@@ -129,13 +129,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     MCNAPI static void _fixItemStack(::CompoundTag& itemTag, int dataVersion);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void _fixItemStack(::CompoundTag& itemTag, int const dataVersion);
-#endif
 
     MCNAPI static void _mapPropertiesToTags(::CompoundTag& originalTag, ::CompoundTag const& paletteTag);
 
@@ -152,23 +146,12 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::CompoundTag> _mapTag(
         ::std::unique_ptr<::CompoundTag> originalTag,
         ::std::string const&             javaBlockName,
         int                              dataVersion,
         ::Block const*&                  block
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::unique_ptr<::CompoundTag> _mapTag(
-        ::std::unique_ptr<::CompoundTag> originalTag,
-        ::std::string const&             javaBlockName,
-        int const                        dataVersion,
-        ::Block const*&                  block
-    );
-#endif
 
     MCNAPI static ::Block const* _mapToBlock(::std::string const& blockName);
 

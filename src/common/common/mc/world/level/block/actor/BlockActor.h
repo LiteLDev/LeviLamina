@@ -160,8 +160,7 @@ public:
     MCNAPI static bool isType(::BlockActor& blockActor, ::BlockActorType type);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::shared_ptr<::BlockActor> loadStatic(
+    MCAPI static ::std::shared_ptr<::BlockActor> loadStatic(
         ::BlockType const&   block,
         ::BlockPos const&    pos,
         ::ILevel&            level,

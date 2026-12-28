@@ -159,13 +159,9 @@ public:
     MCNAPI static void parse(::Json::Value const& val, uint& variable, char const* jsonName, uint defaultValue);
 #endif
 
-#if !defined(LL_PLAT_A)
     MCNAPI static void parse(::Json::Value const& val, uchar& face, uchar defaultValue);
-#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI static void parse(::Json::Value const& val, uchar& face, uchar const defaultValue);
-
     MCNAPI static void serialize(::ActorDefinitionTrigger const& trigger, ::Json::Value& val, char const* jsonName);
 #endif
 

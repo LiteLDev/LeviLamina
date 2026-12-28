@@ -34,7 +34,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit BlockChestObstructionDescription(::ChestObstructionRule const obstructionRule);
+    MCNAPI explicit BlockChestObstructionDescription(::ChestObstructionRule obstructionRule);
 #endif
     // NOLINTEND
 
@@ -60,7 +60,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ChestObstructionRule const obstructionRule);
+    MCNAPI void* $constructor(::ChestObstructionRule obstructionRule);
 #endif
     // NOLINTEND
 

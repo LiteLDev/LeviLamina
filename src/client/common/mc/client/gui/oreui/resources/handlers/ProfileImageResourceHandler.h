@@ -62,7 +62,7 @@ public:
             ::Gameface::ResourceResponse         response,
             ::std::string const&                 requestUrl,
             ::Social::ProfileImageOptions const& imageOptions,
-            bool const                           succeeded
+            bool                                 succeeded
         );
 #endif
         // NOLINTEND

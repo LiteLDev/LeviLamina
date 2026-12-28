@@ -28,12 +28,8 @@ LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockPos const getTopSnowBlockPos(::BlockSource& r
 #endif
 
 #if defined(LL_PLAT_A)
-MCNAPI bool couldHaveFrozen(
-    float const         temperature,
-    ::Block const&      block,
-    ::Brightness const& blockBrightness,
-    bool                blockAboveIsAir
-);
+MCNAPI bool
+couldHaveFrozen(float temperature, ::Block const& block, ::Brightness const& blockBrightness, bool blockAboveIsAir);
 
 MCNAPI ::BlockPos const getTopRainBlockPos(::LevelChunk* chunk, ::BlockPos const& pos);
 #endif

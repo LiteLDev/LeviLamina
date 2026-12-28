@@ -99,7 +99,7 @@ public:
 
     MCNAPI void setMirror(::Mirror mirror);
 
-    MCNAPI void setProjection(::Projection const projection);
+    MCNAPI void setProjection(::Projection projection);
 
     MCNAPI void setRefPos(::BlockPos const& refPos);
 

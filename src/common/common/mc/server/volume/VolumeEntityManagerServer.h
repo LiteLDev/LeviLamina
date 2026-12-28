@@ -66,15 +66,8 @@ public:
         ::PacketSender&                        packetSender
     ) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI ::std::vector<::WeakRef<::EntityContext>>
     getAllVolumesOverlappingChunkPosition(::ChunkPos const& pos, ::DimensionType chunkDimension) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::std::vector<::WeakRef<::EntityContext>>
-    getAllVolumesOverlappingChunkPosition(::ChunkPos const& pos, ::DimensionType const chunkDimension) const;
-#endif
 
     MCNAPI void sendAllVolumesToClient(
         ::UserEntityIdentifierComponent const& userIdentifier,

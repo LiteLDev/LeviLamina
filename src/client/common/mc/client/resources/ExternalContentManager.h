@@ -68,7 +68,6 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
         ImportRequestData(
             ::std::shared_ptr<::ImportContext>,
             ::Core::Path,
@@ -77,18 +76,6 @@ public:
             bool,
             ::std::string const&
         );
-#endif
-
-#if defined(LL_PLAT_A)
-        ImportRequestData(
-            ::std::shared_ptr<::ImportContext>,
-            ::Core::Path const,
-            bool,
-            ::LoadImportedLevelData,
-            bool,
-            ::std::string const&
-        );
-#endif
         // NOLINTEND
 
     public:

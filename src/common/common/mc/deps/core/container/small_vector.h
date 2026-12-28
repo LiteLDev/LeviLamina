@@ -48,21 +48,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::EntityId>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::EntityId const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::EntityId const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -93,21 +81,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::Tag*>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::Tag* const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::Tag* const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -183,15 +159,8 @@ public:
             ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 150>>>
     );
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(
         uint,
         ::brstd::flat_map<
@@ -201,19 +170,6 @@ public:
             ::Bedrock::small_vector<::EntityId, 150>,
             ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 150>> const&
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(
-        uint const,
-        ::brstd::flat_map<
-            ::EntityId,
-            ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>,
-            ::std::less<::EntityId>,
-            ::Bedrock::small_vector<::EntityId, 150>,
-            ::Bedrock::small_vector<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>, 150>> const&
-    );
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -244,21 +200,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::std::string>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::std::string const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::std::string const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -294,21 +238,9 @@ public:
         ::std::initializer_list<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>>
     );
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>> const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>> const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -344,21 +276,9 @@ public:
         ::std::initializer_list<::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>>>
     );
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>> const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::std::chrono::duration<int64, ::std::ratio<1, 1000000000000000000>> const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -397,21 +317,9 @@ public:
 
     explicit small_vector(::std::initializer_list<float>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, float const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, float const&);
-#endif
 
 #if !defined(LL_PLAT_A)
     ~small_vector() = default;
@@ -453,21 +361,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::DensitySplineEvaluation::EvaluationControlPoint>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::DensitySplineEvaluation::EvaluationControlPoint const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::DensitySplineEvaluation::EvaluationControlPoint const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -499,21 +395,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::ECS::Profiling::Analysis::SystemIndexAndTotalCost>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::ECS::Profiling::Analysis::SystemIndexAndTotalCost const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::ECS::Profiling::Analysis::SystemIndexAndTotalCost const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -544,21 +428,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::NeighborChange>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::NeighborChange const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::NeighborChange const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -589,21 +461,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::NeighborChange>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::NeighborChange const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::NeighborChange const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -641,21 +501,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::Puv::internal::PathElement>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::Puv::internal::PathElement const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::Puv::internal::PathElement const&);
-#endif
     // NOLINTEND
 
 public:
@@ -690,21 +538,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::TickingSystemId>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::TickingSystemId const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::TickingSystemId const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -736,21 +572,9 @@ public:
 
     explicit small_vector(::std::initializer_list<::VoxelShapes::MergerIndexPair>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ::VoxelShapes::MergerIndexPair const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ::VoxelShapes::MergerIndexPair const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -781,21 +605,9 @@ public:
 
     explicit small_vector(::std::initializer_list<ushort>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ushort const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ushort const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -826,21 +638,9 @@ public:
 
     explicit small_vector(::std::initializer_list<ushort>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, ushort const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, ushort const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -871,21 +671,9 @@ public:
 
     explicit small_vector(::std::initializer_list<uint64>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, uint64 const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, uint64 const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND
@@ -916,21 +704,9 @@ public:
 
     explicit small_vector(::std::initializer_list<uchar>);
 
-#if !defined(LL_PLAT_A)
     explicit small_vector(uint);
-#endif
 
-#if defined(LL_PLAT_A)
-    explicit small_vector(uint const);
-#endif
-
-#if !defined(LL_PLAT_A)
     small_vector(uint, uchar const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    small_vector(uint const, uchar const&);
-#endif
 
     ~small_vector() = default;
     // NOLINTEND

@@ -26,7 +26,7 @@ public:
     MCNAPI explicit CommandSoftEnumRegistry(::CommandRegistry* registry);
 
     MCNAPI void
-    updateSoftEnum(::SoftEnumUpdateType type, ::std::string const& enumName, ::std::vector<::std::string> const values);
+    updateSoftEnum(::SoftEnumUpdateType type, ::std::string const& enumName, ::std::vector<::std::string> values);
 #endif
     // NOLINTEND
 

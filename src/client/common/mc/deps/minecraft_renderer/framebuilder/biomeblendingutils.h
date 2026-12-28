@@ -53,37 +53,17 @@ MCNAPI ::mce::framebuilder::DirectionalLightParameters blendDirectionalLightingP
     ::mce::framebuilder::BiomeBlendingParameters const&    biomeBlendingParameters
 );
 
-#if defined(LL_PLAT_C)
 MCNAPI float blendEmissiveParameters(
     float                                               emissiveDesaturationDefault,
     ::mce::framebuilder::BiomeBlendingParameters const& biomeBlendingParameters,
     ::optional_ref<::mce::framebuilder::gamecomponents::ServerGraphicsOverrideParameters const> serverOverrideParameters
 );
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI float blendEmissiveParameters(
-    float const                                         emissiveDesaturationDefault,
-    ::mce::framebuilder::BiomeBlendingParameters const& biomeBlendingParameters,
-    ::optional_ref<::mce::framebuilder::gamecomponents::ServerGraphicsOverrideParameters const> serverOverrideParameters
-);
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI float blendSkyLightParameters(
     float                                                                                       skyIntensityDefault,
     ::mce::framebuilder::BiomeBlendingParameters const&                                         biomeBlendingParameters,
     ::optional_ref<::mce::framebuilder::gamecomponents::ServerGraphicsOverrideParameters const> serverOverrideParameters
 );
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI float blendSkyLightParameters(
-    float const                                                                                 skyIntensityDefault,
-    ::mce::framebuilder::BiomeBlendingParameters const&                                         biomeBlendingParameters,
-    ::optional_ref<::mce::framebuilder::gamecomponents::ServerGraphicsOverrideParameters const> serverOverrideParameters
-);
-#endif
 
 MCNAPI ::mce::framebuilder::SkyboxParameters blendSkyboxParameters(
     ::mce::framebuilder::SkyboxParameters const&        skyboxDefaults,

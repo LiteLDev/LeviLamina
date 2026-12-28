@@ -97,13 +97,7 @@ public:
 
     MCNAPI void setDoNotShowEntitlementWarning(bool newValue);
 
-#if defined(LL_PLAT_C)
     MCNAPI void setDoNotShowExperimentalWorldWarning(::std::string const& worldID, bool shouldNotShow);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void setDoNotShowExperimentalWorldWarning(::std::string const& worldID, bool const shouldNotShow);
-#endif
 
     MCNAPI void setDoNotShowFriendsListFTUE(bool newValue);
 

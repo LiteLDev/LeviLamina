@@ -64,23 +64,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -110,23 +98,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -178,23 +154,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -224,23 +188,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -288,23 +240,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -334,23 +274,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -399,23 +327,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -445,23 +361,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -499,23 +403,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -551,23 +443,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -613,23 +493,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -665,23 +533,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -728,23 +584,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -780,23 +624,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -843,23 +675,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -889,23 +709,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -956,23 +764,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1002,23 +798,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1071,23 +855,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1119,23 +891,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1186,23 +946,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1232,23 +980,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1303,23 +1039,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1355,23 +1079,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1426,23 +1138,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1477,23 +1177,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1543,23 +1231,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1595,23 +1271,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1658,23 +1322,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1710,23 +1362,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1776,23 +1416,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1826,23 +1454,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1891,23 +1507,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -1937,23 +1541,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2005,23 +1597,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2055,23 +1635,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2120,23 +1688,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2166,23 +1722,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2231,23 +1775,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2277,23 +1809,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2342,23 +1862,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2388,23 +1896,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2456,23 +1952,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2504,23 +1988,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2569,23 +2041,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2621,23 +2081,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2683,23 +2131,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2735,23 +2171,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2798,23 +2222,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2850,23 +2262,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2912,23 +2312,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -2958,23 +2346,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3022,23 +2398,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3068,23 +2432,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3132,23 +2484,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3178,23 +2518,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3242,23 +2570,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3288,23 +2604,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3352,23 +2656,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3398,23 +2690,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3463,23 +2743,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3509,23 +2777,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3574,23 +2830,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3620,23 +2864,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3684,23 +2916,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3730,23 +2950,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3797,23 +3005,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3845,23 +3041,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3909,23 +3093,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -3955,23 +3127,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4019,23 +3179,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4065,23 +3213,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4129,23 +3265,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4175,23 +3299,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4240,23 +3352,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4286,23 +3386,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4350,23 +3438,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4396,23 +3472,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4460,23 +3524,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4512,23 +3564,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4577,23 +3617,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4623,23 +3651,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4687,23 +3703,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4733,23 +3737,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4804,23 +3796,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4855,23 +3835,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4922,23 +3890,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -4968,23 +3924,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5039,23 +3983,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5090,23 +4022,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5155,23 +4075,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5201,23 +4109,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5268,23 +4164,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5314,23 +4198,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5379,23 +4251,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5425,23 +4285,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5489,23 +4337,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5535,23 +4371,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5599,23 +4423,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5645,23 +4457,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5709,23 +4509,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5755,23 +4543,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5819,23 +4595,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5865,23 +4629,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5929,23 +4681,11 @@ public:
 
     virtual void success() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void fail(int error) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void fail(int const error);
-#endif
 
     virtual void fail() /*override*/;
 
-#if defined(LL_PLAT_C)
     virtual void progress(uchar progress) /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual void progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:
@@ -5975,23 +4715,11 @@ public:
 
     MCNAPI void $success();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $fail(int error);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $fail(int const error);
-#endif
 
     MCNAPI void $fail();
 
-#if defined(LL_PLAT_C)
     MCNAPI void $progress(uchar progress);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void $progress(uchar const progress);
-#endif
     // NOLINTEND
 
 public:

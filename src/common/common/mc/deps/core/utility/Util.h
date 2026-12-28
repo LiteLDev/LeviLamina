@@ -79,13 +79,7 @@ cpToUTF8(::std::unordered_map<uchar, ::std::string> const& codePageMap, ::std::s
 
 MCNAPI ::std::string fromHex(::std::string_view input);
 
-#if !defined(LL_PLAT_A)
 MCNAPI bool isValidNamespaceFormat(::std::string_view name);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool isValidNamespaceFormat(::std::string_view const name);
-#endif
 
 MCNAPI void normalizeLineEndings(::std::string& str);
 
@@ -121,14 +115,7 @@ MCNAPI bool stringContains(::std::string const& s, char character);
 MCNAPI ::std::string
 stringReplace(::std::string str, ::buffer_span<::std::pair<::std::string_view, ::std::string_view>> replacements);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::string& stringReplace(::std::string& s, ::std::string const& src, ::std::string const& dst, int maxCount);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string&
-stringReplace(::std::string& s, ::std::string const& src, ::std::string const& dst, int const maxCount);
-#endif
 
 MCNAPI ::std::string
 stringReplaceCopy(::std::string const& s, ::std::string const& src, ::std::string const& dst, int maxCount);
@@ -149,25 +136,13 @@ MCNAPI ::Util::NumberConversionResult toIntWithMinMax(::std::string_view inputSt
 
 MCNAPI ::std::string toLower(char const* const inString);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::string toLower(::std::string_view inString);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string toLower(::std::string_view const inString);
-#endif
 
 MCNAPI ::std::string toPascalCase(::std::string const& src, char delimiter);
 
 MCNAPI ::std::string toStringWithPaddedZeroes(uint number, uchar digitCount);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::string toUpper(::std::string_view inString);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string toUpper(::std::string_view const inString);
-#endif
 
 MCNAPI ::std::string utf8substring(::std::string const& str, int startIndex, int endIndex);
 
@@ -226,17 +201,9 @@ MCNAPI ::std::string getPackDataDownloadProgressString(
 );
 
 MCNAPI ::std::string getVirtualCurrencyStringTTS(::std::string const& currency);
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string getVirtualCurrencyStringTTS(uint amount);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string getVirtualCurrencyStringTTS(uint const amount);
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::string toLocalizedString(float f, int precision);
 
 MCNAPI int utf8lenNoColorCodes(::std::string_view str);
@@ -244,17 +211,9 @@ MCNAPI int utf8lenNoColorCodes(::std::string_view str);
 MCNAPI void loadGameVersion(::GameVersion& version, ::Json::Value const& versionNode);
 
 MCNAPI uint64 countSplitAndDiscardEmpty(::std::string const& str, char delim);
-#endif
 
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string_view getNameWithoutNamespace(::std::string_view name);
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string_view getNameWithoutNamespace(::std::string_view const name);
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI bool isValidPfid(::std::string const& inputStr);
 
 MCNAPI ::std::string removeLeadingSpaces(::std::string const& str);
@@ -324,7 +283,7 @@ MCNAPI void freeStringMemory(::std::string& toFree);
 
 MCNAPI ::std::string getIsoTimestamp();
 
-MCNAPI ::std::string_view getNamespace(::std::string_view const name);
+MCNAPI ::std::string_view getNamespace(::std::string_view name);
 
 MCNAPI uint hashCode(::std::string_view str);
 
@@ -365,19 +324,19 @@ MCNAPI bool stringIsInVector(::std::vector<::std::string> const& stringVector, :
 
 MCNAPI ::std::string_view stringTrim(::std::string_view s);
 
-MCNAPI ::std::string stringUTF16ToUTF8(::std::basic_string_view<wchar_t, ::std::char_traits<wchar_t>> const inputStr);
+MCNAPI ::std::string stringUTF16ToUTF8(::std::basic_string_view<wchar_t, ::std::char_traits<wchar_t>> inputStr);
 
 MCNAPI void stripBOM(::std::string& contents);
 
 MCNAPI void toLowerInPlace(::std::string& str);
 
-MCNAPI ::std::string toString(::std::string_view const inputStr);
+MCNAPI ::std::string toString(::std::string_view inputStr);
 
 MCNAPI void toUpperInPlace(::std::string& str);
 
-MCNAPI ::std::wstring toWideString(::std::string_view const inputStr);
+MCNAPI ::std::wstring toWideString(::std::string_view inputStr);
 
-MCNAPI int utf8len(::std::string_view const str);
+MCNAPI int utf8len(::std::string_view str);
 
 MCNAPI ::std::string vFormat(char const* format, __builtin_va_list args);
 

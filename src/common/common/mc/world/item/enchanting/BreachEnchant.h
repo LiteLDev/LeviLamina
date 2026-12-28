@@ -22,13 +22,7 @@ public:
 
     virtual float getDamageBonus(int, ::Actor const&, ::Actor const&) const /*override*/;
 
-#if !defined(LL_PLAT_A)
     virtual float getAfterBreachArmorFraction(int level, float armorFraction) const /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
-    virtual float getAfterBreachArmorFraction(int level, float const armorFraction) const;
-#endif
 
     virtual ~BreachEnchant() /*override*/ = default;
     // NOLINTEND
@@ -44,13 +38,7 @@ public:
 
     MCNAPI float $getDamageBonus(int, ::Actor const&, ::Actor const&) const;
 
-#if !defined(LL_PLAT_A)
     MCNAPI float $getAfterBreachArmorFraction(int level, float armorFraction) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI float $getAfterBreachArmorFraction(int level, float const armorFraction) const;
-#endif
     // NOLINTEND
 
 public:

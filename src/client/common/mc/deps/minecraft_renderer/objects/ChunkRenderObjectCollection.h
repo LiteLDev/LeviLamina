@@ -29,13 +29,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ChunkRenderObjectCollection(::ChunkRenderObjectCollection&& other);
 
-#if defined(LL_PLAT_C)
     MCNAPI ChunkRenderObjectCollection(uint64 lastQueueSize, uint64 const (*lastLayerQueueSizes)[17]);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ChunkRenderObjectCollection(uint64 const lastQueueSize, uint64 const (*lastLayerQueueSizes)[17]);
-#endif
 
     MCNAPI ~ChunkRenderObjectCollection();
 
@@ -74,13 +68,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::ChunkRenderObjectCollection&& other);
 
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(uint64 lastQueueSize, uint64 const (*lastLayerQueueSizes)[17]);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uint64 const lastQueueSize, uint64 const (*lastLayerQueueSizes)[17]);
-#endif
     // NOLINTEND
 
 public:

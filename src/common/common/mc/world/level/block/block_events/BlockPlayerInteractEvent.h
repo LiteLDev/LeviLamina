@@ -48,11 +48,11 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI BlockPlayerInteractEvent(
-        ::Player&                     player,
-        ::BlockPos const              pos,
-        uchar const                   face,
-        ::HandSlot                    handSlot,
-        ::std::optional<::Vec3> const hit
+        ::Player&               player,
+        ::BlockPos              pos,
+        uchar                   face,
+        ::HandSlot              handSlot,
+        ::std::optional<::Vec3> hit
     );
 
     MCNAPI void configureRenderParamsForTrigger(::RenderParams& params);
@@ -101,13 +101,8 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::Player&                     player,
-        ::BlockPos const              pos,
-        uchar const                   face,
-        ::HandSlot                    handSlot,
-        ::std::optional<::Vec3> const hit
-    );
+    MCNAPI void*
+    $constructor(::Player& player, ::BlockPos pos, uchar face, ::HandSlot handSlot, ::std::optional<::Vec3> hit);
 #endif
     // NOLINTEND
 

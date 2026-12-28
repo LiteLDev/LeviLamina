@@ -12,11 +12,10 @@ namespace CriticalHitParticles {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void
-tryEmitCriticalHitParticles(::IClientInstance& clientInstance, ::Actor const& source, int const particleCount);
+MCNAPI void tryEmitCriticalHitParticles(::IClientInstance& clientInstance, ::Actor const& source, int particleCount);
 
 MCNAPI void
-tryEmitMagicCriticalHitParticles(::IClientInstance& clientInstance, ::Actor const& source, int const particleCount);
+tryEmitMagicCriticalHitParticles(::IClientInstance& clientInstance, ::Actor const& source, int particleCount);
 // NOLINTEND
 
 } // namespace CriticalHitParticles

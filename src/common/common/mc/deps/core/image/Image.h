@@ -33,7 +33,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI explicit Image(::mce::Blob&& contents);
 
-    MCNAPI Image(uint const w, uint const h, ::mce::ImageFormat const format, ::mce::ImageUsage const usage);
+    MCNAPI Image(uint w, uint h, ::mce::ImageFormat format, ::mce::ImageUsage usage);
 
     MCNAPI ~Image();
 #endif
@@ -70,13 +70,9 @@ public:
 
 #if !defined(LL_PLAT_A)
     Image(uint w, uint h, ::mce::ImageFormat format, ::mce::ImageUsage usage);
+#endif
 
     Image(uint, uint, uint, ::mce::ImageFormat, ::mce::ImageUsage);
-#endif
-
-#if defined(LL_PLAT_A)
-    Image(uint const, uint const, uint const, ::mce::ImageFormat const, ::mce::ImageUsage const);
-#endif
 
 #if !defined(LL_PLAT_A)
     ~Image() = default;
@@ -93,8 +89,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::mce::Blob&& contents);
 
-    MCNAPI void*
-    $constructor(uint const w, uint const h, ::mce::ImageFormat const format, ::mce::ImageUsage const usage);
+    MCNAPI void* $constructor(uint w, uint h, ::mce::ImageFormat format, ::mce::ImageUsage usage);
 #endif
     // NOLINTEND
 

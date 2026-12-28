@@ -34,33 +34,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI BlockActorRenderData(
-        ::BlockSource&                       _renderSource,
-        ::IVanillaRenderBlockActorComponent& _renderComponent,
-        ::Block const&                       _block,
-        ::Vec3 const&                        _renderPosition,
-        ::BlockPos const&                    _worldPosition,
-        ::mce::MaterialPtr const&            _forcedMat,
-        ::mce::ClientTexture                 _forcedTex,
-        int                                  _breakingAmount,
-        ::dragon::RenderMetadata             _actorRenderMetadata
-    );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI BlockActorRenderData(
-        ::BlockSource&                       _renderSource,
-        ::IVanillaRenderBlockActorComponent& _renderComponent,
-        ::Block const&                       _block,
-        ::Vec3 const&                        _renderPosition,
-        ::BlockPos const&                    _worldPosition,
-        ::mce::MaterialPtr const&            _forcedMat,
-        ::mce::ClientTexture const           _forcedTex,
-        int                                  _breakingAmount,
-        ::dragon::RenderMetadata const       _actorRenderMetadata
-    );
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) BlockActorRenderData(::BlockSource& _renderSource, ::IVanillaRenderBlockActorComponent& _renderComponent, ::Block const& _block, ::Vec3 const& _renderPosition, ::BlockPos const& _worldPosition, ::mce::MaterialPtr const& _forcedMat, ::mce::ClientTexture _forcedTex, int _breakingAmount, ::dragon::RenderMetadata _actorRenderMetadata);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) ~BlockActorRenderData();
     // NOLINTEND
@@ -76,8 +50,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI void* $constructor(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void* $constructor(
         ::BlockSource&                       _renderSource,
         ::IVanillaRenderBlockActorComponent& _renderComponent,
         ::Block const&                       _block,
@@ -88,21 +62,6 @@ public:
         int                                  _breakingAmount,
         ::dragon::RenderMetadata             _actorRenderMetadata
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::BlockSource&                       _renderSource,
-        ::IVanillaRenderBlockActorComponent& _renderComponent,
-        ::Block const&                       _block,
-        ::Vec3 const&                        _renderPosition,
-        ::BlockPos const&                    _worldPosition,
-        ::mce::MaterialPtr const&            _forcedMat,
-        ::mce::ClientTexture const           _forcedTex,
-        int                                  _breakingAmount,
-        ::dragon::RenderMetadata const       _actorRenderMetadata
-    );
-#endif
     // NOLINTEND
 
 public:

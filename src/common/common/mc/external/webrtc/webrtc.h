@@ -596,13 +596,7 @@ MCNAPI int64 TimeUTCMillis();
 
 MCNAPI int64 TmToSeconds(::tm const& tm);
 
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::string ToHex(int i);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string ToHex(int const i);
-#endif
 
 MCNAPI ::std::optional<::webrtc::RtcpFeedback> ToRtcpFeedback(::webrtc::FeedbackParam const& cricket_feedback);
 
@@ -684,13 +678,7 @@ MCNAPI ::std::vector<::std::string_view> split(::std::string_view source, char d
 
 MCNAPI uint64 tokenize(::std::string_view source, char delimiter, ::std::vector<::std::string>* fields);
 
-#if !defined(LL_PLAT_A)
 MCNAPI bool tokenize_first(::std::string_view source, char delimiter, ::std::string* token, ::std::string* rest);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool tokenize_first(::std::string_view source, char const delimiter, ::std::string* token, ::std::string* rest);
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI char const* win32_inet_ntop(int, void const*, char*, int);
