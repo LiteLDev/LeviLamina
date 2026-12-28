@@ -408,7 +408,11 @@ struct ll::reflection::Serializer<ll::data::Version> {
     template <typename J>
     static ll::Expected<data::Version> deserialize(J const& j) {
         if (!j.is_string()) return makeDeserStringTypeError();
-        return from_string(std::string_view{j});
+        if constexpr (requires { std::string_view{j}; }) {
+            return from_string(std::string_view{j});
+        } else {
+            return from_string(j.template get_ref<typename J::string_t const&>());
+        }
     }
 };
 
