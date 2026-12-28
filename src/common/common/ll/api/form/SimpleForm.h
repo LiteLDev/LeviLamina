@@ -38,7 +38,6 @@ public:
      * @param  imageType The type of the image (url or path)
      * @param  callback  The callback of the button
      * @return SimpleForm&  *this
-     * @note   If the `callback` parameter of sendTo() is set, the callback of the button will be ignored
      */
     LLAPI SimpleForm& appendButton(
         std::string const& text,
@@ -52,16 +51,14 @@ public:
      * @param  text      The text of the button
      * @param  callback  The callback of the button
      * @return SimpleForm&  *this
-     * @note   If the `callback` parameter of sendTo() is set, the callback of the button will be ignored
      */
     LLAPI SimpleForm& appendButton(std::string const& text, ButtonCallback callback = {});
 
     /**
      * @brief  Send the form to the player
      * @param  player    The player to receive the form
-     * @param  callback  The callback of the form(if set, the callback of the button will be ignored)
+     * @param  callback  Called after the selected button's callback (if any) or when the form is canceled
      * @return SimpleForm&  *this
-     * @note   If `callback` is set, the callbacks of each buttons will be ignored
      */
     LLAPI SimpleForm& sendTo(Player& player, Callback callback = Callback());
 
