@@ -469,7 +469,7 @@ public:
     );
 
 #if defined(LL_PLAT_A)
-    MCAPI void addToTickingQueue(
+    MCNAPI void addToTickingQueue(
         ::BlockPos const& pos,
         ::Block const&    block,
         int               tickDelay,
@@ -602,7 +602,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCAPI bool findNextTopSolidBlockAbove(::BlockPos& pos);
+    MCNAPI bool findNextTopSolidBlockAbove(::BlockPos& pos);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool findNextTopSolidBlockUnder(::BlockPos& pos);

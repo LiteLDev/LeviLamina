@@ -73,10 +73,12 @@ public:
     [[nodiscard]] auto crbegin() const noexcept;
     [[nodiscard]] auto crend() const noexcept;
 
-    bool               erase(std::string_view name);
-    void               rename(std::string_view name, std::string_view newName);
+    bool erase(std::string_view name);
+    void rename(std::string_view name, std::string_view newName);
+#if !defined(LL_PLAT_A)
     [[nodiscard]] bool contains(std::string_view name) const { return mTags.contains(name); }
-    LLNDAPI bool       contains(std::string_view name, Type type) const;
+#endif
+    LLNDAPI bool contains(std::string_view name, Type type) const;
 
 public:
     // virtual functions
@@ -116,6 +118,10 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void append(::CompoundTag const& tag);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> clone() const;
+
+#if defined(LL_PLAT_A)
+    MCAPI bool contains(::std::string_view name) const;
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void deepCopy(::CompoundTag const& other);
 

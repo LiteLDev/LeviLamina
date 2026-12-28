@@ -11,7 +11,9 @@ class BlockType;
 // clang-format on
 
 namespace VanillaBlockConversion {
+#ifndef LL_PLAT_A
 LLNDAPI ::BlockType const* getBlockTypeFromLegacyId(uint id);
+#endif
 
 // functions
 // NOLINTBEGIN

@@ -49,6 +49,6 @@ namespace ll::inline literals::inline chrono_literals {
 
 using namespace std::literals::chrono_literals;
 
-constexpr ll::chrono::ticks operator""_tick(::uint64 val) noexcept { return ll::chrono::ticks{val}; }
+constexpr ll::chrono::ticks operator""_tick(::ullong val) noexcept { return ll::chrono::ticks{val}; }
 
 } // namespace ll::inline literals::inline chrono_literals

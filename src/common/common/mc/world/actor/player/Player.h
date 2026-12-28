@@ -381,7 +381,9 @@ public:
 
     LLAPI void setSelectedItem(ItemStack const& item) const;
 
+#if !defined(LL_PLAT_A)
     LLNDAPI bool canSleep() const;
+#endif
 
     LLNDAPI bool isHungry() const;
 
@@ -1007,6 +1009,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool canOpenContainerScreen();
 
 #if defined(LL_PLAT_A)
+    MCNAPI bool canSleep() const;
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool canStackInOffhand(::ItemStack const& item) const;

@@ -406,7 +406,7 @@ public:
 
     MCNAPI int getItemIconAnimationFrame(::ItemStack const& item);
 
-    MCAPI ::ItemStack const& getItemSlot(::SharedTypes::Legacy::EquipmentSlot slot) const;
+    MCNAPI ::ItemStack const& getItemSlot(::SharedTypes::Legacy::EquipmentSlot slot) const;
 #endif
 
     MCNAPI float getJumpEffectAmplifierValue();

@@ -139,11 +139,11 @@ public:
 
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> getClientUpdatePacket(::BlockSource& region);
 
-    MCAPI ::BlockPos const& getPosition() const;
+    MCNAPI ::BlockPos const& getPosition() const;
 
     MCNAPI ::std::unique_ptr<::BlockActorDataPacket> getServerUpdatePacket(::BlockSource& region);
 
-    MCAPI ::BlockActorType getType() const;
+    MCNAPI ::BlockActorType getType() const;
 
     MCNAPI bool isType(::BlockActorType type) const;
 #endif

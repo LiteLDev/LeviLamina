@@ -532,7 +532,7 @@ public:
 
     MCNAPI bool ignoreEntitiesOnPistonMove() const;
 
-    MCAPI bool isAir() const;
+    MCNAPI bool isAir() const;
 
     MCNAPI bool isAttachedTo(::BlockSource& region, ::BlockPos const& pos, ::BlockPos& outAttachedTo) const;
 

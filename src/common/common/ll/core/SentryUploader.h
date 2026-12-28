@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cpr/cpr.h>
 #include <nlohmann/json.hpp>
 #include <string>
 #include <vector>

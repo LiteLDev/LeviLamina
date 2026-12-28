@@ -289,6 +289,7 @@ public:
 
 } // namespace cereal
 
+#if !defined(LL_PLAT_A)
 namespace std {
 
 template <>
@@ -299,3 +300,4 @@ struct hash<::cereal::DynamicValue> {
 };
 
 } // namespace std
+#endif

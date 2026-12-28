@@ -112,6 +112,7 @@ public:
     // NOLINTEND
 };
 
+#if !defined(LL_PLAT_A)
 namespace std {
 template <>
 struct hash<::PackIdVersion> {
@@ -120,3 +121,4 @@ struct hash<::PackIdVersion> {
     }
 };
 } // namespace std
+#endif

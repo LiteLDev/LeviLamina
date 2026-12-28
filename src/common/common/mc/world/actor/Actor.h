@@ -224,15 +224,17 @@ public:
 
     [[nodiscard]] Level& getLevel() const { return *reinterpret_cast<Level*>(mLevel); }
 
+#if !defined(LL_PLAT_A)
     [[nodiscard]] Vec3 const& getPosition() const { return mBuiltInComponents.mStateVectorComponent->mPos; }
+#endif
 
     [[nodiscard]] Vec3 const& getPosDelta() const { return mBuiltInComponents.mStateVectorComponent->mPosDelta; }
 
     [[nodiscard]] Vec2 const& getRotation() const { return mBuiltInComponents.mActorRotationComponent->mRot; }
 
+#if !defined(LL_PLAT_A)
     [[nodiscard]] bool hasCategory(ActorCategory category) const { return (mCategories & category) == category; }
 
-#if !defined(LL_PLAT_A)
     LLNDAPI ::DimensionType getDimensionId() const;
 #endif
 
@@ -1027,7 +1029,7 @@ public:
     MCNAPI ::Block const* getInsideBlock() const;
 #endif
 
-    MCAPI ::Vec3 getInterpolatedPosition(float a = 0.0f) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec3 getInterpolatedPosition(float a = 0.0f) const;
 
     MCNAPI ::Vec3 getInterpolatedRidingPosition(float a = 0.0f) const;
 
@@ -1139,6 +1141,7 @@ public:
 
     MCNAPI ::Vec3 const& getPosPrev() const;
 
+    MCAPI ::Vec3 const& getPosition() const;
 
     MCNAPI float getRadius() const;
 #endif
@@ -1247,6 +1250,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool hasBeenHurtByMobInLastTicks(int numberOfTicks) const;
 
+    MCAPI bool hasCategory(::ActorCategory categories) const;
 
     MCNAPI bool hasDefinitionGroup(::std::string const& name) const;
 #endif
@@ -2067,9 +2071,7 @@ public:
 
     MCNAPI static ::Actor* tryGetFromComponent(::ActorOwnerComponent& component, bool includeRemoved);
 
-#if defined(LL_PLAT_A)
     MCAPI static ::Actor* tryGetFromEntity(::EntityContext& entity, bool const includeRemoved);
-#endif
 
     MCNAPI static ::Actor const* tryGetFromEntity(::EntityContext const& entity, bool const includeRemoved);
 #endif

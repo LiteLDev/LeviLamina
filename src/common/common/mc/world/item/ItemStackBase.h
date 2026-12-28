@@ -94,8 +94,10 @@ public:
     ::std::unique_ptr<::ItemInstance>       mChargedItem;
     // NOLINTEND
 
+#if !defined(LL_PLAT_A)
 public:
     LLAPI ItemStackBase();
+#endif
 
 public:
     // virtual functions
@@ -120,6 +122,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI ItemStackBase();
+#endif
+
     MCNAPI explicit ItemStackBase(::RecipeIngredient const& ingredient);
 
     MCNAPI ItemStackBase(::ItemStackBase const& rhs);

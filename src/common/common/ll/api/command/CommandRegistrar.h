@@ -48,7 +48,7 @@ class CommandRegistrar {
 
 public:
     LLNDAPI static CommandRegistrar& getInstance(bool isClientSide);
-#ifdef LL_PLAT_C
+#ifndef LL_PLAT_S
     [[nodiscard]] static CommandRegistrar& getClientInstance() { return getInstance(true); }
 #endif
     [[nodiscard]] static CommandRegistrar& getServerInstance() { return getInstance(false); }
