@@ -16,7 +16,7 @@ namespace ll {
 
 struct LeviConfig {
 
-    int version = 43;
+    int version = 44;
 
     std::string language = "system";
 
