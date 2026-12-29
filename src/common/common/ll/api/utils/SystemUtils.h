@@ -6,6 +6,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <utility>
 
 #include "ll/api/base/CompilerPredefine.h"
 #include "ll/api/base/Macro.h"
@@ -63,10 +64,17 @@ public:
         if (lib) free();
     }
 
-    DynamicLibrary(DynamicLibrary&&) noexcept            = default;
-    DynamicLibrary& operator=(DynamicLibrary&&) noexcept = default;
-    DynamicLibrary(DynamicLibrary const&)                = delete;
-    DynamicLibrary& operator=(DynamicLibrary const&)     = delete;
+    DynamicLibrary(DynamicLibrary&& other) noexcept { *this = std::move(other); }
+    DynamicLibrary& operator=(DynamicLibrary&& other) noexcept {
+        if (this == &other || (lib && free())) return *this;
+        lib = std::exchange(other.lib, nullptr);
+#ifdef __ANDROID__
+        base = std::exchange(other.base, nullptr);
+#endif
+        return *this;
+    }
+    DynamicLibrary(DynamicLibrary const&)            = delete;
+    DynamicLibrary& operator=(DynamicLibrary const&) = delete;
 
     LLAPI std::optional<std::system_error> load(std::filesystem::path const& path) noexcept;
     LLAPI std::optional<std::system_error> free() noexcept;

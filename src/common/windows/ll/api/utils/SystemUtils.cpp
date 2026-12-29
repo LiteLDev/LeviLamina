@@ -216,10 +216,13 @@ std::optional<std::system_error> DynamicLibrary::load(std::filesystem::path cons
     return {};
 }
 std::optional<std::system_error> DynamicLibrary::free() noexcept {
-    if (!FreeLibrary((HMODULE)lib)) {
+    if (lib && !FreeLibrary((HMODULE)lib)) {
         return error_utils::getLastSystemError();
     }
+    lib = nullptr;
     return {};
 }
-void* DynamicLibrary::getAddress(char const* name) noexcept { return GetProcAddress((HMODULE)lib, name); }
+void* DynamicLibrary::getAddress(char const* name) noexcept {
+    return lib ? reinterpret_cast<void*>(GetProcAddress((HMODULE)lib, name)) : nullptr;
+}
 } // namespace ll::inline utils::sys_utils

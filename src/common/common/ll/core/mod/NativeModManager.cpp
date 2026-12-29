@@ -129,10 +129,11 @@ Expected<> NativeModManager::unload(std::string_view name) {
     if (auto res = ptr->onUnload(); !res) {
         return res;
     }
+    auto handle = ptr->getHandle();
     if (auto err = ptr->getDynamicLibrary().free(); err) {
         return makeExceptionError(std::make_exception_ptr(*err));
     }
-    handleMap.erase(ptr->getHandle());
+    handleMap.erase(handle);
     eraseMod(name);
     return {};
 }
