@@ -16,6 +16,12 @@
 namespace ll::inline utils::error_utils {
 
 class AnyExceptionRef {
+#ifdef __ANDROID__
+    std::exception_ptr mException;
+
+public:
+    explicit AnyExceptionRef(std::exception_ptr const& ptr) : mException(ptr) {}
+#else
     void* impl;
 
     LLAPI void* typeCast(std::type_info const&) const;
@@ -23,6 +29,7 @@ class AnyExceptionRef {
 public:
     LLNDAPI AnyExceptionRef(std::exception_ptr const& ptr);
     LLAPI ~AnyExceptionRef();
+#endif
 
     AnyExceptionRef(AnyExceptionRef&&)                 = delete;
     AnyExceptionRef(AnyExceptionRef const&)            = delete;
@@ -31,15 +38,27 @@ public:
 
     template <class T>
     [[nodiscard]] optional_ref<T> tryGet() const {
+#ifdef __ANDROID__
+        if (mException) {
+            try {
+                std::rethrow_exception(mException);
+            } catch (T& value) {
+                return value;
+            } catch (...) {}
+        }
+        return std::nullopt;
+#else
         return reinterpret_cast<T*>(typeCast(typeid(T)));
+#endif
     }
 };
 
 LLNDAPI std::system_error getLastSystemError() noexcept;
 
+#if defined(_WIN32)
 LLNDAPI std::exception_ptr createExceptionPtr(void*) noexcept;
-
-LLNDAPI Stacktrace stacktraceFromCurrentException(size_t skip = 0, size_t maxDepth = ~0ull);
+LLNDAPI Stacktrace         stacktraceFromCurrentException(size_t skip = 0, size_t maxDepth = ~0ull);
+#endif
 
 LLNDAPI std::string makeExceptionString(std::exception_ptr ePtr) noexcept;
 

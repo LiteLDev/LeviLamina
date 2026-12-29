@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added an experimental Android ARM64 client target @Lovelylavender4 @OEOTYAN @ShrBox @futrime @RimuruChan @dreamguxiang @KawaiiNahida @Dofes
 - Added `LL_VIRTUAL_THIS_BASE`, which records that a virtual function overridden from a secondary base is called with `this` pointing at that base
 - Added UTF-8 and wide string conversion on Android. `DefaultACP` and `ThreadACP` also use UTF-8
+- Android exception messages now include the exception type and module, plus the error code and category for system errors
 
 ### Changed
 
