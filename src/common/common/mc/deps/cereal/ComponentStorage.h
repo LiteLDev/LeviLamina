@@ -39,9 +39,10 @@ public:
         mComponents;
     // NOLINTEND
 
-#ifndef LL_PLAT_A
 public:
+#ifndef LL_PLAT_A
     [[nodiscard]] KeyIterable keys() const { return KeyIterable{mComponents.keys().begin(), mComponents.keys().end()}; }
+#endif
 
     /// The reference points into the stored component, so it stays valid as long as the
     /// storage does; the `meta_any` returned by the non-template overload is only a handle.
@@ -49,7 +50,6 @@ public:
     [[nodiscard]] T const& getComponent(::std::string_view name) const {
         return this->getComponent(name).template cast<T const&>();
     }
-#endif
 
 public:
     // member functions

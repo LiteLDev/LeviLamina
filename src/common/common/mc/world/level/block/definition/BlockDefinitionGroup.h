@@ -83,10 +83,10 @@ public:
     ::IPuvLoadEventing&                                          mEventing;
     // NOLINTEND
 
-#ifndef LL_PLAT_A
 public:
     LLNDAPI ::BlockType* registerDataDrivenBlock(::BlockDescription const& desc);
 
+#ifndef LL_PLAT_A
     LLAPI void initBlockTypeFromDefinition(::BlockType& blockType, ::BlockDefinition const& definition);
 
     LLAPI void initializeBlocks(::Level& level);

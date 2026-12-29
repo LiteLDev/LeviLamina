@@ -52,8 +52,9 @@ public:
     // NOLINTEND
 
 public:
+    LLNDAPI ScoreboardId getId(PlayerScoreboardId const& playerId) const;
+
 #ifndef LL_PLAT_A
-public:
     LLAPI int modifyPlayerScore(
         ScoreboardOperationResult& result,
         ScoreboardId const&        id,
@@ -61,8 +62,6 @@ public:
         int                        scoreValue,
         PlayerScoreSetFunction     action
     );
-
-    LLNDAPI ScoreboardId getId(PlayerScoreboardId const& playerId) const;
 
     [[nodiscard]] std::vector<::Objective const*> getObjectives() const {
         std::vector<::Objective const*> result;

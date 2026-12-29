@@ -18,8 +18,8 @@ struct MolangVariableSettings;
 // clang-format on
 
 class MolangVariableMap {
-#ifndef LL_PLAT_A
 public:
+#ifndef LL_PLAT_A
     LLAPI void setMolangVariable(::MolangVariableIndex molangVariableIndex, ::MolangScriptArg const& value);
 
 #ifdef LL_PLAT_S
@@ -27,6 +27,7 @@ public:
 #endif
 
     LLAPI void setMolangVariable(HashedString const& variableName, ::MolangScriptArg const& value);
+#endif
 
     LLAPI void setMolangVariable(
         uint64                   variableNameHash,
@@ -34,7 +35,6 @@ public:
         ::MolangScriptArg const& value,
         bool                     allowSpecialCharacters
     );
-#endif
 
 public:
     // MolangVariableMap inner types define

@@ -1,6 +1,9 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#if defined(LL_PLAT_A)
+#include "mc/deps/core/threading/TaskGroup.h"
+#endif
 
 // auto generated inclusion list
 #include "mc/deps/application/AppPlatformListener.h"
