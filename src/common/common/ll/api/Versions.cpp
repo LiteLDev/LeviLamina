@@ -6,8 +6,12 @@
 namespace ll {
 data::Version getGameVersion() {
     static auto ver = [] {
+#ifdef LL_PLAT_A
+        auto const& info = Common::getBuildInfo();
+#else
         auto const& info = Common::_buildStringConstants().mBuildInfo;
-        auto        v    = data::Version{info.mGameVersion};
+#endif
+        auto v = data::Version{info.mGameVersion};
         if (!info.mCommitId.empty()) {
             v.build = info.mCommitId.substr(0, std::min(info.mCommitId.size(), (size_t)7));
         }
@@ -19,7 +23,7 @@ data::Version getGameVersion() {
 int getNetworkProtocolVersion() { return TARGET_MC_PROTOCOL_VERSION; }
 
 bool isClient() {
-#ifdef LL_PLAT_C
+#ifndef LL_PLAT_S
     return true;
 #else
     return false;
