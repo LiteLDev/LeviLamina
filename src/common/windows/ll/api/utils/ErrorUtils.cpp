@@ -5,6 +5,7 @@
 #include "ll/api/io/Logger.h"
 #include "ll/api/memory/Memory.h"
 #include "ll/api/reflection/Reflection.h"
+#include "ll/api/utils/HashUtils.h"
 #include "ll/api/utils/StringUtils.h"
 #include "ll/api/utils/SystemUtils.h"
 
@@ -147,7 +148,7 @@ extern "C" PEXCEPTION_RECORD* __current_exception();
 extern "C" PCONTEXT*          __current_exception_context();
 
 optional_ref<::_EXCEPTION_RECORD> current_exception_record() noexcept { return **__current_exception(); }
-optional_ref<_CONTEXT>            current_exception_context() noexcept { return **__current_exception_context(); }
+optional_ref<_CONTEXT>            current_exception_context() noexcept { return *__current_exception_context(); }
 
 std::exception_ptr createExceptionPtr(void* rec) noexcept {
     auto               realType = std::make_shared<_EXCEPTION_RECORD>(*(PEXCEPTION_RECORD)rec);
@@ -170,18 +171,17 @@ Stacktrace stacktraceFromContext(optional_ref<_CONTEXT const> context, size_t sk
     HANDLE process      = GetCurrentProcess();
 
     struct RealStacktrace {
-        std::vector<decltype(sf.AddrPC.Offset)> addresses;
-        size_t                                  hash;
+        std::vector<StacktraceEntry> entries;
+        uint64                       hash;
     } realStacktrace;
 
     static_assert(sizeof(RealStacktrace) == sizeof(Stacktrace));
-    static_assert(sizeof(StacktraceEntry) == sizeof(sf.AddrPC.Offset));
 
     constexpr auto machine = IMAGE_FILE_MACHINE_AMD64;
 
     auto tmpCtx = *context;
 
-    for (size_t i = 0; i < maxDepth; ++i) {
+    while (realStacktrace.entries.size() < maxDepth) {
         SetLastError(0);
         BOOL correct = StackWalk64(
             machine,
@@ -190,17 +190,23 @@ Stacktrace stacktraceFromContext(optional_ref<_CONTEXT const> context, size_t sk
             &sf,
             &tmpCtx,
             nullptr,
-            &SymFunctionTableAccess64,
-            &SymGetModuleBase64,
+            [](HANDLE, DWORD64 pc) -> void* {
+                DWORD64 base;
+                return RtlLookupFunctionEntry(pc, &base, nullptr);
+            },
+            [](HANDLE, DWORD64 pc) -> DWORD64 {
+                return reinterpret_cast<DWORD64>(sys_utils::getModuleHandle(reinterpret_cast<void*>(pc)));
+            },
             nullptr
         );
-        if (!correct || !sf.AddrFrame.Offset) break;
-        if (i < skip) {
+        if (!correct || !sf.AddrPC.Offset) break;
+        if (skip) {
+            --skip;
             continue;
         }
-        realStacktrace.hash += sf.AddrPC.Offset;
-        realStacktrace.addresses.push_back(sf.AddrPC.Offset);
+        realStacktrace.entries.emplace_back(reinterpret_cast<void*>(sf.AddrPC.Offset));
     }
+    realStacktrace.hash = hash_utils::HashCombiner{}.addRange(realStacktrace.entries);
     return *reinterpret_cast<Stacktrace*>(&realStacktrace);
 }
 Stacktrace stacktraceFromCurrentException(size_t skip, size_t maxDepth) {

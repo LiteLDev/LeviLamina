@@ -26,11 +26,13 @@ public:
 };
 class Stacktrace {
     std::vector<StacktraceEntry> entries;
-    uint64                       hash;
+    uint64                       hash{};
 
 public:
     LLNDAPI static Stacktrace current(size_t skip = 0, size_t maxDepth = ~0ull);
+#if defined(_WIN32)
     LLNDAPI static Stacktrace fromThread(std::thread::id id);
+#endif
 
     uint64 getHash() const { return hash; }
 
@@ -56,6 +58,7 @@ struct hash<ll::Stacktrace> {
 } // namespace std
 
 namespace ll::inline utils::stacktrace_utils {
+#if defined(_WIN32)
 class SymbolLoader {
     void*                     handle;
     static std::atomic_size_t count;
@@ -68,6 +71,7 @@ public:
     LLAPI SymbolLoader(std::string_view);
     LLAPI ~SymbolLoader();
 };
+#endif
 
 struct StackTraceEntryInfo {
     std::optional<size_t> displacement;

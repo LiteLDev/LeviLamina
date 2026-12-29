@@ -16,13 +16,22 @@ struct ErrorInfoBase::Impl {
     Stacktrace stacktrace;
 };
 ErrorInfoBase::ErrorInfoBase() noexcept : impl(std::make_unique<Impl>(Stacktrace::current(1))) {}
+#else
+struct ErrorInfoBase::Impl {};
+ErrorInfoBase::ErrorInfoBase() noexcept {}
+#endif
+
 std::string Error::message(std::string_view locale) const noexcept try {
     if (!mInfo) {
         return "success"_trl(locale);
     }
-    auto res  = mInfo->message(locale);
-    res      += "\nexpected stacktrace:\n";
-    res      += stacktrace_utils::toString(mInfo->impl->stacktrace);
+    auto res = mInfo->message(locale);
+#ifdef LL_DEBUG
+    if (!mInfo->impl->stacktrace.empty()) {
+        res += "\nexpected stacktrace:\n";
+        res += stacktrace_utils::toString(mInfo->impl->stacktrace);
+    }
+#endif
     return res;
 } catch (...) {
     return "unknown"_trl(locale);
@@ -30,38 +39,28 @@ std::string Error::message(std::string_view locale) const noexcept try {
 
 struct ExceptionError : ErrorInfoBase {
     std::exception_ptr exc;
-    Stacktrace         stacktrace;
-    ExceptionError(std::exception_ptr const& exc) noexcept
-    : exc(exc),
-      stacktrace(error_utils::stacktraceFromCurrentException()) {}
+#ifdef LL_DEBUG
+    Stacktrace  stacktrace = std::exchange(impl->stacktrace, {});
+    char const* title      = "\ncurrent stacktrace:\n";
+#endif
+
+    ExceptionError(std::exception_ptr const& exc) noexcept : exc(exc) {
+#if defined(LL_DEBUG) && defined(_WIN32)
+        if (auto trace = error_utils::stacktraceFromCurrentException(); !trace.empty()) {
+            stacktrace = std::move(trace);
+            title      = "\nexception stacktrace:\n";
+        }
+#endif
+    }
+
     [[nodiscard]] std::string message(std::string_view) const noexcept override {
         auto res = error_utils::makeExceptionString(exc);
-        if (!stacktrace.empty()) {
-            res += "\nexception stacktrace:\n";
-            res += stacktrace_utils::toString(stacktrace);
-        }
+#ifdef LL_DEBUG
+        if (!stacktrace.empty()) res += title + stacktrace_utils::toString(stacktrace);
+#endif
         return res;
     }
 };
-#else
-struct ErrorInfoBase::Impl {};
-ErrorInfoBase::ErrorInfoBase() noexcept {}
-
-std::string Error::message(std::string_view locale) const noexcept try {
-    if (!mInfo) {
-        return "success"_trl(locale);
-    }
-    return mInfo->message(locale);
-} catch (...) {
-    return "unknown"_trl(locale);
-}
-
-struct ExceptionError : ErrorInfoBase {
-    std::exception_ptr exc;
-    ExceptionError(std::exception_ptr const& exc) noexcept : exc(exc) {}
-    std::string message(std::string_view) const noexcept override { return error_utils::makeExceptionString(exc); }
-};
-#endif
 
 std::string Error::message() const noexcept { return message({}); }
 

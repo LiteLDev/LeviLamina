@@ -10,28 +10,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added an experimental Android ARM64 client target @Lovelylavender4 @OEOTYAN @ShrBox @futrime @RimuruChan @dreamguxiang @KawaiiNahida @Dofes
-- Added `LL_VIRTUAL_THIS_BASE`, which records that a virtual function overridden from a secondary base is called with `this` pointing at that base
-- Added UTF-8 and wide string conversion on Android. `DefaultACP` and `ThreadACP` also use UTF-8
-- Android exception messages now include the exception type and module, plus the error code and category for system errors
+- Added `LL_VIRTUAL_THIS_BASE`, which records that a virtual function overridden from a secondary base is called with `this` pointing at that base @Dofes @ShrBox
+- Added UTF-8 and wide string conversion on Android. `DefaultACP` and `ThreadACP` also use UTF-8 @Lovelylavender4
+- Android exception messages now include the exception type and module, plus the error code and category for system errors @Lovelylavender4
+- Added Android stack traces and consistent debug reporting for exceptions on Android and Windows @Lovelylavender4
 
 ### Changed
 
 - Minecraft fields now use their native types. Remove wrapper-specific `.get()` calls when accessing them. `ll::TypedStorage` remains available to mods @Lovelylavender4
-- On Windows, instance hooks on functions recorded with `LL_VIRTUAL_THIS_BASE` receive `this` as the whole object, and `origin` passes the base pointer back; `thisFor<T>()` is unaffected, but hooks that offset `this` by hand must stop doing so
-- Declared the client game `github.com/LiteLDev/minecraft` 1.26.60 as a dependency of the client build in `lip.toml`
-- **Redesigned** the Minecraft headers
+- On Windows, instance hooks on functions recorded with `LL_VIRTUAL_THIS_BASE` receive `this` as the whole object, and `origin` passes the base pointer back; `thisFor<T>()` is unaffected, but hooks that offset `this` by hand must stop doing so @Dofes @ShrBox
+- Declared the client game `github.com/LiteLDev/minecraft` 1.26.60 as a dependency of the client build in `lip.toml` @futrime
+- **Redesigned** the Minecraft headers @OEOTYAN @RimuruChan @ShrBox @Lovelylavender4
 
 ### Fixed
 
-- Corrected the `SimpleForm` API documentation. When both callbacks are set, the selected button's callback runs before the form callback (#1897)
-- Exported the Android type information needed by mods that define events, errors, log sinks and other derived types
+- Corrected the `SimpleForm` API documentation. When both callbacks are set, the selected button's callback runs before the form callback (#1897) @zimuya4153
+- Exported the Android type information needed by mods that define events, errors, log sinks and other derived types @Lovelylavender4
 - Fixed a build error when deserializing `Version`, `VersionRequirement`, and `mce::UUID` from nlohmann/json on Android. Custom inputs now need a `string_t` type and a `get_ref<string_t const&>()` member @Lovelylavender4
 - Restored `CommandRegistry::loadRemoteCommands` on Android and corrected command parser, bounding box and simulated player layouts @Lovelylavender4
 - Fixed conflicting Android declarations and missing dependencies in the merged Minecraft headers @Lovelylavender4
 - Fixed storage offsets for aligned callables in `brstd` function wrappers @Lovelylavender4
-- Fixed several headers related issues
-- Preserved valid text around malformed UTF-8 on Android
-- Fixed handling of short ANSI control sequences in `replaceAnsiToMcCode`
+- Fixed several headers related issues @ShrBox
+- Preserved valid text around malformed UTF-8 on Android @Lovelylavender4
+- Fixed handling of short ANSI control sequences in `replaceAnsiToMcCode` @Lovelylavender4
+- Fixed frame skipping and hashing for Windows exception stack traces @Lovelylavender4
 
 ## [26.60.14] - 2026-12-07
 

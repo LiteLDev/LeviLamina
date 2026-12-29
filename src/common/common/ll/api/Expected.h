@@ -21,6 +21,7 @@ using Unexpected = ::nonstd::unexpected_type<::ll::Error>;
 
 class LL_TYPE_EXPORT ErrorInfoBase {
     friend Error;
+    friend struct ExceptionError;
     struct Impl;
     std::unique_ptr<Impl> impl;
 
