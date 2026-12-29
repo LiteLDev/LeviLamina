@@ -16,6 +16,8 @@ enum class FontStyle {
     Oblique,
     Italic,
 };
+
+#if !defined(__ANDROID__)
 LLNDAPI std::vector<std::filesystem::path> getFilePathFromFontName(
     std::string_view         name,
     optional_ref<uint>       index   = std::nullopt,
@@ -27,5 +29,6 @@ LLNDAPI std::vector<std::filesystem::path> getFilePathFromFontName(
 LLNDAPI std::vector<std::string> getSystemFontNames();
 
 LLNDAPI std::optional<std::string> getSystemDefaultFontName();
+#endif
 
 } // namespace ll::inline utils::font_utils
