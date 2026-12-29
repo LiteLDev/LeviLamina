@@ -33,7 +33,7 @@ public:
     MCNAPI void addRemainingComponents(::Block& block);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void finalizeComponentData(::Block& block);
+    MCAPI void finalizeComponentData(::Block& block);
 
     MCNAPI void
     finalizeComponentDataForVoxelShapes(::Block& block, ::VoxelShapes::VoxelShapeRegistry& voxelShapeRegistry);

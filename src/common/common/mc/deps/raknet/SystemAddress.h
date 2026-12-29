@@ -21,7 +21,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI SystemAddress();
+    MCAPI SystemAddress();
 
     MCNAPI explicit SystemAddress(char const* str);
 #endif
@@ -57,7 +57,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool operator!=(::RakNet::SystemAddress const& right) const;
 
-    MCNAPI ::RakNet::SystemAddress& operator=(::RakNet::SystemAddress const& input);
+    MCAPI ::RakNet::SystemAddress& operator=(::RakNet::SystemAddress const& input);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool operator==(::RakNet::SystemAddress const& right) const;
@@ -83,7 +83,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor();
+    MCAPI void* $constructor();
 
     MCNAPI void* $constructor(char const* str);
 #endif

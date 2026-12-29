@@ -20218,7 +20218,7 @@ MCNAPI ::SubChunkDelayedDeleter<::SubChunkStorage<::Block>>& gBlockStorageGC();
 MCNAPI ::std::string const& gDedicatedServerVersionBuildString();
 #endif
 
-LL_PLATVAL_CA(MCAPI, MCNAPI)::InternalTaskGroup& gInternalTaskGroup();
+MCAPI ::InternalTaskGroup& gInternalTaskGroup();
 
 MCNAPI ::SubChunkDelayedDeleter<::SubChunkBrightnessStorage>& gLightStorageGC();
 

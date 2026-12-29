@@ -17,12 +17,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MolangMemberVariable();
+    MCAPI ~MolangMemberVariable();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };

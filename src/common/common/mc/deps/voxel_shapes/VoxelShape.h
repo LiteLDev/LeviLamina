@@ -40,7 +40,7 @@ public:
 
     MCNAPI VoxelShape(::VoxelShapes::VoxelShape&&);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~VoxelShape();
+    MCAPI ~VoxelShape();
 
     MCNAPI ::VoxelShapes::VoxelShape computeFaceShape(uchar face) const;
 
@@ -134,7 +134,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };
 

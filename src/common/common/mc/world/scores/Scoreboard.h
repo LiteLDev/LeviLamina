@@ -157,7 +157,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::std::string> getObjectiveNames() const;
 
-    MCNAPI ::std::vector<::Objective const*> getObjectives() const;
+    MCAPI ::std::vector<::Objective const*> getObjectives() const;
 
     MCNAPI ::ScoreboardEventCoordinator& getScoreboardEventCoordinator();
 #endif
@@ -173,7 +173,7 @@ public:
     MCNAPI ::ScoreboardId const& getScoreboardId(::ActorUniqueID const& entityId) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::ScoreboardId const& getScoreboardId(::PlayerScoreboardId const& playerId) const;
+    MCAPI ::ScoreboardId const& getScoreboardId(::PlayerScoreboardId const& playerId) const;
 
     MCNAPI ::ScoreboardIdentityRef* getScoreboardIdentityRef(::ScoreboardId const& scoreboardId);
 
@@ -195,7 +195,7 @@ public:
         ::PlayerScoreSetFunction     action
     );
 
-    MCNAPI int modifyPlayerScore(
+    MCAPI int modifyPlayerScore(
         ::ScoreboardOperationResult& result,
         ::ScoreboardId const&        id,
         ::Objective&                 objective,
@@ -225,7 +225,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void resetPlayerScore(::ScoreboardId const& id);
 
-    LL_PLATVAL_AS(MCNAPI, MCAPI) bool resetPlayerScore(::ScoreboardId const& id, ::Objective& objective);
+    LL_PLATVAL_SC(MCAPI, MCNAPI) bool resetPlayerScore(::ScoreboardId const& id, ::Objective& objective);
 
 #if defined(LL_PLAT_A)
     MCNAPI bool shouldUpdateUI() const;

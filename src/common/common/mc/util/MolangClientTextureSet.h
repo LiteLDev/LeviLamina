@@ -124,9 +124,9 @@ public:
         ::std::optional<::MERSUniformData> const& uniformData
     );
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) MolangClientTextureSet(::MolangClientTextureSet const& rhs);
+    MCAPI MolangClientTextureSet(::MolangClientTextureSet const& rhs);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MolangClientTextureSet();
+    MCAPI ~MolangClientTextureSet();
 #endif
 
 #if defined(LL_PLAT_A)
@@ -215,7 +215,7 @@ public:
         ::std::optional<::MERSUniformData> const& uniformData
     );
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::MolangClientTextureSet const& rhs);
+    MCAPI void* $constructor(::MolangClientTextureSet const& rhs);
 #endif
     // NOLINTEND
 
@@ -223,7 +223,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
+    MCAPI void $destructor();
 #endif
     // NOLINTEND
 };

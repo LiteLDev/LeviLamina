@@ -24,7 +24,7 @@ public:
     MCNAPI TitleMessage();
 #endif
 
-    MCNAPI ~TitleMessage();
+    LL_PLATVAL_SC(MCAPI, MCNAPI) ~TitleMessage();
 
     MCNAPI void clearTitleMessages();
 
@@ -88,6 +88,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

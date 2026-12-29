@@ -193,7 +193,7 @@ public:
 
     MCNAPI bool isValid() const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool matches(::Block const& block) const;
+    MCAPI bool matches(::Block const& block) const;
 
     MCNAPI bool matches(::BlockDescriptor const& otherDescriptor) const;
 

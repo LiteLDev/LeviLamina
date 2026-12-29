@@ -23,7 +23,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~MesaSurfaceBuilderNoises();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MesaSurfaceBuilderNoises();
     // NOLINTEND
 
 public:
@@ -46,6 +46,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

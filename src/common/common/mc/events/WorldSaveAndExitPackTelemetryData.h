@@ -21,7 +21,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~WorldSaveAndExitPackTelemetryData();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~WorldSaveAndExitPackTelemetryData();
     // NOLINTEND
 
 public:
@@ -35,6 +35,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

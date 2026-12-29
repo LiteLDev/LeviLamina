@@ -449,7 +449,7 @@ public:
     MCNAPI bool isMusicDiscItem() const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isNull() const;
+    MCAPI bool isNull() const;
 
 #if defined(LL_PLAT_A)
     MCNAPI bool isOffhandItem() const;

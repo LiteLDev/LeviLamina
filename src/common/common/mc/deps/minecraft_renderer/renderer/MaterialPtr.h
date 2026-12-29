@@ -39,7 +39,7 @@ public:
 #if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI) MaterialPtr(::mce::RenderMaterialGroupBase& group, ::HashedString const& name);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MaterialPtr();
+    MCAPI ~MaterialPtr();
 #endif
 
 #if defined(LL_PLAT_A)
@@ -81,7 +81,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
+    LL_PLATVAL_SC(MCAPI, MCFOLD) void $destructor();
 #endif
     // NOLINTEND
 };

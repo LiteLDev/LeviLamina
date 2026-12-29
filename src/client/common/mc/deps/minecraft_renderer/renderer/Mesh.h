@@ -69,7 +69,7 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) Mesh(::std::shared_ptr<::mce::BufferResourceService>& bufferResourceService, ::mce::MeshData&& data, bool temporary, ::std::string_view debugName);
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) ~Mesh();
+    MCAPI ~Mesh();
 
     MCNAPI bool _loadBlankData(::mce::BufferResourceService& bufferResourceService, ::std::string_view debugName) const;
 
@@ -263,7 +263,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };
 

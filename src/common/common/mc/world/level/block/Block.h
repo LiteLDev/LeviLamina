@@ -690,14 +690,8 @@ public:
     ) const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool use(
-        ::Player&               player,
-        ::BlockPos const&       pos,
-        uchar                   face,
-        ::HandSlot              handSlot,
-        ::std::optional<::Vec3> hit
-    ) const;
+    MCAPI bool
+    use(::Player& player, ::BlockPos const& pos, uchar face, ::HandSlot handSlot, ::std::optional<::Vec3> hit) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI void visitClientData(::brstd::function_ref<void(::ClientBlockData const&)> visitor) const;

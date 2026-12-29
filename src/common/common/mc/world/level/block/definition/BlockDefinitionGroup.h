@@ -116,11 +116,10 @@ public:
 
     MCNAPI ::std::vector<::BlockDefinition const*> getBlockDefinitions() const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void initializeBlockFromDefinition(::BlockDefinition const& definition, ::Level& level);
+    MCAPI void initializeBlockFromDefinition(::BlockDefinition const& definition, ::Level& level);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void initializeBlocks(::Level& level);
+    MCAPI void initializeBlocks(::Level& level);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::BlockDefinition> loadResource(

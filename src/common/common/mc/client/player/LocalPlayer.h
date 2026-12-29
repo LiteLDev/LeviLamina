@@ -482,7 +482,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI float checkSecondsSinceXPContainerClosed() const;
 
-    MCNAPI void closeContainerScreen(::SharedTypes::Legacy::ContainerType containerType);
+    MCAPI void closeContainerScreen(::SharedTypes::Legacy::ContainerType containerType);
 #endif
 
 #if !defined(LL_PLAT_S)

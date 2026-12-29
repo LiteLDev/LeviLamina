@@ -432,7 +432,7 @@ public:
 
     MCNAPI void $handle(::NetworkIdentifier const& source, ::SpawnParticleEffectPacket const& packet);
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void $handle(::NetworkIdentifier const& source, ::StartGamePacket const& packet);
+    MCAPI void $handle(::NetworkIdentifier const& source, ::StartGamePacket const& packet);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void $handle(::NetworkIdentifier const& source, ::std::shared_ptr<::UpdateBlockPacket> packet);

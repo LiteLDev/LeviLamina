@@ -77,7 +77,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI MolangMemberArray(::MolangMemberArray&&);
 
-    MCNAPI ~MolangMemberArray();
+    MCAPI ~MolangMemberArray();
 #endif
 
     MCNAPI void add(::HashedString const& name, ::MolangScriptArg const& value);
@@ -170,7 +170,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
+    MCAPI void $destructor();
 #endif
     // NOLINTEND
 };

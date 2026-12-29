@@ -50,7 +50,7 @@ public:
     // NOLINTBEGIN
     MCNAPI SkyRenderObject(::SkyRenderObject&&);
 
-    MCNAPI ~SkyRenderObject();
+    LL_PLATVAL_SC(MCAPI, MCNAPI) ~SkyRenderObject();
     // NOLINTEND
 
 public:
@@ -70,6 +70,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

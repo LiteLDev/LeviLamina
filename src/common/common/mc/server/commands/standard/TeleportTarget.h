@@ -23,7 +23,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCNAPI, MCAPI) ~TeleportTarget();
+    MCAPI ~TeleportTarget();
     // NOLINTEND
 
 public:
@@ -45,6 +45,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };

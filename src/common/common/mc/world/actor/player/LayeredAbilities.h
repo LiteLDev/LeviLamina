@@ -100,7 +100,7 @@ public:
 #if defined(LL_PLAT_A)
     MCAPI void setAbility(::AbilitiesIndex val, bool value);
 
-    MCNAPI void setAbility(::AbilitiesIndex val, float value);
+    MCAPI void setAbility(::AbilitiesIndex val, float value);
 
     MCNAPI void setCommandPermissions(::CommandPermissionLevel permissions);
 #endif

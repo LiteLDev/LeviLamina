@@ -3530,8 +3530,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::std::shared_ptr<::BackgroundTask<::TaskResult, void>> create(
+    MCAPI static ::std::shared_ptr<::BackgroundTask<::TaskResult, void>> create(
         ::gsl::not_null<::IBackgroundTaskOwner*>    group,
         ::TaskStartInfo const&                      startInfo,
         ::Bedrock::Threading::Async<void>           predecessor,

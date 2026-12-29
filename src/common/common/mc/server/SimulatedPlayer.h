@@ -128,8 +128,7 @@ public:
 
     MCNAPI void preAiStep();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void setGameTestHelper(::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> gameTestHelper);
+    MCAPI void setGameTestHelper(::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> gameTestHelper);
 
 #if defined(LL_PLAT_A)
     MCNAPI void setXuid(::std::string const& xuid);
@@ -214,7 +213,7 @@ public:
     MCNAPI bool simulateUseItem(::ItemStack& item);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateUseItemInSlot(int slot);
+    MCAPI bool simulateUseItemInSlot(int slot);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     bool simulateUseItemInSlotOnBlock(
@@ -254,8 +253,7 @@ public:
     _createNavigationResult(::NavigationComponent* navigation);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::SimulatedPlayer* create(
+    MCAPI static ::SimulatedPlayer* create(
         ::std::string const&                                  name,
         ::Vec3 const&                                         spawnPos,
         ::Vec3 const&                                         spawnPosDelta,

@@ -35,7 +35,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI BushBlock(::std::string const& nameId, int id);
+    MCAPI BushBlock(::std::string const& nameId, int id);
 #endif
     // NOLINTEND
 
@@ -57,7 +57,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int id);
+    MCAPI void* $constructor(::std::string const& nameId, int id);
 #endif
     // NOLINTEND
 

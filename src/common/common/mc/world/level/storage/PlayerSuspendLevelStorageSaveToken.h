@@ -24,7 +24,7 @@ public:
     MCNAPI PlayerSuspendLevelStorageSaveToken(::PlayerSuspendLevelStorageSaveToken&&);
 #endif
 
-    MCNAPI ~PlayerSuspendLevelStorageSaveToken();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) ~PlayerSuspendLevelStorageSaveToken();
     // NOLINTEND
 
 public:
@@ -56,6 +56,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

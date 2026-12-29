@@ -69,7 +69,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static ::Material const& getMaterial(::SharedTypes::v1_26_20::MaterialType type);
+    MCAPI static ::Material const& getMaterial(::SharedTypes::v1_26_20::MaterialType type);
 #endif
     // NOLINTEND
 };

@@ -70,7 +70,7 @@ public:
     MCNAPI explicit MolangScriptArg(float value);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) MolangScriptArg(::MolangScriptArg const& other);
+    MCAPI MolangScriptArg(::MolangScriptArg const& other);
 
 #if defined(LL_PLAT_A)
     MCNAPI MolangScriptArg(::MolangScriptArg&&);
@@ -90,7 +90,7 @@ public:
     MCNAPI ::MolangScriptArg& operator=(::MolangScriptArg const& other);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::MolangScriptArg& operator=(::MolangScriptArg&& other);
+    MCAPI ::MolangScriptArg& operator=(::MolangScriptArg&& other);
 
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::MolangScriptArg const& rhs) const;
@@ -150,7 +150,7 @@ public:
     MCNAPI void* $constructor(float value);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::MolangScriptArg const& other);
+    MCAPI void* $constructor(::MolangScriptArg const& other);
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::MolangScriptArg&&);

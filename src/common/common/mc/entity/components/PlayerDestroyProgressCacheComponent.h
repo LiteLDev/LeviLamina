@@ -21,7 +21,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI explicit PlayerDestroyProgressCacheComponent(uint64 initBlock);
 
-    MCNAPI void reset();
+    MCAPI void reset();
 #endif
     // NOLINTEND
 

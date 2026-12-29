@@ -48,7 +48,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit VarIntDataOutput(::BinaryStream& stream);
+    MCAPI explicit VarIntDataOutput(::BinaryStream& stream);
 #endif
     // NOLINTEND
 
@@ -72,30 +72,30 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::BinaryStream& stream);
+    MCAPI void* $constructor(::BinaryStream& stream);
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeString(::std::string_view v);
+    MCAPI void $writeString(::std::string_view v);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeLongString(::std::string_view v);
+    MCAPI void $writeLongString(::std::string_view v);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeFloat(float v);
+    MCAPI void $writeFloat(float v);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeDouble(double v);
+    MCAPI void $writeDouble(double v);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeByte(char v);
+    MCAPI void $writeByte(char v);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeShort(short v);
+    MCAPI void $writeShort(short v);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeInt(int v);
+    MCAPI void $writeInt(int v);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeLongLong(int64 v);
+    MCAPI void $writeLongLong(int64 v);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $writeBytes(void const* data, uint64 bytes);
+    MCAPI void $writeBytes(void const* data, uint64 bytes);
     // NOLINTEND
 
 public:

@@ -42,9 +42,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_SC(MCNAPI, MCAPI) SubChunkPacketHandler(::SubChunkPacketPayload::SubChunkPacketData const& packetData, ::std::shared_ptr<::ClientBlobCache::Cache> cache, ::DimensionType dimension, ::SubChunkPos const& packetCenter);
+    MCAPI SubChunkPacketHandler(
+        ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
+        ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
+        ::DimensionType                                    dimension,
+        ::SubChunkPos const&                               packetCenter
+    );
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) ~SubChunkPacketHandler();
+    MCAPI ~SubChunkPacketHandler();
 
     MCNAPI void _compareHeightMapsForLightingFixup(
         ::std::array<::ChunkLocalHeight, 256>& oldHeights,
@@ -61,8 +66,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void* $constructor(
+    MCAPI void* $constructor(
         ::SubChunkPacketPayload::SubChunkPacketData const& packetData,
         ::std::shared_ptr<::ClientBlobCache::Cache>        cache,
         ::DimensionType                                    dimension,
@@ -73,6 +77,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };

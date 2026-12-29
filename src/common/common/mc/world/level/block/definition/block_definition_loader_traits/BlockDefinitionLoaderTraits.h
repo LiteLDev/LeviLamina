@@ -12,8 +12,9 @@ namespace BlockDefinitionLoaderTraits {
 
 // functions
 // NOLINTBEGIN
-MCNAPI ::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument
-blockLegacyToDocument(::BlockDefinition&& source);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument blockLegacyToDocument(
+    ::BlockDefinition&& source
+);
 // NOLINTEND
 
 } // namespace BlockDefinitionLoaderTraits

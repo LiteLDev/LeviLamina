@@ -27,7 +27,7 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI explicit MaterialVariants(::mce::MaterialPtr const& skinningMaterial);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MaterialVariants();
+    MCAPI ~MaterialVariants();
 #endif
     // NOLINTEND
 
@@ -55,7 +55,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
+    LL_PLATVAL_SC(MCAPI, MCFOLD) void $destructor();
 #endif
     // NOLINTEND
 };

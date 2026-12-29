@@ -414,7 +414,7 @@ public:
     MCNAPI void deserializeBlockEntities(::IDataInput& stream);
 
 #if defined(LL_PLAT_A)
-    MCNAPI void deserializeBorderBlocks(::IDataInput& stream);
+    MCAPI void deserializeBorderBlocks(::IDataInput& stream);
 
     MCNAPI void deserializeFinalization(::IDataInput& stream);
 #endif
@@ -615,7 +615,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::SubChunk* getSubChunk(short absoluteIndex);
+    MCAPI ::SubChunk* getSubChunk(short absoluteIndex);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -782,7 +782,7 @@ public:
 
     MCNAPI void serializeBiomeStates(::IDataOutput& stream) const;
 
-    MCNAPI void serializeBiomes(::IDataOutput& stream) const;
+    MCAPI void serializeBiomes(::IDataOutput& stream) const;
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)

@@ -423,7 +423,7 @@ public:
 
     MCNAPI void preReplicationTick(::Tick const& currentTick);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool selectItem(::ItemStack const& item);
+    MCAPI bool selectItem(::ItemStack const& item);
 
 #if defined(LL_PLAT_A)
     MCNAPI void sendMobEffectPackets();

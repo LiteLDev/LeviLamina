@@ -33,7 +33,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit BlockDestructibleByExplosionDescription(float explosionResistance);
+    MCAPI explicit BlockDestructibleByExplosionDescription(float explosionResistance);
 #endif
     // NOLINTEND
 
@@ -59,7 +59,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(float explosionResistance);
+    MCAPI void* $constructor(float explosionResistance);
 #endif
     // NOLINTEND
 

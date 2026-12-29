@@ -108,7 +108,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void setChannelPaused(uint channel, bool paused);
+    MCAPI void setChannelPaused(uint channel, bool paused);
 #endif
     // NOLINTEND
 

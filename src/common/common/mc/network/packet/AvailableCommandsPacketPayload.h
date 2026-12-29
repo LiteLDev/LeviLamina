@@ -276,7 +276,7 @@ public:
         ::std::vector<::AvailableCommandsPacketPayload::SoftEnumData>&&          softEnumData
     );
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~AvailableCommandsPacketPayload();
+    MCAPI ~AvailableCommandsPacketPayload();
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::std::string> const& getChainedSubcommandValues() const;
@@ -323,6 +323,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };

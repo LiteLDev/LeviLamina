@@ -69,7 +69,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static void feed(uchar keyCode, int state, bool isRepeatedEvent);
+    MCAPI static void feed(uchar keyCode, int state, bool isRepeatedEvent);
 #endif
 
     MCNAPI static void feedText(::std::string const& inputUtf8, uchar textId);

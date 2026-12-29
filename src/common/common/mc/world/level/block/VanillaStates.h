@@ -253,7 +253,7 @@ LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& FillLevel();
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& GrowingPlantAge();
 
-LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<int> const& Growth();
+MCAPI ::BlockStateVariant<int> const& Growth();
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockStateVariant<bool> const& HangingBit();
 

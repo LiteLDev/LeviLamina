@@ -22,12 +22,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ParticleRenderObjectCollection();
+    LL_PLATVAL_SC(MCAPI, MCNAPI) ~ParticleRenderObjectCollection();
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

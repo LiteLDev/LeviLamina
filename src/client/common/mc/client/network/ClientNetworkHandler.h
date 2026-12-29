@@ -895,8 +895,7 @@ public:
 
     MCNAPI void $onStoreOfferReceive(::ShowStoreOfferRedirectType redirectType, ::std::string const& offerID);
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void $onDisconnect(
+    MCAPI void $onDisconnect(
         ::NetworkIdentifier const&         source,
         ::Connection::DisconnectFailReason discoReason,
         ::Connection::DisconnectionStage   disconnectStage,

@@ -55,7 +55,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::TaskResult const& Done();
+    MCAPI static ::TaskResult const& Done();
 
     MCNAPI static ::TaskResult const& RequeueImmediateAggressive();
     // NOLINTEND

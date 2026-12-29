@@ -58,7 +58,8 @@ public:
         ::cereal::ReflectionCtx const* ctx
     );
 
-    MCNAPI static ::SharedTypes::v1_26_30::ItemDocument upgrade(::ItemComprehensiveLoadResult&& oldData);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::SharedTypes::v1_26_30::ItemDocument upgrade(::ItemComprehensiveLoadResult&& oldData);
     // NOLINTEND
 
 public:

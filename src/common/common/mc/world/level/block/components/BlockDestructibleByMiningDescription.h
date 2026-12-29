@@ -43,7 +43,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit BlockDestructibleByMiningDescription(float destroyTime);
+    MCAPI explicit BlockDestructibleByMiningDescription(float destroyTime);
 #endif
     // NOLINTEND
 
@@ -69,7 +69,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(float destroyTime);
+    MCAPI void* $constructor(float destroyTime);
 #endif
     // NOLINTEND
 

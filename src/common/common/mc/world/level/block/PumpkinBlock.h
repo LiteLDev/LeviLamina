@@ -46,7 +46,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI PumpkinBlock(::std::string const& nameId, int id, bool lit, bool carved);
+    MCAPI PumpkinBlock(::std::string const& nameId, int id, bool lit, bool carved);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
@@ -70,7 +70,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int id, bool lit, bool carved);
+    MCAPI void* $constructor(::std::string const& nameId, int id, bool lit, bool carved);
 #endif
     // NOLINTEND
 

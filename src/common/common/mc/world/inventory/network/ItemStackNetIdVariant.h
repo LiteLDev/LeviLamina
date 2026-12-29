@@ -69,7 +69,7 @@ public:
 
     MCNAPI ::ItemStackNetId const* tryGetServerNetId() const;
 
-    MCNAPI ~ItemStackNetIdVariant();
+    MCAPI ~ItemStackNetIdVariant();
 #endif
     // NOLINTEND
 
@@ -113,7 +113,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
+    MCAPI void $destructor();
 #endif
     // NOLINTEND
 };

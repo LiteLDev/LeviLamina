@@ -9,9 +9,9 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI static void free(void* ptr);
+    MCAPI static void free(void* ptr);
 
-    MCNAPI static void* malloc(uint64 size);
+    MCAPI static void* malloc(uint64 size);
 #endif
     // NOLINTEND
 };
