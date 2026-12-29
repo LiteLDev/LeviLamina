@@ -5,7 +5,9 @@
 #define LL_VA_EXPAND(...) __VA_ARGS__
 
 #ifndef LLAPI
-#ifdef LL_EXPORT
+#if defined(__ANDROID__)
+#define LLAPI [[maybe_unused, gnu::abi_tag("ll")]] LL_SHARED_EXPORT
+#elif defined(LL_EXPORT)
 #define LLAPI [[maybe_unused]] LL_SHARED_EXPORT
 #else
 #define LLAPI [[maybe_unused]] LL_SHARED_IMPORT

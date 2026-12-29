@@ -31,7 +31,7 @@ namespace ll::network {
 class IPacketHandler;
 class PacketRegistrar;
 
-class Packet {
+class LL_PLATVAL_CA(, LL_SHARED_EXPORT) Packet {
 public:
     PacketPriority           mPriority;
     NetworkPeer::Reliability mReliability;
