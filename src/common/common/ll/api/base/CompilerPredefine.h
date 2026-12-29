@@ -371,7 +371,13 @@ using FileHandleT = void*;
 
 namespace ll::internal {
 
+#ifdef __ANDROID__
+extern "C" __attribute__((visibility("hidden"))) char __ehdr_start;
+
+[[nodiscard]] LL_FORCEINLINE void* getCurrentModuleHandle() noexcept { return &__ehdr_start; }
+#else
 [[nodiscard]] void* getCurrentModuleHandle() noexcept; // Implemented in SystemUtils_linux.cpp
+#endif
 
 using FileHandleT = int;
 

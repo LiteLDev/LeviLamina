@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added UTF-8 and wide string conversion on Android. `DefaultACP` and `ThreadACP` also use UTF-8 @Lovelylavender4
 - Android exception messages now include the exception type and module, plus the error code and category for system errors @Lovelylavender4
 - Added Android stack traces and consistent debug reporting for exceptions on Android and Windows @Lovelylavender4
+- Added Android module discovery and native mod loading with support for dependencies in the mod directory @Lovelylavender4
 
 ### Changed
 

@@ -17,7 +17,7 @@ namespace ll::inline utils::sys_utils {
 
 using HandleT = void*;
 
-[[nodiscard]] inline HandleT getCurrentModuleHandle() { return internal::getCurrentModuleHandle(); }
+[[nodiscard]] LL_FORCEINLINE HandleT getCurrentModuleHandle() { return internal::getCurrentModuleHandle(); }
 
 LLNDAPI HandleT getModuleHandle(void* addr);
 
@@ -52,6 +52,9 @@ LLNDAPI data::Version getSystemVersion();
 
 class DynamicLibrary {
     HandleT lib = nullptr;
+#ifdef __ANDROID__
+    HandleT base = nullptr;
+#endif
 
 public:
     [[nodiscard]] DynamicLibrary() {}
@@ -75,7 +78,11 @@ public:
         return reinterpret_cast<T>(getAddress(name));
     }
 
+#ifdef __ANDROID__
+    [[nodiscard]] constexpr HandleT handle() const noexcept { return base; }
+#else
     [[nodiscard]] constexpr HandleT handle() const noexcept { return lib; }
+#endif
 };
 
 template <std::invocable<wchar_t*, size_t, size_t&> Fn>

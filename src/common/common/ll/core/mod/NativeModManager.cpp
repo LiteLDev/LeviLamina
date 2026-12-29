@@ -7,7 +7,9 @@
 #include <string_view>
 #include <utility>
 
+#if defined(_WIN32)
 #include "pl/dependency/DependencyWalker.h"
+#endif
 
 #include "ll/api/base/ScopedValue.h"
 #include "ll/api/i18n/I18n.h"
@@ -39,6 +41,7 @@ std::shared_ptr<NativeMod> NativeModManager::getModByHandle(Handle handle) {
     }
     return {};
 }
+#if defined(_WIN32)
 static Error diagnosticDependency(pl::dependency_walker::DependencyIssueItem const& item, size_t depth = 0) {
     Error       error;
     std::string indent(depth * 3 + 3, ' ');
@@ -77,28 +80,35 @@ static Error diagnosticDependency(std::filesystem::path const& path) {
     error.join(diagnosticDependency(*result));
     return error;
 }
+#endif
 
 Expected<> NativeModManager::load(Manifest manifest) {
     auto        l(lock());
     ScopedValue currentLoadingScope{currentLoadingMod, std::make_shared<NativeMod>(std::move(manifest))};
     auto        modDir = sys_utils::normalizePath(getModsRoot() / string_utils::sv2u8sv(currentLoadingMod->getName()));
+#if defined(_WIN32)
     sys_utils::addOrSetEnvironmentVariable("PATH", string_utils::u8sv2sv(modDir.u8string()));
+#endif
 
     auto entry = modDir / string_utils::sv2u8sv(currentLoadingMod->getManifest().entry);
     if (auto e = currentLoadingMod->getDynamicLibrary().load(entry); e) {
         Expected<> error{makeExceptionError(std::make_exception_ptr(e.value()))};
+#if defined(_WIN32)
         if (e->code().value() == 126 || e->code().value() == 127) {
             error.error().join(diagnosticDependency(entry));
         }
+#endif
         return error;
     }
     auto& lib = currentLoadingMod->getDynamicLibrary();
+#if defined(_WIN32)
     if (!lib.getAddress("ll_memory_operator_overrided")) {
         return makeI18nStringError<
             "{0} will not be loaded because it isn't using the unified memory allocation operator">(
             currentLoadingMod->getName()
         );
     }
+#endif
     currentLoadingMod->onLoad(lib.getAddress<Mod::callback_t*>("ll_mod_load"));
     currentLoadingMod->onUnload(lib.getAddress<Mod::callback_t*>("ll_mod_unload"));
     currentLoadingMod->onEnable(lib.getAddress<Mod::callback_t*>("ll_mod_enable"));
