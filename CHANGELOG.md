@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added an experimental Android ARM64 client target @Lovelylavender4 @OEOTYAN @ShrBox @futrime @RimuruChan @dreamguxiang @KawaiiNahida @Dofes
 - Added `LL_VIRTUAL_THIS_BASE`, which records that a virtual function overridden from a secondary base is called with `this` pointing at that base
+- Added UTF-8 and wide string conversion on Android. `DefaultACP` and `ThreadACP` also use UTF-8
 
 ### Changed
 
@@ -28,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed conflicting Android declarations and missing dependencies in the merged Minecraft headers @Lovelylavender4
 - Fixed storage offsets for aligned callables in `brstd` function wrappers @Lovelylavender4
 - Fixed several headers related issues
+- Preserved valid text around malformed UTF-8 on Android
+- Fixed handling of short ANSI control sequences in `replaceAnsiToMcCode`
 
 ## [26.60.14] - 2026-12-07
 
