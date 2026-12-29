@@ -33,8 +33,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::SharedTypes::v1_21_30::TradeTableData
-    upgrade(::TradeTableLoadSystem::TradeTableDataLegacySlice&& legacySlice);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::SharedTypes::v1_21_30::TradeTableData upgrade(
+        ::TradeTableLoadSystem::TradeTableDataLegacySlice&& legacySlice
+    );
     // NOLINTEND
 
 public:

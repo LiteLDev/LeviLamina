@@ -281,7 +281,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool isInstance(::HashedString const& itemName, bool useItemLookup) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isNull() const;
+    MCAPI bool isNull() const;
 
     MCNAPI bool
     isOneOfBlockInstances(::std::vector<::std::reference_wrapper<::HashedString const>> const& blockTypeIds) const;

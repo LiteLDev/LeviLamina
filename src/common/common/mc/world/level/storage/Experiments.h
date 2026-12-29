@@ -59,7 +59,7 @@ public:
     MCNAPI void getTagData(::CompoundTag const& tag);
 
 #if defined(LL_PLAT_A)
-    MCNAPI bool isExperimentEnabled(::AllExperiments experiment) const;
+    MCAPI bool isExperimentEnabled(::AllExperiments experiment) const;
 
     MCNAPI void setExperimentEnabled(::AllExperiments experiment, bool value);
 #endif

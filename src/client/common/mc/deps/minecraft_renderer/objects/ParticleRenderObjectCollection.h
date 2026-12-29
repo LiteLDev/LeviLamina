@@ -7,7 +7,11 @@
 
 struct ParticleRenderObjectCollection {
 public:
+#if defined(LL_PLAT_A)
+    LL_PLATVAL_SC(MCAPI, MCNAPI) ~ParticleRenderObjectCollection();
+#else
     LLAPI ~ParticleRenderObjectCollection();
+#endif
 
 public:
     // member variables
@@ -25,6 +29,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

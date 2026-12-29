@@ -33,7 +33,7 @@ public:
 
     MCNAPI PerlinNoise(uint seed, int levels);
 
-    MCNAPI ~PerlinNoise();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PerlinNoise();
 
 #if defined(LL_PLAT_A)
     MCNAPI void _init(::IRandom& random, ::YBlendingBugSettings yBlendingSettings);
@@ -93,6 +93,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

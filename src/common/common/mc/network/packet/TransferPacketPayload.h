@@ -27,7 +27,7 @@ public:
     MCNAPI TransferPacketPayload(::TransferPacketPayload const&);
 #endif
 
-    MCNAPI ~TransferPacketPayload();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~TransferPacketPayload();
     // NOLINTEND
 
 public:
@@ -61,6 +61,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

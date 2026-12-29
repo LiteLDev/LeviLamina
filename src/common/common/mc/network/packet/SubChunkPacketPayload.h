@@ -117,7 +117,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        LL_PLATVAL_AS(MCAPI, MCNAPI) ~SubChunkPacketData();
+        MCAPI ~SubChunkPacketData();
 #endif
 
         MCNAPI bool operator==(::SubChunkPacketPayload::SubChunkPacketData const&) const;
@@ -133,7 +133,7 @@ public:
         // destructor thunk
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        LL_PLATVAL_AS(MCFOLD, MCNAPI) void $destructor();
+        MCFOLD void $destructor();
 #endif
         // NOLINTEND
     };

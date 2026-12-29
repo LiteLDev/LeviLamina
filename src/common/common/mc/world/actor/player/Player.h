@@ -1223,10 +1223,7 @@ public:
     MCNAPI bool hasSleepFlagSet();
 #endif
 
-    LL_PLATVAL_CA(
-        MCAPI,
-        MCNAPI
-    )::InteractionResult interact(::Actor& actor, ::Vec3 const& location, ::HandSlot handSlot);
+    MCAPI ::InteractionResult interact(::Actor& actor, ::Vec3 const& location, ::HandSlot handSlot);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void inventoryChanged(
@@ -1424,7 +1421,7 @@ public:
     MCNAPI void setRespawnReady(::Vec3 const& respawnPosition);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStack const& setSelectedSlot(int slot);
+    MCAPI ::ItemStack const& setSelectedSlot(int slot);
 
 #if defined(LL_PLAT_A)
     MCNAPI void setSmokerOptions(::FurnaceOptions const& options);

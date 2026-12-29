@@ -235,7 +235,7 @@ public:
     // NOLINTBEGIN
     MCNAPI BlockTypeRegistry();
 
-    MCNAPI ~BlockTypeRegistry();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) ~BlockTypeRegistry();
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockTypeRegistry::LookupByNameImplReturnType _lookupByNameImpl(
         ::HashedString const&                        name,
@@ -244,7 +244,7 @@ public:
         bool                                         logNotFound
     ) const;
 
-    MCNAPI ::Block const* _lookupByNameImplSetNewBlockStates(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Block const* _lookupByNameImplSetNewBlockStates(
         ::Block const&                                                         block,
         ::std::vector<::BlockTypeRegistry::BlockComplexAliasBlockState> const& states
     ) const;
@@ -258,7 +258,7 @@ public:
     MCNAPI uint64 computeBlockTypeRegistryChecksum(::BaseGameVersion const& worldBaseGameVersion) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI void finalizeBlockComponentStorage();
+    MCAPI void finalizeBlockComponentStorage();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -365,7 +365,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Bedrock::Owner<::BlockTypeRegistry>& mBlockTypeRegistry();
+    MCAPI static ::Bedrock::Owner<::BlockTypeRegistry>& mBlockTypeRegistry();
     // NOLINTEND
 
 public:
@@ -377,6 +377,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

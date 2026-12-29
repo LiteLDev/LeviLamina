@@ -28,6 +28,9 @@ public:
     // NOLINTEND
 
 public:
+#if defined(LL_PLAT_A)
+    MCAPI PumpkinBlock(::std::string const& nameId, int id, bool lit, bool carved);
+#else
     /// The game additionally calls
     /// `BlockType::_subscribeForEvent<BlockEvents::BlockPlaceEvent, PumpkinBlock>(&PumpkinBlock::onPlace, false)`
     /// at the end of this constructor. That call only wires up event plumbing (it bottoms out in
@@ -39,6 +42,7 @@ public:
         mCarved     = carved;
         mIsMobPiece = true;
     }
+#endif
 
 public:
     // virtual functions
@@ -73,7 +77,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int id, bool lit, bool carved);
+    MCAPI void* $constructor(::std::string const& nameId, int id, bool lit, bool carved);
 #endif
     // NOLINTEND
 

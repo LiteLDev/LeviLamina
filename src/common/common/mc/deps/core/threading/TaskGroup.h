@@ -96,7 +96,7 @@ public:
         ::std::function<void(::std::shared_ptr<::BackgroundTaskBase> const&)> callback
     );
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void _queueInternal(::std::shared_ptr<::BackgroundTaskBase> bgtask);
+    MCAPI void _queueInternal(::std::shared_ptr<::BackgroundTaskBase> bgtask);
 
 #if !defined(LL_PLAT_S)
     MCNAPI uint64 count() const;

@@ -91,7 +91,7 @@ public:
     MCNAPI StartGamePacketPayload(::StartGamePacketPayload&&);
 #endif
 
-    MCNAPI ~StartGamePacketPayload();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) ~StartGamePacketPayload();
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::std::string getMultiplayerCorrelationId() const;
@@ -155,6 +155,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };

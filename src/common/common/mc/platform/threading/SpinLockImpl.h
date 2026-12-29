@@ -24,12 +24,12 @@ public:
 
     MCNAPI ~SpinLockImpl();
 
-    MCNAPI void lock();
+    MCAPI void lock();
 
     MCNAPI bool try_lock();
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void unlock();
+    MCAPI void unlock();
     // NOLINTEND
 
 public:

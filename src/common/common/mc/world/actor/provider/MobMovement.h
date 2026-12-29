@@ -28,8 +28,7 @@ MCNAPI void setAirSpeed(::EntityContext& provider, float flySpeed);
 
 MCNAPI void setLocalMoveVelocity(::EntityContext& provider, ::Vec3 const& localMoveVelocity);
 
-LL_PLATVAL_CA(MCAPI, MCNAPI)
-void setLocalMoveVelocity(
+MCAPI void setLocalMoveVelocity(
     ::EntityContext&       provider,
     ::std::optional<float> x,
     ::std::optional<float> y,

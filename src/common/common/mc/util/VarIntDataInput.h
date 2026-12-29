@@ -22,7 +22,11 @@ public:
     ::ReadOnlyBinaryStream& mStream;
     // NOLINTEND
 
+#if defined(LL_PLAT_A)
+    MCAPI explicit VarIntDataInput(::ReadOnlyBinaryStream& stream);
+#else
     VarIntDataInput(ReadOnlyBinaryStream& bs) : mStream(bs) {}
+#endif
 
 public:
     // virtual functions
@@ -62,32 +66,32 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ReadOnlyBinaryStream& stream);
+    MCAPI void* $constructor(::ReadOnlyBinaryStream& stream);
 #endif
     // NOLINTEND
 
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Bedrock::Result<::std::string> $readStringResult();
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::Bedrock::Result<::std::string> $readStringResult();
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Bedrock::Result<::std::string> $readLongStringResult();
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::Bedrock::Result<::std::string> $readLongStringResult();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<float> $readFloatResult();
+    MCAPI ::Bedrock::Result<float> $readFloatResult();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<double> $readDoubleResult();
+    MCAPI ::Bedrock::Result<double> $readDoubleResult();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<uchar> $readByteResult();
+    MCAPI ::Bedrock::Result<uchar> $readByteResult();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<short> $readShortResult();
+    MCAPI ::Bedrock::Result<short> $readShortResult();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<int> $readIntResult();
+    MCAPI ::Bedrock::Result<int> $readIntResult();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::Bedrock::Result<int64> $readLongLongResult();
+    MCAPI ::Bedrock::Result<int64> $readLongLongResult();
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::Bedrock::Result<void> $readBytesResult(void* data, uint64 bytes);
+    LL_PLATVAL_CA(MCFOLD, MCAPI)::Bedrock::Result<void> $readBytesResult(void* data, uint64 bytes);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) uint64 $numBytesLeft() const;
+    MCAPI uint64 $numBytesLeft() const;
     // NOLINTEND
 
 public:

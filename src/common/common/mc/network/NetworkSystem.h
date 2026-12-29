@@ -233,8 +233,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void closeConnection(
+    MCAPI void closeConnection(
         ::NetworkIdentifier const&         id,
         ::Connection::DisconnectFailReason discoReason,
         ::std::string const&               messageFromServer

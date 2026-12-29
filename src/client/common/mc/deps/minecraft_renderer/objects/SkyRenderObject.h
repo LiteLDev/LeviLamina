@@ -15,7 +15,11 @@ namespace mce { class Mesh; }
 
 struct SkyRenderObject {
 public:
+#if defined(LL_PLAT_A)
+    LL_PLATVAL_SC(MCAPI, MCNAPI) ~SkyRenderObject();
+#else
     LLAPI ~SkyRenderObject();
+#endif
 
 public:
     // member variables
@@ -71,6 +75,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_SC(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };

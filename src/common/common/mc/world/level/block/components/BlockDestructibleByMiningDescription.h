@@ -22,12 +22,16 @@ public:
     // NOLINTEND
 
 public:
+#if defined(LL_PLAT_A)
+    MCAPI explicit BlockDestructibleByMiningDescription(float destroyTime);
+#else
     /// `mItemSpecificSpeeds` is left to its default (empty) construction, which is what the game's
     // inlined body zeroes it out to.
     explicit BlockDestructibleByMiningDescription(float destroyTime) {
         mSecondsToDestroy    = destroyTime;
         mInitializedFromCode = true;
     }
+#endif
 
 public:
     // virtual functions
@@ -65,7 +69,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(float destroyTime);
+    MCAPI void* $constructor(float destroyTime);
 #endif
     // NOLINTEND
 

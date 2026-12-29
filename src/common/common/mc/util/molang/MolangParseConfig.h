@@ -30,7 +30,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::MolangParseConfig& disallowSideEffects(bool countRandomAsSideEffect);
 
-    MCNAPI ~MolangParseConfig();
+    MCAPI ~MolangParseConfig();
 #endif
     // NOLINTEND
 
@@ -38,7 +38,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
+    MCAPI void $destructor();
 #endif
     // NOLINTEND
 };

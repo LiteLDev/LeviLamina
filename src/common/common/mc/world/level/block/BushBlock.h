@@ -17,7 +17,11 @@ class BlockSource;
 
 class BushBlock : public ::FoliageBlock {
 public:
+#if defined(LL_PLAT_A)
+    MCAPI BushBlock(::std::string const& nameId, int id);
+#else
     LLAPI BushBlock(::std::string const& nameId, int id);
+#endif
 
 public:
     // virtual functions
@@ -44,7 +48,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int id);
+    MCAPI void* $constructor(::std::string const& nameId, int id);
 #endif
     // NOLINTEND
 

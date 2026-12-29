@@ -70,7 +70,7 @@ MCNAPI ::Vec3 getCollisionHorizontalEscapeVector(float colliderWidth, float coll
 
 MCNAPI ::Actor& getVehicleRootOrSelf(::Actor& actor);
 
-MCNAPI bool isPassengerOfActor(::Actor const& maybePassenger, ::ActorUniqueID const& actorID);
+MCAPI bool isPassengerOfActor(::Actor const& maybePassenger, ::ActorUniqueID const& actorID);
 
 MCNAPI bool isVehicleOfActor(::Actor const& maybeVehicle, ::ActorUniqueID const& actorID);
 

@@ -77,7 +77,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) FlowerBedBlock(::std::string const& nameId, int id, bool hasStems, ::std::optional<int> visualHeightTx);
+    MCAPI FlowerBedBlock(::std::string const& nameId, int id, bool hasStems, ::std::optional<int> visualHeightTx);
 
 #if defined(LL_PLAT_A)
     MCNAPI bool hasStems() const;
@@ -103,8 +103,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void* $constructor(::std::string const& nameId, int id, bool hasStems, ::std::optional<int> visualHeightTx);
+    MCAPI void* $constructor(::std::string const& nameId, int id, bool hasStems, ::std::optional<int> visualHeightTx);
     // NOLINTEND
 
 public:

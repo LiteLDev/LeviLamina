@@ -54,7 +54,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ComponentStorage();
+    MCAPI ~ComponentStorage();
 
 #if defined(LL_PLAT_A)
     MCNAPI bool empty() const;
@@ -64,12 +64,12 @@ public:
 
     MCNAPI ::entt::meta_any getComponent(::std::string_view name);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::entt::meta_any getComponent(::std::string_view name) const;
+    MCAPI ::entt::meta_any getComponent(::std::string_view name) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI bool hasComponent(::std::string_view name) const;
 
-    MCNAPI ::entt::iterable_adaptor<::std::__wrap_iter<::std::string const*>, ::std::__wrap_iter<::std::string const*>>
+    MCAPI ::entt::iterable_adaptor<::std::__wrap_iter<::std::string const*>, ::std::__wrap_iter<::std::string const*>>
     keys() const;
 #endif
 
@@ -83,7 +83,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };
 

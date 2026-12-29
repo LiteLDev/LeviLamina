@@ -307,7 +307,7 @@ public:
     MCNAPI void rebuildAllDDRv2Geometry();
 
 #if defined(LL_PLAT_A)
-    MCNAPI void rebuildAllRenderChunkGeometry();
+    MCAPI void rebuildAllRenderChunkGeometry();
 #endif
 
     MCNAPI void reinit(

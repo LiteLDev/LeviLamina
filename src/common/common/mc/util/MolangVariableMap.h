@@ -66,12 +66,12 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI MolangVariableMap();
+    MCAPI MolangVariableMap();
 
     MCNAPI MolangVariableMap(::MolangVariableMap&& rhs);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~MolangVariableMap();
+    MCAPI ~MolangVariableMap();
 
 #if !defined(LL_PLAT_A)
     MCAPI ::MolangVariable* _getMolangVariable(
@@ -110,9 +110,11 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
+    MCAPI void setMolangVariable(::HashedString const& variableName, ::MolangScriptArg const& value);
+
     MCNAPI void setMolangVariable(::MolangVariableIndex molangVariableIndex, float value);
 
-    MCNAPI void setMolangVariable(::MolangVariableIndex molangVariableIndex, ::MolangScriptArg const& value);
+    MCAPI void setMolangVariable(::MolangVariableIndex molangVariableIndex, ::MolangScriptArg const& value);
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -125,8 +127,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void setMolangVariable(uint64 variableNameHash, char const* variableName, ::MolangScriptArg const& value);
+    MCAPI void setMolangVariable(uint64 variableNameHash, char const* variableName, ::MolangScriptArg const& value);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -150,7 +151,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor();
+    MCAPI void* $constructor();
 
     MCNAPI void* $constructor(::MolangVariableMap const& rhs);
 
@@ -161,6 +162,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
+    MCAPI void $destructor();
     // NOLINTEND
 };

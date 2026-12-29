@@ -46,7 +46,7 @@ public:
     MCNAPI ActorDefinitionIdentifier(::ActorDefinitionIdentifier&& other);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ActorDefinitionIdentifier();
+    MCAPI ~ActorDefinitionIdentifier();
 
 #if defined(LL_PLAT_A)
     MCNAPI ::ActorType _getLegacyActorType() const;
@@ -140,7 +140,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCAPI) void $destructor();
     // NOLINTEND
 };
 

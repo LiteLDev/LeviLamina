@@ -132,6 +132,18 @@ public:
         parse(expression, config);
     }
 
+#if defined(LL_PLAT_A)
+    MCAPI ::MolangScriptArg const& evalGeneric(::RenderParams& renderParams) const;
+
+    MCAPI static ::std::function<
+        ::MolangScriptArg const&(::RenderParams&, ::std::vector<::ExpressionNode> const&)> const*
+    queryFunctionAccessorFromString(
+        ::HashedString const&            functionName,
+        ::MolangVersion                  molangVersion,
+        ::MolangQueryFunctionReturnType& functionReturnType,
+        bool                             missingIsOkay_returnNullIfSo
+    );
+#else
     LLAPI MolangScriptArg const& evalGeneric(RenderParams& renderParams) const;
 
     LLAPI static std::function<::MolangScriptArg const&(RenderParams&, std::vector<::ExpressionNode> const&)> const*
@@ -141,6 +153,7 @@ public:
         ::MolangQueryFunctionReturnType& functionReturnType,
         bool                             missingIsOkay_returnNullIfSo
     );
+#endif
 
 public:
     // member functions
@@ -167,7 +180,7 @@ public:
 
     MCNAPI explicit ExpressionNode(::Molang::details::SourceTree root);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ExpressionNode(::std::string const& expression, ::MolangVersion molangVersion);
+    MCAPI ExpressionNode(::std::string const& expression, ::MolangVersion molangVersion);
 
 #if defined(LL_PLAT_A)
     MCNAPI ExpressionNode(::std::string_view expression, ::MolangParseConfig const& config);
@@ -178,7 +191,7 @@ public:
     MCNAPI ExpressionNode(::MolangScriptArg const& value, ::ExpressionOp op);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ~ExpressionNode();
+    MCAPI ~ExpressionNode();
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::MolangScriptArg> _getValueIfConstant() const;
@@ -222,7 +235,7 @@ public:
     MCNAPI bool parse(::std::string_view expression, ::MolangVersion version, ::gsl::span<::HashedString const> idSet);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool parse(::std::string_view expression, ::MolangParseConfig const& config);
+    MCAPI bool parse(::std::string_view expression, ::MolangParseConfig const& config);
 
 #if !defined(LL_PLAT_S)
     MCNAPI void
@@ -359,7 +372,7 @@ public:
 
     MCNAPI void* $constructor(::Molang::details::SourceTree root);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& expression, ::MolangVersion molangVersion);
+    MCAPI void* $constructor(::std::string const& expression, ::MolangVersion molangVersion);
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string_view expression, ::MolangParseConfig const& config);
@@ -374,7 +387,7 @@ public:
     // destructor thunk
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
+    MCAPI void $destructor();
 #endif
     // NOLINTEND
 };

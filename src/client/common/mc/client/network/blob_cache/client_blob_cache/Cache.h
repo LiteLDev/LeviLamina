@@ -62,7 +62,7 @@ public:
     MCNAPI bool checkShutdownDone();
 #endif
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) bool doesBlobExist(uint64 id) const;
+    MCAPI bool doesBlobExist(uint64 id) const;
 
     MCNAPI bool get(uint64 id, ::std::string& buffer);
 

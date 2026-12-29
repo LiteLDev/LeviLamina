@@ -2407,7 +2407,7 @@ public:
 
     MCNAPI void $flagDisconnectionAndNotify(::Connection::DisconnectFailReason disconnectReason);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void $flagDisconnectionAndNotifyWithParams(::DisconnectionScreenParams const& params);
+    MCAPI void $flagDisconnectionAndNotifyWithParams(::DisconnectionScreenParams const& params);
 
     MCNAPI void $disconnectSubClient(::Connection::DisconnectFailReason disconnectReason);
 

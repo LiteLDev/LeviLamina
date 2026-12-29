@@ -17,7 +17,7 @@ public:
     MCAPI ToastRequestPacketPayload(::ToastRequestPacketPayload const&);
 #endif
 
-    MCNAPI ~ToastRequestPacketPayload();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ToastRequestPacketPayload();
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::ToastRequestPacketPayload& operator=(::ToastRequestPacketPayload&&);
@@ -51,6 +51,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) void $destructor();
     // NOLINTEND
 };

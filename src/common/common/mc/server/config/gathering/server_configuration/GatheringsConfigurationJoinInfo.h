@@ -30,7 +30,7 @@ public:
     // NOLINTBEGIN
     MCNAPI GatheringsConfigurationJoinInfo(::ServerConfiguration::GatheringsConfigurationJoinInfo const&);
 
-    MCNAPI ~GatheringsConfigurationJoinInfo();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~GatheringsConfigurationJoinInfo();
 
     MCNAPI ::ServerConfiguration::GatheringsConfigurationJoinInfo&
     operator=(::ServerConfiguration::GatheringsConfigurationJoinInfo const&);
@@ -70,7 +70,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $destructor();
     // NOLINTEND
 };
 

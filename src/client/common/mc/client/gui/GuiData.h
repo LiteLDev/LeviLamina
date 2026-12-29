@@ -453,7 +453,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool hasScreenModal() const;
 
-    MCNAPI bool isHudElementVisible(::HudElement hudElement) const;
+    MCAPI bool isHudElementVisible(::HudElement hudElement) const;
 
     MCNAPI bool isMuteChat() const;
 
@@ -480,7 +480,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void setCoordinateCaptureType(::CoordinateCaptureType coordinateCaptureType);
 
-    MCNAPI void setHudVisibilityState(::std::vector<::HudElement> const& hudElements, ::HudVisibility hudVisibility);
+    MCAPI void setHudVisibilityState(::std::vector<::HudElement> const& hudElements, ::HudVisibility hudVisibility);
 
     MCNAPI void setLastSelectedSlot(int slot, ::ContainerID containerId);
 

@@ -38,7 +38,7 @@ public:
     );
 #endif
 
-    MCNAPI ~MovementIntent();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) ~MovementIntent();
     // NOLINTEND
 
 public:
@@ -76,7 +76,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void $destructor();
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 

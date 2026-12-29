@@ -62,7 +62,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI FoliageBlock(::std::string const& nameId, int id, ::Material const& material);
+    MCAPI FoliageBlock(::std::string const& nameId, int id, ::Material const& material);
 #endif
 
     MCNAPI bool growCrops(::BlockSource& region, ::BlockPos const& pos, ::FertilizerType fType) const;
@@ -96,7 +96,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+    MCAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
 #endif
     // NOLINTEND
 

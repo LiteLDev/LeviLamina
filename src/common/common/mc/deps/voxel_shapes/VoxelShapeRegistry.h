@@ -58,7 +58,7 @@ public:
 
     MCNAPI bool hasName(::HashedString const& name) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void initialize();
+    MCAPI void initialize();
 
 #if !defined(LL_PLAT_S)
     MCNAPI void initializeFromNetwork(

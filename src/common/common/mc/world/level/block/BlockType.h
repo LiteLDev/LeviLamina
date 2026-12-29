@@ -878,7 +878,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) BlockType(::std::string const& nameId, int id, ::Material const& material);
+    MCAPI BlockType(::std::string const& nameId, int id, ::Material const& material);
 
     MCNAPI ::std::optional<int> _tryLookupAlteredStateCollection(uint64 stateId, ushort blockData) const;
 
@@ -887,7 +887,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::BlockType& addBlockProperties(::BlockProperty addedProperties);
 
-    MCNAPI ::BlockType& addComponent(::BlockComponentDescription const& blockComponentDescription);
+    MCAPI ::BlockType& addComponent(::BlockComponentDescription const& blockComponentDescription);
 #endif
 
     MCNAPI void addGetPlacementBlockCallback(::std::unique_ptr<::BlockTrait::IGetPlacementBlockCallback> callback);
@@ -896,7 +896,7 @@ public:
     MCNAPI ::BlockType& addState(::BlockState const& state);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockType& addState(::BlockState const& state, uint64 variationCount);
+    MCAPI ::BlockType& addState(::BlockState const& state, uint64 variationCount);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockType& addTag(::HashedString const& tag);
 
@@ -1119,7 +1119,7 @@ public:
         bool (*predicate)(::BlockSource const&, ::Block const&, ::BlockPos, ::br::spawn::EntityType const&)
     );
 
-    MCNAPI void setIsVanillaBlock(bool isVanilla);
+    MCAPI void setIsVanillaBlock(bool isVanilla);
 
     MCNAPI ::BlockType& setLightBlock(::Brightness brightness);
 
@@ -1258,7 +1258,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& nameId, int id, ::Material const& material);
+    MCAPI void* $constructor(::std::string const& nameId, int id, ::Material const& material);
     // NOLINTEND
 
 public:

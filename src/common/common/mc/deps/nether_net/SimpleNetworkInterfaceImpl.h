@@ -155,8 +155,7 @@ public:
     MCNAPI void PeriodicUpdateOnSignalThread();
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void ReceiveFromSignalingChannel(
+    MCAPI void ReceiveFromSignalingChannel(
         ::NetherNet::NetworkID          from,
         ::std::string_view              message,
         ::NetherNet::SignalingChannelId sourceChannel

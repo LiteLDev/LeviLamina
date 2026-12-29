@@ -177,8 +177,7 @@ public:
 
     MCNAPI void preAiStep();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void setGameTestHelper(::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> gameTestHelper);
+    MCAPI void setGameTestHelper(::Bedrock::NonOwnerPointer<::gametest::BaseGameTestHelper> gameTestHelper);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateAttack();
 
@@ -204,7 +203,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateSetBodyRotation(float degY);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateUseItemInSlot(int slot);
+    MCAPI bool simulateUseItemInSlot(int slot);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool simulateUseItemInSlotOnBlock(
         int                                   slot,
@@ -233,8 +232,7 @@ public:
         ::std::optional<::ActorUniqueID>                      idOverride
     );
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::SimulatedPlayer* create(
+    MCAPI static ::SimulatedPlayer* create(
         ::std::string const&                                  name,
         ::Vec3 const&                                         spawnPos,
         ::Vec3 const&                                         spawnPosDelta,

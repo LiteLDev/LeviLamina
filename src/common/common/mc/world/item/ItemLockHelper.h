@@ -51,7 +51,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::ItemLockMode getItemLockMode(::ItemStackBase const& item);
+    MCAPI static ::ItemLockMode getItemLockMode(::ItemStackBase const& item);
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static bool isItemLocked(::ItemStackBase const& item);

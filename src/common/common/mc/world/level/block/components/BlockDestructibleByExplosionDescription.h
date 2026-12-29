@@ -18,10 +18,14 @@ public:
     // NOLINTEND
 
 public:
+#if defined(LL_PLAT_A)
+    MCAPI explicit BlockDestructibleByExplosionDescription(float explosionResistance);
+#else
     explicit BlockDestructibleByExplosionDescription(float explosionResistance) {
         mExplosionResistance = explosionResistance * 5.0f;
         mInitializedFromCode = true;
     }
+#endif
 
 public:
     // virtual functions
@@ -53,7 +57,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(float explosionResistance);
+    MCAPI void* $constructor(float explosionResistance);
 #endif
     // NOLINTEND
 

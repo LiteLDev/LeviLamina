@@ -22,7 +22,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ScoreboardId();
 
-    MCNAPI ScoreboardId(::ScoreboardId const& scoreboardId);
+    MCAPI ScoreboardId(::ScoreboardId const& scoreboardId);
 
     MCNAPI uint64 getHash() const;
 
@@ -71,7 +71,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::ScoreboardId const& scoreboardId);
+    MCAPI void* $constructor(::ScoreboardId const& scoreboardId);
 #endif
     // NOLINTEND
 };

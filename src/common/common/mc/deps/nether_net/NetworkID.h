@@ -22,7 +22,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI NetworkID();
+    MCAPI NetworkID();
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit NetworkID(::Json::Value const& value);
@@ -62,7 +62,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor();
+    MCAPI void* $constructor();
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Json::Value const& value);

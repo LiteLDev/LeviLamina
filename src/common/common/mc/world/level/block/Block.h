@@ -760,8 +760,7 @@ public:
     ) const;
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool
+    MCAPI bool
     use(::Player& player, ::BlockPos const& pos, uchar face, ::HandSlot handSlot, ::std::optional<::Vec3> hit) const;
 
 #if defined(LL_PLAT_A)

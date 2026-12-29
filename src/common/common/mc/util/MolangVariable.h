@@ -57,8 +57,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::MolangVariableIndex
+    MCAPI static ::MolangVariableIndex
     _findOrAddVariableIndex(uint64 nameHash, char const* name, bool allowSpecialCharacters);
 
     MCNAPI static void _resetToLowWaterMark();
