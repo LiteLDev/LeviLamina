@@ -19,6 +19,6 @@ ConsoleSink::~ConsoleSink() = default;
 void ConsoleSink::append(LogMessageView const& view) {
     std::string buffer;
     formatter->format(view, buffer);
-    defaultOutput(std::move(buffer));
+    defaultOutput(std::move(buffer), view.lvl);
 }
 } // namespace ll::io

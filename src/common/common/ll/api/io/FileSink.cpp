@@ -26,7 +26,7 @@ static thread::ThreadPoolExecutor const& getMaintenancePool() {
 }
 
 static void reportSinkError(std::string_view msg) noexcept {
-    defaultOutput(fmt::format("\x1b[33mLOG FILE SINK: {}\x1b[0m\n", msg));
+    defaultOutput(fmt::format("\x1b[33mLOG FILE SINK: {}\x1b[0m\n", msg), LogLevel::Error);
 }
 
 constexpr auto ArchiveFormat = compress_utils::CompressFormat::Gzip;

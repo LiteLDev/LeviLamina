@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Corrected the `SimpleForm` API documentation. When both callbacks are set, the selected button's callback runs before the form callback (#1897) @zimuya4153
 - Exported the Android type information needed by mods that define events, errors, log sinks and other derived types @Lovelylavender4
+- Preserved log levels in Android logcat and split long messages at UTF-8 character boundaries to prevent truncation @Lovelylavender4
 - Fixed handle ownership when moving and unloading dynamic libraries on Windows and Android @Lovelylavender4
 - Fixed a build error when deserializing `Version`, `VersionRequirement`, and `mce::UUID` from nlohmann/json on Android. Custom inputs now need a `string_t` type and a `get_ref<string_t const&>()` member @Lovelylavender4
 - Restored `CommandRegistry::loadRemoteCommands` on Android and corrected command parser, bounding box and simulated player layouts @Lovelylavender4
