@@ -5,7 +5,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerJumpEvent final : public Cancellable<PlayerEvent> {
+class LL_TYPE_EXPORT PlayerJumpEvent final : public Cancellable<PlayerEvent> {
     Vec3 const mFromPosition;
     Vec3 const mToPosition;
 

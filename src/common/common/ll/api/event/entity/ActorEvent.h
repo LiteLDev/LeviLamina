@@ -7,7 +7,7 @@
 
 namespace ll::event::inline entity {
 
-class ActorEvent : public Event {
+class LL_TYPE_EXPORT ActorEvent : public Event {
     Actor& mSelf;
 
 protected:

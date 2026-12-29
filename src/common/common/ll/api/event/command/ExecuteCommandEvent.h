@@ -10,7 +10,7 @@
 
 namespace ll::event::inline command {
 
-class ExecuteCommandEvent : public Event {
+class LL_TYPE_EXPORT ExecuteCommandEvent : public Event {
     MinecraftCommands& mMinecraftCommands;
 
 protected:
@@ -33,7 +33,7 @@ public:
     LLNDAPI CommandContext const& commandContext() const;
     LLNDAPI bool const&           suppressOutput() const;
 };
-class ExecutingCommandEvent final : public Cancellable<ExecuteCommandEvent> {
+class LL_TYPE_EXPORT ExecutingCommandEvent final : public Cancellable<ExecuteCommandEvent> {
 public:
     constexpr explicit ExecutingCommandEvent(
         MinecraftCommands& minecraftCommands,
@@ -47,7 +47,7 @@ public:
     LLNDAPI CommandContext& commandContext() const;
     LLNDAPI bool&           suppressOutput() const;
 };
-class ExecutedCommandEvent final : public ExecuteCommandEvent {
+class LL_TYPE_EXPORT ExecutedCommandEvent final : public ExecuteCommandEvent {
     MCRESULT& mResult;
 
 public:

@@ -8,7 +8,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerDestroyBlockEvent final : public Cancellable<PlayerLeftClickEvent> {
+class LL_TYPE_EXPORT PlayerDestroyBlockEvent final : public Cancellable<PlayerLeftClickEvent> {
     BlockPos const& mPos;
 
 public:

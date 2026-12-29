@@ -13,7 +13,7 @@ enum class ModalFormSelectedButton : bool {
 
 using ModalFormResult = std::optional<ModalFormSelectedButton>;
 
-class ModalForm : public Form {
+class LL_TYPE_EXPORT ModalForm : public Form {
 
     class ModalFormImpl;
     std::unique_ptr<ModalFormImpl> impl;

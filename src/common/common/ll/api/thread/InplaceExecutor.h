@@ -3,7 +3,7 @@
 #include "ll/api/coro/Executor.h"
 
 namespace ll::thread {
-class InplaceExecutor final : public coro::Executor {
+class LL_TYPE_EXPORT InplaceExecutor final : public coro::Executor {
 public:
     LLAPI InplaceExecutor(std::string name);
 

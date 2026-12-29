@@ -5,7 +5,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerAddExperienceEvent final : public Cancellable<PlayerEvent> {
+class LL_TYPE_EXPORT PlayerAddExperienceEvent final : public Cancellable<PlayerEvent> {
     int& mExperience;
 
 public:

@@ -5,7 +5,7 @@
 
 namespace ll::event::inline io {
 
-class ConsoleOutputtingEvent final : public Cancellable<Event> {
+class LL_TYPE_EXPORT ConsoleOutputtingEvent final : public Cancellable<Event> {
     std::string& mMessage;
 
 public:
@@ -17,7 +17,7 @@ public:
     LLNDAPI std::string& message() const;
 };
 
-class ConsoleOutputtedEvent final : public Event {
+class LL_TYPE_EXPORT ConsoleOutputtedEvent final : public Event {
     std::string const& mMessage;
     bool               mIsCancelled;
 

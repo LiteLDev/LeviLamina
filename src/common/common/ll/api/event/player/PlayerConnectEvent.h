@@ -8,7 +8,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerConnectEvent final : public Cancellable<ServerPlayerEvent> {
+class LL_TYPE_EXPORT PlayerConnectEvent final : public Cancellable<ServerPlayerEvent> {
     NetworkIdentifier const& mNetworkIdentifier;
     ConnectionRequest const& mConnectionRequest;
 

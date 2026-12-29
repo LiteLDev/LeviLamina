@@ -7,7 +7,7 @@
 
 namespace ll::command {
 class RuntimeOverload;
-class RuntimeCommand : public ::Command {
+class LL_TYPE_EXPORT RuntimeCommand : public ::Command {
     friend RuntimeOverload;
 
 public:

@@ -6,7 +6,7 @@
 
 namespace ll::event::inline render {
 
-class UIRenderEvent : public Cancellable<RenderEvent> {
+class LL_TYPE_EXPORT UIRenderEvent : public Cancellable<RenderEvent> {
     ScreenView&               mScreenView;
     MinecraftUIRenderContext& mUiRenderContext;
 

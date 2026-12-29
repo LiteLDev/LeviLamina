@@ -9,7 +9,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerPlaceBlockEvent : public PlayerRightClickEvent {
+class LL_TYPE_EXPORT PlayerPlaceBlockEvent : public PlayerRightClickEvent {
     BlockPos const& mPos;
 
 protected:
@@ -23,7 +23,7 @@ public:
     LLNDAPI BlockPos const& pos() const;
 };
 
-class PlayerPlacingBlockEvent final : public Cancellable<PlayerPlaceBlockEvent> {
+class LL_TYPE_EXPORT PlayerPlacingBlockEvent final : public Cancellable<PlayerPlaceBlockEvent> {
     uchar const& mFace;
 
 public:
@@ -36,7 +36,7 @@ public:
     LLNDAPI uchar const& face() const;
 };
 
-class PlayerPlacedBlockEvent final : public PlayerPlaceBlockEvent {
+class LL_TYPE_EXPORT PlayerPlacedBlockEvent final : public PlayerPlaceBlockEvent {
     Block const& mPlacedBlock;
 
 public:

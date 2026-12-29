@@ -11,7 +11,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerInteractBlockEvent final : public Cancellable<PlayerRightClickEvent> {
+class LL_TYPE_EXPORT PlayerInteractBlockEvent final : public Cancellable<PlayerRightClickEvent> {
     ItemStack&                mItem;
     BlockPos const&           mBlockPos;
     FacingID const&           mFace;

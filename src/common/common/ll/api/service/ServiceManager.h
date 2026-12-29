@@ -15,7 +15,7 @@
 
 namespace ll::service {
 
-struct GetServiceError : ErrorInfoBase {
+struct LL_TYPE_EXPORT GetServiceError : ErrorInfoBase {
     enum class ErrorType : char {
         NotExist        = 0,
         VersionMismatch = 1,

@@ -7,7 +7,7 @@ enum class ReconnectionType : uchar;
 
 namespace ll::event::inline client {
 
-class ClientStartJoinLevelEvent final : public ll::event::client::ClientEvent {
+class LL_TYPE_EXPORT ClientStartJoinLevelEvent final : public ll::event::client::ClientEvent {
     bool                                 mJoiningLocalServer;
     std::string const&                   mMultiplayerCorrelationId;
     std::string const&                   mServerName;

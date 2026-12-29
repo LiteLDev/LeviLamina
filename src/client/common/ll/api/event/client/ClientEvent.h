@@ -7,7 +7,7 @@
 
 namespace ll::event::inline client {
 
-class ClientEvent : public Event {
+class LL_TYPE_EXPORT ClientEvent : public Event {
     ClientInstance& mSelf;
 
 protected:

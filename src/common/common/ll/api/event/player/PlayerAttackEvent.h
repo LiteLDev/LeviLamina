@@ -5,7 +5,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerAttackEvent final : public Cancellable<PlayerLeftClickEvent> {
+class LL_TYPE_EXPORT PlayerAttackEvent final : public Cancellable<PlayerLeftClickEvent> {
     Actor&                                         mTarget;
     ::SharedTypes::Legacy::ActorDamageCause const& mCause;
 

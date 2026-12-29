@@ -19,7 +19,7 @@ using Expected = ::nonstd::expected<T, ::ll::Error>;
 
 using Unexpected = ::nonstd::unexpected_type<::ll::Error>;
 
-class ErrorInfoBase {
+class LL_TYPE_EXPORT ErrorInfoBase {
     friend Error;
     struct Impl;
     std::unique_ptr<Impl> impl;
@@ -59,7 +59,8 @@ public:
 
     template <class T>
     LL_CONSTEXPR23 bool isA() noexcept {
-        return mInfo ? typeid(T) == typeid(*mInfo) : false;
+        auto* info = mInfo.get();
+        return info && typeid(T) == typeid(*info);
     }
     template <class T>
     LL_CONSTEXPR23 T& as() noexcept {

@@ -6,7 +6,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerEvent : public MobEvent {
+class LL_TYPE_EXPORT PlayerEvent : public MobEvent {
 protected:
     constexpr explicit PlayerEvent(Player& player) : MobEvent(player) {}
 

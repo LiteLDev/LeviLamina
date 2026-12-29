@@ -5,7 +5,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerChangePermEvent final : public Cancellable<PlayerEvent> {
+class LL_TYPE_EXPORT PlayerChangePermEvent final : public Cancellable<PlayerEvent> {
     CommandPermissionLevel& mMewPerm;
 
 public:

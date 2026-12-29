@@ -6,7 +6,7 @@
 
 namespace ll::event::inline entity {
 
-class MobDieEvent final : public MobEvent {
+class LL_TYPE_EXPORT MobDieEvent final : public MobEvent {
     ActorDamageSource const& mSource;
 
 public:

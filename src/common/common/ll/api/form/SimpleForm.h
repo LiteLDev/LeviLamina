@@ -6,7 +6,7 @@
 
 namespace ll::form {
 
-class SimpleForm : public Form {
+class LL_TYPE_EXPORT SimpleForm : public Form {
 
     class SimpleFormImpl;
     std::unique_ptr<SimpleFormImpl> impl;

@@ -5,7 +5,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerChatEvent final : public Cancellable<ServerPlayerEvent> {
+class LL_TYPE_EXPORT PlayerChatEvent final : public Cancellable<ServerPlayerEvent> {
     std::string& mMessage;
 
 public:

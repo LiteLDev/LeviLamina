@@ -8,7 +8,7 @@ namespace ll::form {
 using CustomFormElementResult = std::variant<std::monostate, uint64, double, std::string>;
 using CustomFormResult        = std::optional<std::unordered_map<std::string, CustomFormElementResult>>;
 
-class CustomForm : public Form {
+class LL_TYPE_EXPORT CustomForm : public Form {
 
     class CustomFormImpl;
     std::unique_ptr<CustomFormImpl> impl;

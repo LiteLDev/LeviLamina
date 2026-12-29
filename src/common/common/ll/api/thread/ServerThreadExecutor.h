@@ -3,7 +3,7 @@
 #include "ll/api/coro/Executor.h"
 
 namespace ll::thread {
-class ServerThreadExecutor final : public coro::Executor {
+class LL_TYPE_EXPORT ServerThreadExecutor final : public coro::Executor {
     struct Impl;
     std::unique_ptr<Impl> impl;
 

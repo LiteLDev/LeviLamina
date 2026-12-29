@@ -7,7 +7,7 @@ class HIDController;
 
 namespace ll::event::inline input {
 
-class KeyInputEvent final : public Cancellable<InputEvent> {
+class LL_TYPE_EXPORT KeyInputEvent final : public Cancellable<InputEvent> {
 public:
     enum class Action : int {
         Up   = 0,

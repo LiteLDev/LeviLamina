@@ -6,7 +6,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerDieEvent final : public PlayerEvent {
+class LL_TYPE_EXPORT PlayerDieEvent final : public PlayerEvent {
     ActorDamageSource const& mSource;
 
 public:

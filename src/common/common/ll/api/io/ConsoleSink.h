@@ -6,7 +6,7 @@
 
 namespace ll::io {
 
-class ConsoleSink : public Sink {
+class LL_TYPE_EXPORT ConsoleSink : public Sink {
     struct Impl;
     std::unique_ptr<Impl> impl;
 

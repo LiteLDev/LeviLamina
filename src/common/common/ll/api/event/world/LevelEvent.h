@@ -6,7 +6,7 @@
 
 namespace ll::event::inline world {
 
-class LevelEvent : public Event {
+class LL_TYPE_EXPORT LevelEvent : public Event {
     Level& mLevel;
 
 protected:

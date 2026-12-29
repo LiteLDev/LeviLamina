@@ -4,7 +4,7 @@
 
 namespace ll::event::inline command {
 
-class ServerCommandRegisterEvent final : public CommandRegisterEvent {
+class LL_TYPE_EXPORT ServerCommandRegisterEvent final : public CommandRegisterEvent {
     bool mClientHostedServer;
 
 public:

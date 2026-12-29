@@ -18,7 +18,7 @@ public:
 
     virtual void setFlushLevel(LogLevel) {}
 };
-class Sink : public SinkBase {
+class LL_TYPE_EXPORT Sink : public SinkBase {
 protected:
     Polymorphic<Formatter> formatter;
 

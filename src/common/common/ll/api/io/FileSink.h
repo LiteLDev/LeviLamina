@@ -8,7 +8,7 @@
 
 namespace ll::io {
 
-class FileSink : public Sink {
+class LL_TYPE_EXPORT FileSink : public Sink {
     struct Impl;
     std::shared_ptr<Impl> impl;
     LogLevel              flushLevel{LogLevel::Off};

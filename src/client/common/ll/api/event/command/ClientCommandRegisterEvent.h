@@ -4,7 +4,7 @@
 
 namespace ll::event::inline command {
 
-class ClientCommandRegisterEvent final : public CommandRegisterEvent {
+class LL_TYPE_EXPORT ClientCommandRegisterEvent final : public CommandRegisterEvent {
 public:
     constexpr explicit ClientCommandRegisterEvent(CommandRegistry& commandRegistry)
     : CommandRegisterEvent(commandRegistry) {}

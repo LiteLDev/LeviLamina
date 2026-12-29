@@ -4,7 +4,7 @@
 
 namespace ll::event::inline client {
 
-class ClientJoinLevelEvent final : public ll::event::client::ClientEvent {
+class LL_TYPE_EXPORT ClientJoinLevelEvent final : public ll::event::client::ClientEvent {
     Player& mPlayer;
 
 public:

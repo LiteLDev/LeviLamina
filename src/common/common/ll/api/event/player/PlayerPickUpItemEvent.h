@@ -7,7 +7,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerPickUpItemEvent final : public Cancellable<PlayerEvent> {
+class LL_TYPE_EXPORT PlayerPickUpItemEvent final : public Cancellable<PlayerEvent> {
     ItemActor& mItemActor;
     int&       mOrgCount;
     int&       mFavoredSlot;

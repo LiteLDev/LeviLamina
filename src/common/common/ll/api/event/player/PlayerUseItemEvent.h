@@ -7,7 +7,7 @@
 
 namespace ll::event::inline player {
 
-class PlayerUseItemEvent final : public Cancellable<PlayerRightClickEvent> {
+class LL_TYPE_EXPORT PlayerUseItemEvent final : public Cancellable<PlayerRightClickEvent> {
     ItemStack& mItem;
 
 public:

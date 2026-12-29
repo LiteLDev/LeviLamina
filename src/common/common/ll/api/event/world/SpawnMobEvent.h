@@ -10,7 +10,7 @@
 
 namespace ll::event::inline world {
 
-class SpawnMobEvent : public WorldEvent {
+class LL_TYPE_EXPORT SpawnMobEvent : public WorldEvent {
 protected:
     ActorDefinitionIdentifier const& mIdentifier;
     optional_ref<Actor>              mSpawner;
@@ -46,7 +46,7 @@ public:
     LLNDAPI bool const&         surface() const;
     LLNDAPI bool const&         fromSpawner() const;
 };
-class SpawningMobEvent final : public Cancellable<SpawnMobEvent> {
+class LL_TYPE_EXPORT SpawningMobEvent final : public Cancellable<SpawnMobEvent> {
 public:
     constexpr explicit SpawningMobEvent(
         BlockSource&                     blockSource,
@@ -66,7 +66,7 @@ public:
     LLNDAPI bool& surface() const;
     LLNDAPI bool& fromSpawner() const;
 };
-class SpawnedMobEvent final : public SpawnMobEvent {
+class LL_TYPE_EXPORT SpawnedMobEvent final : public SpawnMobEvent {
     optional_ref<Mob> mMob;
 
 public:

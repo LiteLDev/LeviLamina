@@ -5,7 +5,7 @@
 
 namespace ll::event::inline input {
 
-class MouseInputEvent final : public Cancellable<InputEvent> {
+class LL_TYPE_EXPORT MouseInputEvent final : public Cancellable<InputEvent> {
     char&  mActionButtonId;
     schar& mButtonData;
     short& mX;

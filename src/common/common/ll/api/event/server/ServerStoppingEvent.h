@@ -5,7 +5,7 @@
 #include "mc/server/ServerInstance.h"
 
 namespace ll::event::inline server {
-class ServerStoppingEvent final : public Event {
+class LL_TYPE_EXPORT ServerStoppingEvent final : public Event {
     ServerInstance& mServer;
 
 public:

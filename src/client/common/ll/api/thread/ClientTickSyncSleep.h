@@ -14,7 +14,7 @@
 
 namespace ll::thread {
 
-class ClientTickSyncSleepBase {
+class LL_TYPE_EXPORT ClientTickSyncSleepBase {
     struct Impl;
     std::unique_ptr<Impl> impl;
 

@@ -6,7 +6,7 @@
 
 namespace ll::event::inline world {
 
-class WorldEvent : public Event {
+class LL_TYPE_EXPORT WorldEvent : public Event {
     BlockSource& mBlockSource;
 
 protected:

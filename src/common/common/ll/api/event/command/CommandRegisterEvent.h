@@ -6,7 +6,7 @@
 
 namespace ll::event::inline command {
 
-class CommandRegisterEvent : public Event {
+class LL_TYPE_EXPORT CommandRegisterEvent : public Event {
     CommandRegistry& mCommandRegistry;
 
 protected:

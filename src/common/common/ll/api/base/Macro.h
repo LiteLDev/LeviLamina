@@ -14,6 +14,12 @@
 #endif
 #endif
 
+#if defined(__ANDROID__)
+#define LL_TYPE_EXPORT __attribute__((type_visibility("default")))
+#else
+#define LL_TYPE_EXPORT
+#endif
+
 #ifndef LLCAPI
 #define LLCAPI extern "C" LLAPI
 #endif

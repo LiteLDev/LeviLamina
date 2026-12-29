@@ -6,7 +6,7 @@
 
 namespace ll::event::inline entity {
 
-class MobEvent : public ActorEvent {
+class LL_TYPE_EXPORT MobEvent : public ActorEvent {
 protected:
     constexpr explicit MobEvent(Mob& mob) : ActorEvent(mob) {}
 

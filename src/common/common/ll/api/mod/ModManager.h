@@ -16,7 +16,7 @@
 
 namespace ll::mod {
 class ModManagerRegistry;
-class ModManager {
+class LL_TYPE_EXPORT ModManager {
     friend ModManagerRegistry;
     struct Impl;
     std::unique_ptr<Impl> impl;

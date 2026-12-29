@@ -8,7 +8,7 @@
 
 namespace ll::event::inline world {
 
-class FireSpreadEvent final : public Cancellable<WorldEvent> {
+class LL_TYPE_EXPORT FireSpreadEvent final : public Cancellable<WorldEvent> {
     BlockPos const& mPos;
 
 public:

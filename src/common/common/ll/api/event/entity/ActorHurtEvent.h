@@ -7,7 +7,7 @@
 
 namespace ll::event::inline entity {
 
-class ActorHurtEvent final : public Cancellable<ActorEvent> {
+class LL_TYPE_EXPORT ActorHurtEvent final : public Cancellable<ActorEvent> {
     ActorDamageSource const& mSource;
     float&                   mDamage;
 
